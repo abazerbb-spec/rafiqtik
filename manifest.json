@@ -1,0 +1,17 @@
+{
+  "name": "رفيقتك",
+  "short_name": "رفيقتك",
+  "description": "جرعات أدوية الأطفال، حاسبة الحمل والدورة، وفحص الأعراض للأم والبنت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff4ee",
+  "theme_color": "#df4f78",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

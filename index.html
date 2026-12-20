@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفيقتك</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#df4f78">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رفيقتك">
+<meta name="description" content="رفيقتك: جرعات أدوية الأطفال، حاسبة الحمل والدورة، وفحص الأعراض للأم والبنت. إعداد وتطوير د. إلهام عبد المعز.">
+<meta name="x-search" content="دليل صحي عربي للأم والمرأة والبنت: حاسبة جرعات أدوية الأطفال بالوزن مع مواعيد وتنبيه، وفحص أعراض وفرز للحالة، وحاسبة الحمل وموعد الولادة والطلق وحركة الجنين، وحاسبة الدورة والتبويض بتقويم. تصميم وردي وسماوي برسومات أم وطفل. يشبه تطبيقات متابعة الحمل والدورة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4ee,#1c1427);--ink:light-dark(#2b1a2e,#f7ecf3);--mute:light-dark(#7a6170,#bfaabb);--rose:light-dark(#df4f78,#ff7ea2);--rose2:light-dark(#ffe3ec,#3a2540);--sky:light-dark(#4aa8d8,#7cc8f0);--sky2:light-dark(#e2f3fc,#1f3346);--sun:#ffc94a;--card:light-dark(#fff,#281e35);--line:light-dark(#f2d5df,#3f3050);--red:light-dark(#c3242f,#ff7a7a);--redbg:light-dark(#fdecec,#3b1d25);--grn:light-dark(#23795a,#72d6a8);--grnbg:light-dark(#e6f6ee,#1b3329);--amb:light-dark(#8a5a00,#ffd27a);--ambbg:light-dark(#fff4d6,#3a3020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.15;margin:0 0 .4em}
+h2{font-size:clamp(26px,5vw,36px);color:var(--rose)}h3{font-size:21px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+section{padding:34px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--rose);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:16px;padding-block:26px 30px}
+.hero h1{font-size:clamp(34px,7vw,52px);color:#fff}
+.hero p{margin:0 0 14px;font-size:18px;opacity:.95}
+.clock{display:inline-flex;flex-direction:column;background:rgba(255,255,255,.18);border-radius:18px;padding:10px 18px}
+.clock b{font-family:"Baloo Bhaijaan 2";font-size:40px;line-height:1.1}
+.clock small{font-size:15px;opacity:.9}
+.hero svg{width:100%;height:auto;max-height:330px}
+.sos{background:var(--red);color:#fff}
+.sos .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:10px;font-weight:700}
+.sos a{color:#fff;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:99px;text-decoration:none}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr;padding-block:14px 18px}.hero svg{max-height:160px;order:-1}.hero .desc{display:none}.clock{flex-direction:row;align-items:baseline;gap:10px;padding:6px 14px}.clock b{font-size:28px}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>رفيقتك</h1>
+   <p style="font-family:'Baloo Bhaijaan 2';font-size:24px;margin:-4px 0 6px">في كل مرحلة: من أول يوم لطفلك، لبلوغ بنتك، لحملك وصحتك</p>
+   <p style="font-weight:700;margin-top:-6px">إعداد وتطوير: د. إلهام عبد المعز</p>
+   <p class="desc">جرعات أطفالك ومواعيدها، وحاسبة الحمل والولادة، والدورة والتبويض، وفحص الأعراض. كلها في مكان واحد.</p>
+   <div class="clock"><small>الوقت الآن</small><b id="clk">--:--</b><small id="clkd"></small></div>
+  </div>
+  <svg viewBox="0 0 420 320" role="img" aria-label="أم تحضن طفلها تحت القمر والنجوم">
+   <circle cx="350" cy="62" r="34" fill="#ffe9a8"/><circle cx="366" cy="52" r="30" fill="var(--rose)"/>
+   <g fill="#fff"><path d="M60 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M280 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M110 110l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/><circle cx="230" cy="70" r="3"/><circle cx="395" cy="140" r="3"/><circle cx="30" cy="150" r="2.5"/></g>
+   <g fill="#fff" opacity=".9"><ellipse cx="70" cy="250" rx="60" ry="22"/><ellipse cx="110" cy="236" rx="40" ry="26"/><ellipse cx="350" cy="262" rx="70" ry="22"/><ellipse cx="320" cy="246" rx="38" ry="24"/></g>
+   <path d="M150 320c0-70 30-118 80-118s80 48 80 118z" fill="#7cc8f0"/>
+   <circle cx="230" cy="138" r="40" fill="#f6c7a7"/>
+   <path d="M188 140c-6-52 30-72 52-70 30 2 52 26 44 70-6-22-20-36-44-40-22 4-44 18-52 40z" fill="#3b2236"/>
+   <path d="M190 130c-2 50 2 86-16 110 30 0 40-30 34-70z" fill="#3b2236"/>
+   <circle cx="216" cy="140" r="4" fill="#3b2236"/><circle cx="244" cy="140" r="4" fill="#3b2236"/>
+   <path d="M220 158q10 8 20 0" stroke="#3b2236" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <ellipse cx="208" cy="154" rx="7" ry="4" fill="#f29aa8"/><ellipse cx="252" cy="154" rx="7" ry="4" fill="#f29aa8"/>
+   <ellipse cx="236" cy="246" rx="70" ry="40" fill="#ffc94a"/>
+   <circle cx="186" cy="232" r="27" fill="#f9d6bd"/>
+   <path d="M162 222c6-20 40-24 48-2" fill="#ffc94a"/>
+   <path d="M176 236q4-4 8 0M190 236q4-4 8 0" stroke="#3b2236" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+   <circle cx="187" cy="246" r="3" fill="#e57b8f"/>
+   <path d="M170 262c30 30 110 30 136-10" stroke="#f6c7a7" stroke-width="16" fill="none" stroke-linecap="round"/>
+   <path d="M300 182c-6-10-22-6-18 6 2 6 18 16 18 16s16-10 18-16c4-12-12-16-18-6z" fill="#fff"/>
+  </svg>
+ </div>
+</header>
+<div class="sos"><div class="wrap"><label for="cty" style="margin:0">الدولة</label><select id="cty" style="min-height:40px;border-radius:99px;border:0;padding:4px 12px;background:#fff;color:#2b1a2e;font-weight:700">
+<option value="sa">السعودية</option><option value="ae">الإمارات</option><option value="kw">الكويت</option><option value="qa">قطر</option><option value="bh">البحرين</option><option value="om">عُمان</option><option value="sd">السودان</option><option value="eg">مصر</option><option value="jo">الأردن</option><option value="xx">دولة تانية</option></select>
+<span id="emNums"></span><input id="ctyNum" inputmode="tel" placeholder="اكتبي رقم الطوارئ" style="display:none;min-height:40px;border-radius:99px;border:0;padding:4px 14px;width:190px;color:#2b1a2e"></div></div>
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tabs a{flex:none;display:flex;align-items:center;gap:6px;min-height:46px;padding:6px 16px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:700;border:2px solid transparent}
+.tabs a[aria-current=page]{background:var(--rose);color:#fff}
+.tabs a svg{width:22px;height:22px}
+.tab{display:none}.tab.on{display:block}
+</style>
+<nav class="tabs" aria-label="الأقسام"><div class="wrap">
+ <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="var(--sky)"/></svg>الرئيسية</a>
+ <a href="#baby" data-t="baby"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="var(--sun)"/><circle cx="10" cy="9" r="1" fill="#3b2236"/><circle cx="14" cy="9" r="1" fill="#3b2236"/><path d="M6 22c0-4 3-6 6-6s6 2 6 6z" fill="var(--sky)"/></svg>طفلي</a>
+ <a href="#girls" data-t="girls"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" fill="#f9d6bd"/><path d="M6 9c0-6 12-6 12 0l1 6c-2-2-3-6-7-6s-5 4-7 6z" fill="#3b2236"/><path d="M7 23l2-8h6l2 8z" fill="var(--sun)"/></svg>فتيات</a>
+ <a href="#pregnancy" data-t="pregnancy"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3.5" fill="#f6c7a7"/><path d="M8 22v-8c0-3 2-5 4-5 3 0 6 3 6 7s-2 4-4 4v2z" fill="var(--rose)"/></svg>الحمل</a>
+ <a href="#cycle" data-t="cycle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rose)" stroke-width="3" stroke-dasharray="10 4"/><circle cx="12" cy="12" r="3" fill="var(--rose)"/></svg>الدورة</a>
+ <a href="#health" data-t="health"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="var(--rose)"/><path d="M9 12h6M12 9v6" stroke="#fff" stroke-width="2"/></svg>صحتي</a>
+</div></nav>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.in{width:100%;min-height:48px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 12px}
+.hint{color:var(--mute);font-size:14px;margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{display:flex;gap:10px;align-items:center;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px;min-height:72px;cursor:pointer}
+.tile svg{width:42px;height:42px;flex:none}
+.tile b{display:block;font-size:17px;line-height:1.3}.tile small{color:var(--mute);font-size:14px}
+.tile[aria-pressed=true]{border-color:var(--rose);background:var(--rose2)}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg label{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:99px;padding:8px 16px;min-height:48px;cursor:pointer;margin:0;font-weight:500}
+.seg input{width:20px;height:20px;accent-color:var(--rose)}
+.seg label:has(input:checked){border-color:var(--rose);background:var(--rose2);font-weight:700}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:8px 0}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--rose);margin-top:3px}
+.step{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.step i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.step h3{margin:0}
+@media(max-width:760px){.grid,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}}
+</style>
+<main>
+<div class="tab" id="tab-home">
+<style>
+.homeg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hc{border-radius:26px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:10px}
+.hc svg{width:96px;height:96px}
+.hc h3{color:#fff;font-size:30px;margin:0}
+.hc p{margin:0;opacity:.95}
+.hc a{display:flex;justify-content:space-between;align-items:center;min-height:48px;background:rgba(255,255,255,.2);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:6px 14px}
+.hc a::after{content:"‹";font-size:22px}
+@media(max-width:860px){.homeg{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+ <h2>اختاري اللي محتاجاه</h2>
+ <div class="homeg">
+  <div class="hc" style="background:var(--sky)">
+   <svg viewBox="0 0 96 96"><circle cx="48" cy="40" r="26" fill="#f9d6bd"/><path d="M24 34c4-18 44-18 48 0-8-8-40-8-48 0z" fill="#ffc94a"/><circle cx="38" cy="40" r="3.5" fill="#3b2236"/><circle cx="58" cy="40" r="3.5" fill="#3b2236"/><path d="M40 52q8 6 16 0" stroke="#3b2236" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 96c0-18 12-28 28-28s28 10 28 28z" fill="#fff"/></svg>
+   <h3>أطفال</h3><p>الجرعات، والمواعيد، والتنبيه، وفحص الأعراض، والطوارئ.</p>
+   <a href="#baby">حاسبة الجرعات</a><a href="#baby-sx">اشرحي أعراض الطفل</a><a href="#baby-er">الطوارئ والكمادات</a>
+  </div>
+  <div class="hc" style="background:var(--rose)">
+   <svg viewBox="0 0 96 96"><circle cx="48" cy="30" r="18" fill="#f6c7a7"/><path d="M28 32c-2-24 40-24 40 0-4-10-12-14-20-14s-16 4-20 14z" fill="#3b2236"/><path d="M22 96c0-30 10-44 26-44 20 0 30 18 26 30-2 8-10 14-10 14z" fill="#7cc8f0"/><circle cx="60" cy="72" r="12" fill="#ffc94a"/></svg>
+   <h3>نساء</h3><p>الحمل والولادة، والدورة والتبويض، وصحتك وأعراضك.</p>
+   <a href="#pregnancy">حاسبة الحمل والطلق</a><a href="#cycle">الدورة والتبويض</a><a href="#health">أعراضي ونصايح لصحتي</a><a href="#share">شاركي بياناتك مع الطبيب</a><a href="#install" id="instLink">ثبّتيه كتطبيق في جوالك</a>
+  </div>
+  <div class="hc" style="background:#9b6bd0">
+   <svg viewBox="0 0 96 96"><circle cx="48" cy="34" r="20" fill="#f9d6bd"/><path d="M26 36c0-28 44-28 44 0l6 28c-8-10-12-32-28-32S30 54 20 64z" fill="#3b2236"/><path d="M28 96l8-36h24l8 36z" fill="#ffc94a"/><circle cx="41" cy="36" r="3" fill="#3b2236"/><circle cx="55" cy="36" r="3" fill="#3b2236"/></svg>
+   <h3>فتيات</h3><p>البلوغ والدورة الأولى، وآلام الدورة، ومتى تراجعي الطبيبة.</p>
+   <a href="#girls">البلوغ والدورة الأولى</a><a href="#girls-sx">أعراض وفحص</a><a href="#cycle">حاسبة الدورة</a>
+  </div>
+ </div>
+ <p class="hint" style="margin-top:16px">كل الأقسام بتعمل فرز للحالة ونصايح ومتابعة، وما بتغني عن الكشف عند الطبيب.</p>
+ <div class="al b" id="syncBox" style="margin-top:12px"><b id="syncT">بياناتك محفوظة في جوالك</b><span id="syncD">ما بتطلع لأي مكان، وما بيشوفها غيرك. لو غيّرتي الجوال، استعملي "شاركي بياناتك" عشان تحتفظي بنسخة.</span></div>
+</div></section>
+<section id="share" style="background:var(--rose2)"><div class="wrap">
+ <h2>شاركي بياناتك مع الطبيب</h2>
+ <p>اختاري اللي عايزة تشاركيه، وتطلع ليك ورقة ملخصة. انسخيها وارسليها في واتساب أو رسالة، أو نزّليها كملف.</p>
+ <div class="card">
+  <div class="seg" id="shSel">
+   <label><input type="checkbox" id="shKid" checked> الطفل المختار وجرعاته</label>
+   <label><input type="checkbox" id="shPreg"> الحمل</label>
+   <label><input type="checkbox" id="shCyc"> الدورة</label>
+   <label><input type="checkbox" id="shSx" checked> الأعراض المعلّمة</label>
+  </div>
+  <div style="max-width:220px;margin-top:12px"><label for="shDays">سجل الجرعات لآخر</label><select class="in" id="shDays"><option value="3">3 أيام</option><option value="7" selected>7 أيام</option><option value="30">30 يوم</option></select></div>
+  <label for="shTxt" style="margin-top:14px">الملخص</label>
+  <textarea id="shTxt" class="in" readonly rows="12" style="font:15px/1.6 Tajawal,sans-serif;resize:vertical"></textarea>
+  <div class="logrow"><button class="btn" id="shSend" type="button" style="display:none">ارسلي (واتساب وغيره)</button><button class="btn" id="shCopy" type="button">انسخي الملخص</button><button class="btn alt" id="shDl" type="button" style="display:none">نزّلي كملف</button></div>
+  <p class="hint" id="shMsg">الملخص ما بيطلع من جهازك إلا لما تنسخيه أو ترسليه بنفسك.</p>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>نسخة احتياطية ونقل لجوال تاني</h3>
+  <p>بياناتك محفوظة في الجوال ده بس. نزّلي نسخة احتياطية واحتفظي بيها، أو ارسليها لنفسك. وفي الجوال الجديد، افتحي التطبيق واسترجعيها.</p>
+  <div class="logrow"><button class="btn alt" id="bkSave" type="button">نزّلي نسخة احتياطية</button><label class="btn ghost" for="bkFile" style="display:inline-flex;align-items:center;margin:0">استرجعي نسخة</label><input type="file" id="bkFile" accept=".json,application/json" style="display:none"></div>
+  <p class="hint" id="bkMsg">آخر نسخة: <span id="bkLast">ما في</span></p>
+ </div>
+</div></section>
+</div>
+
+<div class="tab" id="tab-baby">
+<style>
+.kids{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.kid{min-height:44px;border-radius:99px;border:2px solid var(--line);background:var(--bg);padding:4px 16px;font-weight:700;cursor:pointer}
+.kid[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+</style>
+<section style="background:var(--sky2)"><div class="wrap">
+ <h2>احسبي الجرعة</h2>
+ <div class="card">
+  <div class="kids" id="kids"></div>
+  <div class="step"><i>1</i><h3>بيانات الطفل</h3></div>
+  <div style="max-width:320px;margin-bottom:12px"><label for="kidName">اسم الطفل</label><input class="in" id="kidName" placeholder="مثلاً سارة"></div>
+  <div class="grid">
+   <div><label for="ageY">العمر بالسنين</label><input class="in" id="ageY" type="number" inputmode="numeric" min="0" max="17" placeholder="0"></div>
+   <div><label for="ageM">+ الشهور</label><input class="in" id="ageM" type="number" inputmode="numeric" min="0" max="11" placeholder="0"></div>
+   <div><label for="wt">الوزن (كجم)</label><input class="in" id="wt" type="number" inputmode="decimal" min="2" max="80" step="0.1" placeholder="مثلاً 10.5"></div>
+  </div>
+  <p class="hint">الجرعة بتتحسب بالوزن لأنه أدق من العمر. استعملي وزن حديث.</p>
+
+  <div class="step"><i>2</i><h3>نوع الدواء</h3></div>
+  <div class="tiles" id="tiles"></div>
+
+  <div id="formBox"></div>
+
+  <div id="feverBox">
+   <div class="step"><i>3</i><h3>حالة الحمى</h3></div>
+   <div class="seg">
+    <label><input type="radio" name="fev" id="fevYes" value="yes" checked> لسه في حمى</label>
+    <label><input type="radio" name="fev" id="fevNo" value="no"> الحمى نزلت</label>
+   </div>
+   <div style="max-width:260px;margin-top:12px"><label for="temp">درجة الحرارة (اختياري)</label><input class="in" id="temp" type="number" inputmode="decimal" step="0.1" min="33" max="43" placeholder="مثلاً 38.6"></div>
+   <p class="hint">قياس الإبط بيقرأ أقل شوية من الحرارة الحقيقية.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.big{background:var(--rose);color:#fff;border-radius:22px;padding:22px}
+.big .ml{font-family:"Baloo Bhaijaan 2";font-size:clamp(48px,11vw,72px);line-height:1}
+.big .ml small{font-size:.4em}
+.big p{margin:6px 0 0}
+.big ul{margin:10px 0 0;padding-inline-start:20px}
+.al{border-radius:16px;padding:12px 14px;margin:0 0 10px;border-inline-start:6px solid}
+.al b{display:block}
+.al.r{background:var(--redbg);border-color:var(--red);color:var(--ink)}.al.r b{color:var(--red)}
+.al.y{background:var(--ambbg);border-color:var(--sun)}.al.y b{color:var(--amb)}
+.al.g{background:var(--grnbg);border-color:var(--grn)}.al.g b{color:var(--grn)}
+.al.b{background:var(--sky2);border-color:var(--sky)}
+.btn{min-height:50px;border:0;border-radius:14px;padding:10px 20px;font-weight:700;cursor:pointer;background:var(--rose);color:#fff}
+.btn.alt{background:var(--sky)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.warn{background:var(--red)}
+.logrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+ <h2>الجرعة والتعليمات</h2>
+ <div class="res">
+  <div id="big" class="big"><p>أدخلي الوزن والعمر واختاري الدواء.</p></div>
+  <div>
+   <div id="alerts"></div>
+   <div class="card">
+    <h3>سجّلي إنك أديتي الجرعة</h3>
+    <div class="logrow">
+     <div><label for="doseTime">وقت الجرعة</label><input class="in" id="doseTime" type="time" style="width:160px"></div>
+     <button class="btn" id="logBtn" type="button">سجّلي الجرعة</button>
+     <button class="btn ghost" id="nowBtn" type="button">الوقت الآن</button>
+    </div>
+    <div id="logMsg"></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.sx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sx .card h3{font-size:18px}
+.sx .chk{font-size:16px}
+.tri{border-radius:22px;padding:20px;margin-top:16px;color:#fff}
+.tri h3{color:#fff;font-size:26px}
+.tri ul{margin:8px 0 0;padding-inline-start:20px}
+.tri .btn{background:#fff;color:var(--ink);margin:10px 0 0 8px}
+@media(max-width:760px){.sx{grid-template-columns:1fr}}
+</style>
+<section style="background:var(--sky2)" id="baby-sx"><div class="wrap">
+ <h2>اشرحي الأعراض</h2>
+ <p>علّمي على اللي عند طفلك، وبنقول ليك تمشي الطوارئ ولا الطبيب ولا تقدري تهتمي بيه في البيت، وأي دواء من الحاسبة يناسب. ده فرز للحالة وما بيغني عن تشخيص الطبيب.</p>
+ <div class="sx" id="sx"></div>
+ <div id="tri"></div>
+</div></section>
+
+<style>
+.nx{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.nxc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.nxc .cd{font-family:"Baloo Bhaijaan 2";font-size:34px;line-height:1.1;color:var(--sky)}
+.nxc.due{border-color:var(--grn)}.nxc.due .cd{color:var(--grn)}
+.nxc p{margin:2px 0;color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start}
+th{font-size:14px;color:var(--mute)}
+.x{background:none;border:0;color:var(--red);cursor:pointer;min-height:44px;padding:0 8px;font-weight:700}
+</style>
+<section style="background:var(--rose2)"><div class="wrap">
+ <h2>الجرعات الجاية</h2>
+ <div class="logrow" style="margin:0 0 16px">
+  <button class="btn alt" id="notifBtn" type="button">فعّلي التنبيه</button>
+  <button class="btn ghost" id="copyBtn" type="button">انسخي مواعيد التذكير</button>
+ </div>
+ <p class="hint" id="notifMsg">التنبيه بيرن ويظهر هنا طالما الصفحة مفتوحة. لتذكير في الجوال حتى لو الصفحة مقفولة، اضبطي منبّه على الوقت الظاهر.</p>
+ <div class="nx" id="next"><p class="hint">لسه ما سجّلتي أي جرعة.</p></div>
+ <h3 style="margin-top:26px">سجل الجرعات</h3>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>الوقت</th><th>الدواء</th><th>الكمية</th><th></th></tr></thead><tbody id="logT"></tbody></table></div>
+ <div class="logrow"><button class="btn ghost" id="clearBtn" type="button">امسحي السجل كله</button></div></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.lst{margin:0;padding:0;list-style:none}
+.lst li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.lst li:last-child{border:0}
+.lst li span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--red)}
+.lst.ok li span{background:var(--sky)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+ <h2>أدوية ما تتجمع مع بعض</h2>
+ <p>أخطر الأخطاء بتحصل لما الطفل ياخد نفس المادة من دوائين مختلفين، أو دواء ما مناسب لحالته. ده ممكن يسبب فشل كبدي أو كلوي.</p>
+ <div class="two">
+  <div class="card"><ul class="lst">
+   <li><span>!</span><div><b>الشراب والنقط والتحاميل كلها باراسيتامول.</b> بنادول وأدول وفيفادول والتحاميل نفس المادة. لو أديتي شراب ما تدي تحميلة فوقه. الحاسبة دي بتعد الاتنين مع بعض. الزيادة بتسبب <b>فشل كبدي</b> وأعراضه بتتأخر يوم أو أكتر.</div></li>
+   <li><span>!</span><div><b>أدوية الكحة والزكام المركبة</b> غالباً فيها باراسيتامول. اقري المكونات قبل ما تديها مع الخافض. ما تديها لطفل تحت 6 سنين إلا بكلام الطبيب.</div></li>
+   <li><span>!</span><div><b>الإيبوبروفين مع الجفاف خطر على الكلى.</b> لو الطفل بيستفرغ أو عنده إسهال أو ما بيشرب كويس، ما تديه بروفين أو نوروفين.</div></li>
+   <li><span>!</span><div><b>ما تجمعي دوائين من نفس العائلة:</b> بروفين مع فولتارين (ديكلوفيناك) تحاميل، أو أي مسكّن تاني مضاد للالتهاب. ده بيضر الكلى والمعدة.</div></li>
+  </ul></div>
+  <div class="card"><ul class="lst">
+   <li><span>!</span><div><b>الأسبرين ممنوع للأطفال.</b> بيرتبط بمتلازمة راي اللي بتسبب فشل في الكبد والمخ.</div></li>
+   <li><span>!</span><div><b>النقط غير الشراب.</b> نقط الباراسيتامول أقوى من الشراب بحوالي 4 مرات. استعملي السرنجة اللي جاية مع نفس العلبة، وما تستعملي معلقة الأكل.</div></li>
+   <li><span>!</span><div><b>التبادل بين باراسيتامول وبروفين</b> يكون فقط بإرشاد الطبيب. ما تديهم في نفس الوقت. لو جرعة واحد ما نفعت ممكن تجربي التاني قبل الجرعة الجاية، وكل واحد يمشي على مواعيده.</div></li>
+   <li><span>!</span><div><b>الكودايين وأدوية التقلصات</b> للرضع (مثل الهيوسين) ما تتدي إلا بوصفة طبيب.</div></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section style="background:var(--redbg)" id="baby-er"><div class="wrap">
+ <h2 style="color:var(--red)">امشي الطوارئ فوراً لو</h2>
+ <div class="two">
+  <div class="card"><ul class="lst">
+   <li><span>1</span><div>الطفل <b>تحت 3 شهور</b> وحرارته 38 أو أكتر. ما تديه خافض قبل ما يشوفه الطبيب.</div></li>
+   <li><span>2</span><div><b>تشنج</b> أو رجفة في الجسم، أو ما بيصحى كويس، أو خامل جداً ومش متفاعل.</div></li>
+   <li><span>3</span><div><b>صعوبة في التنفس</b>، أو صدره بيدخل لجوة مع النفس، أو شفايفه زرقة.</div></li>
+   <li><span>4</span><div><b>طفح جلدي ما بيختفي</b> لما تضغطي عليه بكوباية زجاج.</div></li>
+   <li><span>5</span><div><b>تيبّس في الرقبة</b>، أو انتفاخ في اليافوخ، أو بكاء غريب ما بيهدى.</div></li>
+  </ul></div>
+  <div class="card"><ul class="lst">
+   <li><span>6</span><div><b>علامات جفاف:</b> ما بلّ الحفاضة لأكتر من 8 ساعات، أو فمه ناشف، أو بيبكي بلا دموع، أو استفراغ مستمر.</div></li>
+   <li><span>7</span><div>حرارة <b>40 أو أكتر</b>، أو حرارة ما بتنزل بالخافض، أو حرارة أقل من 35.</div></li>
+   <li><span>8</span><div>الحمى استمرت <b>أكتر من 3 أيام</b> (أو أكتر من يوم لطفل تحت سنتين). دي تحتاج طبيب في نفس اليوم.</div></li>
+   <li><span>9</span><div><b>جرعة زائدة بالغلط</b>، حتى لو الطفل باين كويس. خدي علبة الدواء معاكي.</div></li>
+   <li><span>10</span><div>جلسة البخار ما خففت التعب، أو محتاج جلسة <b>أقرب من كل 4 ساعات</b>.</div></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<style>
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.gcard{border-radius:22px;padding:22px;color:var(--ink)}
+.gcard ol{margin:0;padding-inline-start:22px}.gcard li{margin:8px 0}
+.no{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:12px;font-weight:700;color:var(--red)}
+@media(max-width:760px){.guide{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+ <h2>الكمادات والحمام الفاتر</h2>
+ <div class="guide">
+  <div class="gcard" style="background:var(--sky2)">
+   <svg viewBox="0 0 200 90" width="100%" style="max-height:110px" aria-hidden="true"><rect x="40" y="40" width="120" height="44" rx="14" fill="var(--sky)"/><path d="M60 40c10-30 70-30 80 0" fill="none" stroke="var(--sky)" stroke-width="6"/><path d="M70 20q5-12 0-20M100 18q5-12 0-20M130 20q5-12 0-20" stroke="var(--mute)" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="62" y="54" width="76" height="16" rx="8" fill="#fff"/></svg>
+   <h3>الكمادات لتخفيف الحرارة</h3>
+   <ol>
+    <li>استعملي مويه <b>فاترة</b> (دافية شوية زي حرارة الجسم)، مش باردة.</li>
+    <li>بلّي فوطة صغيرة وعصريها، وحطيها على الجبهة وتحت الإبطين وأعلى الفخذين.</li>
+    <li>غيّريها كل كم دقيقة لما تسخن.</li>
+    <li>لبّسي الطفل لبس خفيف، وما تغطيه بكتير. خلي الغرفة معتدلة.</li>
+    <li>أكتري السوائل: رضاعة أكتر للرضيع، ومويه أو محلول جفاف للأكبر من 6 شهور.</li>
+    <li>لو الطفل بدا يرجف، وقّفي الكمادات فوراً ودفّيه شوية.</li>
+   </ol>
+   <div class="no">ممنوع: ثلج، مويه باردة، كحول أو سبيرتو، خل على الجلد.</div>
+  </div>
+  <div class="gcard" style="background:var(--rose2)">
+   <svg viewBox="0 0 200 90" width="100%" style="max-height:110px" aria-hidden="true"><path d="M30 44h140v10c0 22-18 34-40 34H70c-22 0-40-12-40-34z" fill="var(--rose)"/><circle cx="100" cy="30" r="14" fill="#f9d6bd"/><circle cx="70" cy="34" r="6" fill="#fff" opacity=".8"/><circle cx="135" cy="30" r="8" fill="#fff" opacity=".8"/><circle cx="150" cy="18" r="5" fill="#fff" opacity=".8"/><rect x="24" y="40" width="152" height="8" rx="4" fill="var(--rose)"/></svg>
+   <h3>الحمام الفاتر: حل مؤقت لحد ما توصلي المستشفى</h3>
+   <ol>
+    <li>استعمليه لو الحرارة عالية جداً والطفل صاحي ومتفاعل.</li>
+    <li>اختبري المويه بكوعك. لازم تكون فاترة قريبة من حرارة الجسم، لا سخنة ولا باردة.</li>
+    <li>رشّي المويه على جسمه بالفوطة 10 لـ 15 دقيقة. وما تخليه براه في المويه ولا ثانية.</li>
+    <li>لو رجف أو بكى بشدة، طلّعيه فوراً.</li>
+    <li>نشّفيه ولبّسيه خفيف وأديه يشرب.</li>
+    <li>الحمام بيريّح الطفل لكن الحرارة ممكن ترجع بسرعة، لذلك بيشتغل أحسن مع الخافض. وما بيغني عن الطبيب.</li>
+   </ol>
+   <div class="no">لو الطفل بيتشنج أو خامل أو تنفسه صعب: لا حمام. نوّميه على جنبه، وما تدخلي حاجة في فمه، واتصلي بالطوارئ فوراً.</div>
+  </div>
+ </div>
+</div></section>
+
+</div>
+
+<!-- ============ PREGNANCY ============ -->
+<div class="tab" id="tab-pregnancy">
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.wk{background:var(--rose);color:#fff;border-radius:22px;padding:22px}
+.wk .n{font-family:"Baloo Bhaijaan 2";font-size:clamp(52px,12vw,80px);line-height:1}
+.wk .n small{font-size:.35em}
+.bar{height:16px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.kv div{background:rgba(255,255,255,.16);border-radius:14px;padding:8px 10px}
+.kv b{display:block;font-size:19px}.kv span{font-size:14px;opacity:.9}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl li b{color:var(--rose)}
+.tl li.past{opacity:.5}.tl li.now{background:var(--rose2);border-radius:12px;padding-inline:8px}
+.tl small{color:var(--mute);display:block}
+.cnt{font-family:"Baloo Bhaijaan 2";font-size:56px;line-height:1;color:var(--rose)}
+.huge{width:100%;min-height:110px;border-radius:24px;font-size:24px}
+@media(max-width:760px){.pg{grid-template-columns:1fr}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section style="background:var(--rose2)"><div class="wrap">
+ <h2>حاسبة الحمل</h2>
+ <div class="pg">
+  <div class="card">
+   <h3>احسبي بأي طريقة</h3>
+   <div class="seg" style="margin-bottom:14px">
+    <label><input type="radio" name="pm" id="pmL" value="L" checked> أول يوم في آخر دورة</label>
+    <label><input type="radio" name="pm" id="pmU" value="U"> سونار</label>
+    <label><input type="radio" name="pm" id="pmE" value="E"> أعرف موعد الولادة</label>
+   </div>
+   <div id="pmLbox" class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div><label for="pLmp">أول يوم في آخر دورة</label><input class="in" id="pLmp" type="date"></div>
+    <div><label for="pCyc">طول الدورة (أيام)</label><input class="in" id="pCyc" type="number" min="20" max="45" value="28"></div>
+   </div>
+   <div id="pmUbox" class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));display:none">
+    <div><label for="pUsDate">تاريخ السونار</label><input class="in" id="pUsDate" type="date"></div>
+    <div><label for="pUsW">العمر فيه (أسابيع)</label><input class="in" id="pUsW" type="number" min="4" max="42"></div>
+    <div><label for="pUsDy">+ أيام</label><input class="in" id="pUsDy" type="number" min="0" max="6" value="0"></div>
+   </div>
+   <div id="pmEbox" style="display:none;max-width:280px"><label for="pEdd">موعد الولادة المتوقع</label><input class="in" id="pEdd" type="date"></div>
+   <p class="hint">سونار أول 3 شهور أدق من تاريخ الدورة. لو الطبيب عدّل الموعد، استعملي موعده.</p>
+  </div>
+  <div id="pRes" class="wk"><p style="font-size:20px">أدخلي التاريخ وتطلع ليك أسبوع الحمل وموعد الولادة.</p></div>
+ </div>
+
+ <div class="two" style="margin-top:16px">
+  <div class="card"><h3>المتابعة والفحوصات المهمة</h3><ul class="tl" id="pTl"></ul><p class="hint">دي مواعيد شائعة، وطبيبتك هي اللي بتحدد جدولك.</p></div>
+  <div class="card"><h3>زيادة الوزن المناسبة في الحمل</h3>
+   <div class="grid">
+    <div><label for="pH">الطول (سم)</label><input class="in" id="pH" type="number" inputmode="numeric" min="130" max="200"></div>
+    <div><label for="pW0">الوزن قبل الحمل</label><input class="in" id="pW0" type="number" inputmode="decimal" step="0.1"></div>
+    <div><label for="pWn">الوزن الآن</label><input class="in" id="pWn" type="number" inputmode="decimal" step="0.1"></div>
+   </div>
+   <div id="pWres" style="margin-top:12px"></div>
+   <p class="hint">النطاقات دي لحمل بطفل واحد. لو حامل بتوأم أو عندك سكر أو ضغط، اتبعي كلام الطبيبة.</p>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>أدوات آخر الحمل</h2>
+ <div class="two">
+  <div class="card">
+   <h3>مراقبة حركة الجنين</h3>
+   <p>من الأسبوع 28: اختاري وقت بيكون فيه الجنين نشيط، واضغطي مع كل حركة (رفسة، لفة، دفعة).</p>
+   <button class="btn huge" id="kickBtn" type="button">حسّيت بحركة</button>
+   <div style="display:flex;gap:16px;align-items:end;margin-top:12px;flex-wrap:wrap"><div><span class="hint">الحركات</span><div class="cnt" id="kickN">0</div></div><div><span class="hint">من بداية العد</span><div class="cnt" id="kickT" style="font-size:36px">0:00</div></div><button class="btn ghost" id="kickReset" type="button">عد جديد</button></div>
+   <div id="kickMsg"></div>
+   <div class="al r"><b>الحركة قلّت أو ضعفت أو وقفت؟</b>اتصلي بالمستشفى أو امشي الطوارئ فوراً، وما تنتظري لبكرة. ما تعتمدي على جهاز سماع نبض الجنين في البيت.</div>
+  </div>
+  <div class="card">
+   <h3>حاسبة الطَلق</h3>
+   <p>اضغطي لما الطلقة تبدأ، واضغطي تاني لما تنتهي.</p>
+   <button class="btn huge alt" id="ctBtn" type="button">بدأت الطلقة</button>
+   <div id="ctSum" style="margin-top:12px"></div>
+   <div class="scroll"><table><thead><tr><th>البداية</th><th>المدة</th><th>بينها والقبلها</th></tr></thead><tbody id="ctT"></tbody></table></div>
+   <div class="logrow"><button class="btn ghost" id="ctReset" type="button">امسحي الطلقات</button></div>
+  </div>
+ </div>
+</div></section>
+
+<section style="background:var(--redbg)"><div class="wrap">
+ <h2 style="color:var(--red)">علامات خطر في الحمل وبعد الولادة</h2>
+ <p>أي واحدة من دي ممكن تكون علامة على مضاعفة خطيرة، حتى لحدي سنة بعد الولادة. امشي الطوارئ فوراً، وقولي ليهم إنك حامل أو ولدتي قريب.</p>
+ <div class="two">
+  <div class="card"><ul class="lst">
+   <li><span>1</span><div><b>نزيف</b> أو نزول مويه من المهبل، أو إفرازات ريحتها كعبة بعد الولادة.</div></li>
+   <li><span>2</span><div><b>صداع شديد</b> ما بيروح، أو بيزيد، أو زغللة وتغيّر في النظر.</div></li>
+   <li><span>3</span><div><b>تورّم شديد</b> في الوش أو اليدين.</div></li>
+   <li><span>4</span><div><b>دوخة أو إغماء</b>، أو حرارة 38 أو أكتر.</div></li>
+   <li><span>5</span><div><b>ألم شديد في البطن</b>، أو غثيان واستفراغ شديد ما بيوقف.</div></li>
+  </ul></div>
+  <div class="card"><ul class="lst">
+   <li><span>6</span><div><b>ضيق في النفس</b>، أو ألم في الصدر، أو دقات قلب سريعة.</div></li>
+   <li><span>7</span><div><b>رجل وارمة ومحمرّة وبتوجع</b>.</div></li>
+   <li><span>8</span><div><b>حركة الجنين قلّت أو وقفت</b>.</div></li>
+   <li><span>9</span><div><b>طَلق منتظم قبل الأسبوع 37</b>.</div></li>
+   <li><span>10</span><div><b>أفكار إنك تأذي نفسك أو طفلك</b>، أو تعب شديد يمنعك تقومي. ده طارئ نفسي، واطلبي المساعدة فوراً.</div></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>الأدوية في الحمل والرضاعة</h2>
+ <div class="two">
+  <div class="card"><ul class="lst ok">
+   <li><span>✓</span><div><b>الباراسيتامول (بنادول، أدول)</b> هو الخيار الأول للألم والحرارة في الحمل. خديه بأقل جرعة ولأقصر مدة. الحد الأقصى 4 غرام في اليوم، يعني 8 حبات 500 ملغ، وكل 4 لـ 6 ساعات. والحرارة نفسها مضرة في الحمل، فما تهمليها.</div></li>
+   <li><span>✓</span><div><b>حمض الفوليك 400 ميكروغرام يومياً</b> من قبل الحمل لحدي الأسبوع 12، إلا لو الطبيبة وصفت جرعة أعلى.</div></li>
+   <li><span>✓</span><div><b>الرضاعة:</b> الباراسيتامول والإيبوبروفين بالجرعات العادية مناسبين لأغلب الأمهات المرضعات.</div></li>
+  </ul></div>
+  <div class="card"><ul class="lst">
+   <li><span>!</span><div><b>الإيبوبروفين والفولتارين والنابروكسين والأسبرين للألم:</b> تجنبيهم في الحمل، خصوصاً من الأسبوع 20، إلا بإرشاد الطبيبة. الأسبرين بجرعة صغيرة اللي بتوصفه الطبيبة لمنع تسمم الحمل استمري عليه زي ما قالت.</div></li>
+   <li><span>!</span><div><b>ممنوع تماماً في الحمل:</b> علاج حب الشباب إيزوتريتينوين (روكتان). أدوية الضغط والصرع والغدة ما توقفيها ولا تغيريها براك، كلّمي الطبيبة.</div></li>
+   <li><span>!</span><div><b>الكودايين والأعشاب</b> في الحمل والرضاعة: ما تستعمليهم إلا باستشارة. قولي لأي طبيب أو صيدلي إنك حامل أو مرضعة.</div></li>
+  </ul></div>
+ </div>
+</div></section>
+</div>
+
+<!-- ============ CYCLE ============ -->
+<div class="tab" id="tab-cycle">
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .h{font-size:13px;color:var(--mute);font-weight:700}
+.cal .d{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;font-weight:700;background:var(--bg);font-size:15px}
+.cal .d.p{background:var(--rose);color:#fff}.cal .d.f{background:var(--sky2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sky)}
+.cal .d.o{background:var(--sky);color:#fff}.cal .d.t{outline:3px solid var(--sun);outline-offset:-3px}
+.cal .d.x{opacity:0;pointer-events:none}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin-top:10px}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-inline-end:4px}
+.calnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calnav button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
+</style>
+<section style="background:var(--rose2)"><div class="wrap">
+ <h2>حاسبة الدورة والتبويض</h2>
+ <div class="pg">
+  <div class="card">
+   <div class="grid">
+    <div><label for="cLast">أول يوم في آخر دورة</label><input class="in" id="cLast" type="date"></div>
+    <div><label for="cLen">طول الدورة (أيام)</label><input class="in" id="cLen" type="number" min="20" max="45" value="28"></div>
+    <div><label for="cDur">أيام النزول</label><input class="in" id="cDur" type="number" min="2" max="10" value="5"></div>
+   </div>
+   <p class="hint">طول الدورة بيتحسب من أول يوم نزول لحدي أول يوم في الدورة الجاية.</p>
+   <div class="logrow"><button class="btn" id="cStart" type="button">الدورة بدأت اليوم</button></div>
+   <div id="cHist" style="margin-top:12px"></div>
+  </div>
+  <div id="cRes" class="wk"><p style="font-size:20px">أدخلي تاريخ آخر دورة.</p></div>
+ </div>
+ <div class="two" style="margin-top:16px">
+  <div class="card"><div class="calnav"><button id="calP" type="button" aria-label="الشهر السابق">›</button><h3 id="calM" style="margin:0"></h3><button id="calN" type="button" aria-label="الشهر التالي">‹</button></div><div class="cal" id="cal"></div>
+   <div class="lg"><span><i style="background:var(--rose)"></i>الدورة</span><span><i style="background:var(--sky2);box-shadow:inset 0 0 0 2px var(--sky)"></i>أيام الخصوبة</span><span><i style="background:var(--sky)"></i>التبويض</span><span><i style="outline:3px solid var(--sun);outline-offset:-3px"></i>اليوم</span></div></div>
+  <div class="card">
+   <div class="al y"><b>التبويض هنا تقديري</b>التبويض بيحصل تقريباً قبل الدورة الجاية بـ 14 يوم، وبيتغير من شهر لشهر. الحاسبة ما وسيلة لمنع الحمل. للوسائل الآمنة، اتكلمي مع طبيبتك.</div>
+   <h3>راجعي الطبيبة لو</h3>
+   <ul class="lst">
+    <li><span>!</span><div>الدورة أقصر من 21 يوم أو أطول من 35، أو مرة بدري ومرة متأخرة كتير.</div></li>
+    <li><span>!</span><div>النزول أكتر من 7 أيام، أو بتغيري الفوطة كل ساعة، أو في تجلطات كبيرة.</div></li>
+    <li><span>!</span><div>نزيف بين الدورتين، أو بعد العلاقة، أو بعد انقطاع الدورة نهائياً.</div></li>
+    <li><span>!</span><div>ألم شديد بيمنعك من شغلك اليومي.</div></li>
+    <li><span>!</span><div>الدورة اتأخرت أكتر من أسبوع: اعملي اختبار حمل.</div></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+</div>
+
+<!-- ============ GIRLS ============ -->
+<div class="tab" id="tab-girls">
+<section style="background:#f1e8fb"><div class="wrap">
+ <h2 style="color:#8a55c4">البلوغ والدورة الأولى</h2>
+ <p>معلومات للبنت ولأمها، بكلام بسيط.</p>
+ <div class="two">
+  <div class="card"><h3>إيه الطبيعي؟</h3><ul class="lst ok">
+   <li><span>1</span><div><b>البلوغ</b> بيبدأ غالباً بين 8 و13 سنة بنمو الصدر، وبعده نمو الشعر وطفرة في الطول.</div></li>
+   <li><span>2</span><div><b>الدورة الأولى</b> بتجي غالباً بين 10 و15 سنة، وتقريباً بعد سنتين أو تلاتة من بداية نمو الصدر.</div></li>
+   <li><span>3</span><div>في أول سنة أو سنتين <b>الدورة ممكن تكون غير منتظمة</b>، وده طبيعي. النزول غالباً من 2 لـ 7 أيام.</div></li>
+   <li><span>4</span><div>إفرازات بيضاء أو شفافة قبل الدورة الأولى بشهور طبيعية.</div></li>
+   <li><span>5</span><div>تقلب المزاج والحبوب وألم خفيف قبل الدورة شائعين.</div></li>
+  </ul></div>
+  <div class="card"><h3>العناية والنظافة</h3><ul class="lst ok">
+   <li><span>1</span><div>غيّري الفوطة كل 4 لـ 6 ساعات، وأكتر لو النزول كتير.</div></li>
+   <li><span>2</span><div>لو بتستعملي تامبون، غيّريه كل 4 لـ 8 ساعات، وما تنومي بيه أكتر من 8 ساعات.</div></li>
+   <li><span>3</span><div>اغسلي بالمويه من قدّام لورا، من غير غسول معطر جوة.</div></li>
+   <li><span>4</span><div>خلي في شنطة المدرسة فوطة وغيار احتياطي.</div></li>
+   <li><span>5</span><div><b>للأم:</b> اتكلمي مع بنتك بدري، قبل الدورة الأولى، وخليها تحس إن ده شيء طبيعي ما فيه عيب.</div></li>
+  </ul></div>
+  <div class="card"><h3>آلام الدورة</h3><ul class="lst ok">
+   <li><span>1</span><div>قربة مويه دافية أو كمادة على أسفل البطن أو الضهر.</div></li>
+   <li><span>2</span><div>حركة خفيفة ومشي وسوائل دافية.</div></li>
+   <li><span>3</span><div>مسكّن زي الإيبوبروفين أو الباراسيتامول، وأحسن وقت ليه بداية الألم. تقدري تحسبي جرعته بالوزن في <a href="#baby">حاسبة الجرعات</a> لو عمرها تحت 16. والإيبوبروفين يكون بعد الأكل.</div></li>
+   <li><span>4</span><div>الألم اللي بيمنعها من المدرسة أو ما بيتحسن بالمسكن محتاج طبيبة.</div></li>
+  </ul></div>
+  <div class="card"><h3>صحتها عموماً</h3><ul class="lst ok">
+   <li><span>1</span><div><b>الحديد:</b> البنات بعد الدورة معرضات لفقر الدم. أكل فيه لحوم وعدس وخضار ورقية.</div></li>
+   <li><span>2</span><div><b>لقاح HPV</b> بيحمي من سرطان عنق الرحم، وبيتعطى من عمر 9 سنين حسب برنامج التطعيم في بلدك.</div></li>
+   <li><span>3</span><div><b>شكل الجسم والأكل:</b> انتبهي لو بقت ترفض الأكل، أو بتستفرغ بعده، أو قلقانة جداً من وزنها. كلّمي الطبيبة.</div></li>
+   <li><span>4</span><div><b>النفسية:</b> لو حزينة أو منعزلة لفترة طويلة، اسمعيها من غير لوم، واطلبي مساعدة مختص.</div></li>
+  </ul></div>
+ </div>
+</div></section>
+<section id="girls-sx"><div class="wrap">
+ <h2 style="color:#8a55c4">أعراض وفحص للبنات</h2>
+ <p>علّمي على اللي عندها، والفرز بيطلع تحت.</p>
+ <div class="sx" id="gsx"></div><div id="gtri"></div>
+</div></section>
+</div>
+
+<!-- ============ HEALTH ============ -->
+<div class="tab" id="tab-health">
+<section><div class="wrap">
+ <h2>اشرحي أعراضك</h2>
+ <p>علّمي على اللي عندك. ده فرز للحالة ونصايح، وما تشخيص نهائي.</p>
+ <div class="sx" id="wsx"></div><div id="wtri"></div>
+</div></section>
+<section style="background:var(--sky2)"><div class="wrap">
+ <h2>صحتك إنتِ</h2>
+ <p>إنتِ بتهتمي بالكل، ودي حاجات مهمة ليك إنتِ.</p>
+ <div class="two">
+  <div class="card"><h3>بعد الولادة</h3><ul class="lst ok">
+   <li><span>1</span><div><b>النزيف بعد الولادة</b> بيخف تدريجياً خلال أسابيع. لو بتغيري فوطة كبيرة كل ساعة، أو في تجلطات كبيرة، أو ريحة كعبة، أو حرارة: طوارئ.</div></li>
+   <li><span>2</span><div><b>كآبة ما بعد الولادة الخفيفة</b> (بكاء وتقلب مزاج) شائعة في أول أسبوعين. لو استمرت أكتر، أو منعتك من النوم والأكل والاهتمام بالطفل، كلّمي الطبيبة. ده مرض بيتعالج، ما ضعف منك.</div></li>
+   <li><span>3</span><div><b>مراجعة بعد الولادة</b> خلال 6 أسابيع: الضغط، والجرح، والحالة النفسية، ووسيلة منع الحمل.</div></li>
+   <li><span>4</span><div><b>أي أفكار بإيذاء نفسك أو طفلك:</b> اتصلي بالطوارئ أو كلّمي شخص قريب منك الآن.</div></li>
+  </ul></div>
+  <div class="card"><h3>الرضاعة</h3><ul class="lst ok">
+   <li><span>1</span><div>المولود بيرضع 8 لـ 12 مرة في اليوم تقريباً. رضّعيه حسب طلبه.</div></li>
+   <li><span>2</span><div>علامة إنه بياخد كفايته: 6 حفاضات مبلولة أو أكتر في اليوم بعد أول أسبوع، وزيادة في الوزن.</div></li>
+   <li><span>3</span><div><b>التهاب الثدي:</b> مكان أحمر وسخن وبيوجع مع حرارة. استمري في الرضاعة، وكلّمي الطبيبة لو ما اتحسن خلال يوم.</div></li>
+   <li><span>4</span><div>أكتري المويه والأكل الكويس. أغلب الأدوية الشائعة مناسبة مع الرضاعة، بس اسألي الصيدلي.</div></li>
+  </ul></div>
+  <div class="card"><h3>فحوصات دورية</h3><ul class="lst ok">
+   <li><span>1</span><div><b>الثدي:</b> اعرفي شكل صدرك الطبيعي، وراجعي الطبيبة لو في كتلة أو تغيير في الجلد أو الحلمة. أشعة الماموجرام بتبدأ غالباً من عمر 40 حسب البرنامج في بلدك.</div></li>
+   <li><span>2</span><div><b>عنق الرحم:</b> مسحة عنق الرحم أو فحص فيروس HPV بيبدأ من عمر 25 لـ 30 تقريباً، وبيتعاد كل 3 لـ 5 سنين حسب نوع الفحص.</div></li>
+   <li><span>3</span><div><b>الدم:</b> فقر الدم ونقص فيتامين د شائعين عند النساء، خصوصاً بعد الحمل والرضاعة. اطلبي تحليل لو عندك تعب أو دوخة أو تساقط شعر.</div></li>
+   <li><span>4</span><div><b>الضغط والسكر:</b> قيسيهم مرة في السنة على الأقل، وأكتر لو حصل ليك سكر أو ضغط في الحمل.</div></li>
+  </ul></div>
+  <div class="card"><h3>التغذية والحديد وسن اليأس</h3><ul class="lst ok">
+   <li><span>1</span><div><b>الحديد:</b> في اللحوم والكبدة والعدس والسبانخ. الفيتامين سي (برتقال، ليمون) بيساعد الجسم يمتصه، والشاي مع الأكل بيقلل امتصاصه، فأخريه ساعة بعد الأكل.</div></li>
+   <li><span>2</span><div><b>الكالسيوم وفيتامين د:</b> الألبان والشمس، خصوصاً في الحمل والرضاعة.</div></li>
+   <li><span>3</span><div><b>سن اليأس:</b> الهبّات الساخنة وقلة النوم وتقلب المزاج طبيعية، وفي علاجات بتساعد فيهم. <b>أي نزيف بعد ما الدورة انقطعت سنة كاملة لازم تشوفي فيه طبيبة.</b></div></li>
+  </ul></div>
+ </div>
+ <div class="al r" style="margin-top:16px"><b>طوارئ للمرأة في أي وقت</b>ألم مفاجئ وشديد في أسفل البطن، خصوصاً مع تأخير الدورة (ممكن يكون حمل خارج الرحم). نزيف غزير مع دوخة. ضيق نفس أو ألم في الصدر. اتصلي على <b class="emn">997</b>.</div>
+</div></section>
+</div>
+
+<style>
+footer{background:var(--ink);color:var(--bg);padding:26px 0;font-size:15px}
+footer a{color:var(--sun)}
+</style>
+<footer><div class="wrap">
+ <p style="font-size:18px"><b>إعداد وتطوير: د. إلهام عبد المعز</b></p>
+ <p><b>تنبيه مهم:</b> الحاسبة دي أداة مساعدة للأم وما بتغني عن الطبيب أو الصيدلي. الجرعات محسوبة بالطريقة المعتمدة: باراسيتامول 15 ملغ لكل كجم، كل 4 لـ 6 ساعات، وحد أقصى 4 جرعات في اليوم. إيبوبروفين 10 ملغ لكل كجم، كل 6 لـ 8 ساعات، وحد أقصى 3 جرعات في اليوم، ومن عمر 6 شهور. لو نشرة علبتك أو وصفة الطبيب فيها جرعة مختلفة، اتبعي النشرة أو الطبيب. المضاد الحيوي وجلسات البخار بتمشي على الوصفة بس.</p>
+ <p>المراجع: <a href="https://www.nhs.uk/medicines/paracetamol-for-children/how-and-when-to-give-paracetamol-for-children/">NHS باراسيتامول</a> · <a href="https://www.nhs.uk/medicines/ibuprofen-for-children-old/">NHS إيبوبروفين</a> · <a href="https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx">AAP</a> · <a href="https://medlineplus.gov/ency/patientinstructions/000319.htm">MedlinePlus الحمى</a> · <a href="https://www.rch.org.au/kidsinfo/fact_sheets/fever_in_children/">RCH Melbourne</a></p>
+</div></footer>
+</main>
+
+<style>
+#inst{position:fixed;inset-inline:12px;bottom:12px;z-index:8;max-width:520px;margin-inline:auto;background:var(--card);color:var(--ink);border:2px solid var(--rose);border-radius:22px;padding:16px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .45s ease}
+#inst.on{transform:none}
+#inst h3{color:var(--rose);font-size:20px;margin:0 0 6px;padding-inline-end:40px}
+#inst ol{margin:0;padding-inline-start:20px}#inst li{margin:4px 0}
+#inst .cl{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border:0;border-radius:50%;background:var(--rose2);color:var(--ink);font-size:22px;cursor:pointer}
+#inst .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+#inst .prog{height:4px;border-radius:9px;background:var(--rose2);overflow:hidden;margin-top:10px}#inst .prog i{display:block;height:100%;background:var(--rose);width:100%}
+#inst.on .prog i{transition:width 15s linear;width:0}
+#inst:hover .prog i,#inst.hold .prog i{transition:none;width:100%}
+</style>
+<div id="inst" role="dialog" aria-label="ثبّتي رفيقتك في جوالك">
+ <button class="cl" type="button" id="instX" aria-label="إغلاق">×</button>
+ <h3>ثبّتي "رفيقتك" في جوالك</h3>
+ <div id="instB"></div>
+ <div class="row"><button class="btn ghost" type="button" id="instNo" style="min-height:44px;padding:6px 14px">ما تظهر تاني</button><span class="hint" style="margin:0">بتختفي براها بعد شوية</span></div>
+ <div class="prog"><i></i></div>
+</div>
+<div id="toast" role="alert" style="position:fixed;inset-inline:12px;bottom:12px;z-index:9;display:none;background:var(--grn);color:#fff;border-radius:18px;padding:16px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.3)"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),H=36e5;
+const fT=t=>new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn',{hour:'numeric',minute:'2-digit'}).format(t);
+const fD=t=>new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long'}).format(t);
+const fDT=t=>new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn',{weekday:'short',hour:'numeric',minute:'2-digit'}).format(t);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r1=n=>Math.round(n*10)/10;
+
+const ic={
+ th:'<svg viewBox="0 0 48 48"><rect x="19" y="4" width="10" height="28" rx="5" fill="var(--rose2)" stroke="var(--rose)" stroke-width="3"/><circle cx="24" cy="36" r="8" fill="var(--rose)"/><rect x="22" y="16" width="4" height="18" fill="var(--rose)"/></svg>',
+ bo:'<svg viewBox="0 0 48 48"><rect x="13" y="14" width="22" height="30" rx="6" fill="var(--sky)"/><rect x="17" y="6" width="14" height="9" rx="2" fill="var(--rose)"/><rect x="17" y="24" width="14" height="10" rx="2" fill="#fff"/></svg>',
+ su:'<svg viewBox="0 0 48 48"><path d="M24 4c8 6 10 14 10 22v14H14V26c0-8 2-16 10-22z" fill="var(--sun)" stroke="var(--amb)" stroke-width="2"/></svg>',
+ tu:'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="18" fill="#f9d6bd"/><circle cx="24" cy="26" r="3" fill="var(--rose)"/><path d="M14 18q4-4 8 0M26 32q4 4 8 0" stroke="var(--rose)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+ pi:'<svg viewBox="0 0 48 48"><g transform="rotate(-40 24 24)"><rect x="8" y="16" width="32" height="16" rx="8" fill="var(--sky)"/><path d="M24 16h8a8 8 0 0 1 0 16h-8z" fill="var(--rose)"/></g></svg>',
+ ma:'<svg viewBox="0 0 48 48"><path d="M10 20q14-10 28 0v8q-14 12-28 0z" fill="var(--sky)"/><path d="M24 34v8h10" stroke="var(--mute)" stroke-width="3" fill="none"/><path d="M16 12q3-4 0-8M24 12q3-4 0-8M32 12q3-4 0-8" stroke="var(--mute)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
+};
+
+const M={
+ para:{n:'باراسيتامول شراب أو نقط',s:'خافض حرارة ومسكّن',ic:'th',g:'para',k:'prn',mgkg:15,max1:1000,minH:4,recH:6,max24:4,minAge:3,
+  f:[{id:'p120',l:'شراب 120 ملغ / 5 مل (مثل بنادول بيبي، أدول 120)',c:24},{id:'p160',l:'شراب 160 ملغ / 5 مل',c:32},{id:'p250',l:'شراب 250 ملغ / 5 مل (مثل بنادول 6+، أدول 250)',c:50},{id:'p100d',l:'نقط 100 ملغ / 1 مل (مثل أدول نقط، بنادول نقط)',c:100}]},
+ ibu:{n:'إيبوبروفين شراب',s:'خافض ومضاد التهاب (بروفين، نوروفين)',ic:'bo',g:'ibu',k:'prn',mgkg:10,max1:400,minH:6,recH:8,max24:3,minAge:6,
+  f:[{id:'i100',l:'شراب 100 ملغ / 5 مل (مثل بروفين، نوروفين للأطفال)',c:20},{id:'i200',l:'شراب 200 ملغ / 5 مل (تركيز مضاعف)',c:40},{id:'i50d',l:'نقط 50 ملغ / 1.25 مل',c:40}]},
+ supp:{n:'تحاميل باراسيتامول',s:'خافض حرارة من الشرج',ic:'su',g:'para',k:'prn',mgkg:15,max1:1000,minH:4,recH:6,max24:4,minAge:3,st:[60,80,100,125,150,200,250,300,500]},
+ sim:{n:'نقط المغص والغازات',s:'سيميثيكون (مثل مايليكون، إنفاكول)',ic:'tu',g:'sim',k:'feed',max24:12,
+  f:[{id:'s20',l:'20 ملغ في كل 0.3 مل (مثل مايليكون)',c:20/0.3},{id:'s40',l:'40 ملغ في كل 1 مل (مثل إنفاكول)',c:40}]},
+ abx:{n:'مضاد حيوي',s:'حسب وصفة الطبيب فقط',ic:'pi',g:'abx',k:'rx'},
+ neb:{n:'جلسة بخار',s:'حسب وصفة الطبيب فقط',ic:'ma',g:'neb',k:'rx'}
+};
+const GN={para:'باراسيتامول (شراب/نقط/تحاميل)',ibu:'إيبوبروفين',sim:'نقط المغص',abx:'المضاد الحيوي',neb:'جلسة البخار'};
+
+const SX=[
+ {lv:3,h:'علامات خطر',c:'var(--red)',it:[
+  ['br','صعوبة في التنفس أو زرقة في الشفايف','صعوبة التنفس أو الزرقة'],
+  ['sz','تشنج أو رجفة في الجسم','التشنج: نوّميه على جنبه، وما تدخلي حاجة في فمه'],
+  ['le','خامل جداً أو صعب يصحى','الخمول الشديد'],
+  ['ra','طفح ما بيختفي لما تضغطي عليه بكوباية','الطفح اللي ما بيختفي بالضغط'],
+  ['nk','تيبّس في الرقبة أو يافوخ منفوخ','تيبّس الرقبة أو انتفاخ اليافوخ'],
+  ['dh','ما بلّ الحفاضة 8 ساعات أو أكتر، أو فمه ناشف جداً','الجفاف الشديد'],
+  ['gv','استفراغ أخضر أو دم في الاستفراغ أو البراز','الاستفراغ الأخضر أو الدم'],
+  ['po','بلع دواء أو مادة غلط، أو أخد جرعة زايدة','البلع بالغلط أو الجرعة الزايدة (خدي العلبة معاكي)']]},
+ {lv:2,h:'محتاج طبيب',c:'var(--amb)',it:[
+  ['f3','حمى أكتر من 3 أيام','الحمى الطويلة'],
+  ['ea','ألم في الأذن أو إفرازات منها','ألم الأذن'],
+  ['th','ألم حلق شديد أو صعوبة في البلع','ألم الحلق الشديد'],
+  ['cw','كحة مع نفس سريع أو صفير','الكحة مع النفس السريع'],
+  ['dv','إسهال كتير أو استفراغ متكرر','الإسهال أو الاستفراغ المتكرر: أديه محلول جفاف بكميات صغيرة ومتكررة'],
+  ['ur','ألم أو حرقان مع البول','حرقان البول'],
+  ['ey','عيون حمراء مع إفرازات','احمرار العيون مع الإفرازات'],
+  ['ab','ألم بطن مستمر أو في جهة واحدة','ألم البطن المستمر']]},
+ {lv:1,h:'رعاية في البيت',c:'var(--grn)',it:[
+  ['fv','حمى والطفل نشيط وبيلعب وبيشرب','حمى خفيفة: سوائل ولبس خفيف وخافض لو متضايق','para'],
+  ['pn','ألم بسيط (تسنين أو رضة خفيفة)','الألم البسيط: مسكّن عند الحاجة','para'],
+  ['cl','رشح أو زكام أو انسداد أنف','الزكام: محلول ملحي للأنف وشفاط، ورفع راسه شوية. ما تدي أدوية زكام مركبة تحت 6 سنين'],
+  ['cg','كحة خفيفة من غير تعب في النفس','الكحة الخفيفة: سوائل دافية. العسل فقط لو عمره فوق سنة'],
+  ['gs','غازات أو مغص رضيع بعد الرضاعة','الغازات: تجشئة بعد الرضعة، وتدليك البطن مع عقارب الساعة، ونقط المغص','sim']]}
+];
+function renderSx(){$('sx').innerHTML=SX.map(g=>`<div class="card" style="border-top:6px solid ${g.c}"><h3>${g.h}</h3>${g.it.map(i=>`<label class="chk"><input type="checkbox" data-sx="${i[0]}" ${S.sx&&S.sx[i[0]]?'checked':''}> ${i[1]}</label>`).join('')}</div>`).join('')}
+function triage(){
+ S.sx=S.sx||{};const on=SX.map(g=>({...g,it:g.it.filter(i=>S.sx[i[0]])}));
+ const a=ageM(),t=T();const inf=hasAge()&&a<3&&t!=null&&t>=38;
+ const r=on[0].it,y=on[1].it,gr=on[2].it;let h='';
+ if(!r.length&&!y.length&&!gr.length&&!inf){$('tri').innerHTML='';return}
+ if(r.length||inf)h=`<div class="tri" style="background:var(--red)"><h3>امشي الطوارئ الآن</h3><ul>${inf?'<li>رضيع تحت 3 شهور وحرارته 38 أو أكتر</li>':''}${r.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>اتصلي على ${EN()} لو الحالة ما بتسمح تتحركي. ما تأخري المشوار عشان الدواء أو الحمام.</p></div>`;
+ else if(y.length)h=`<div class="tri" style="background:#b7791f"><h3>اعرضيه على طبيب اليوم</h3><ul>${y.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>ممكن تحتاج فحص، وأحياناً مضاد حيوي، والطبيب بس هو اللي بيقرر ده. لحدي ما توصلي ممكن تستعملي الخافض للحمى أو الألم.</p><button class="btn" type="button" data-go="para">احسبي جرعة الخافض</button></div>`;
+ else{const go=[...new Set(gr.map(i=>i[3]).filter(Boolean))];h=`<div class="tri" style="background:var(--grn)"><h3>تقدري تهتمي بيه في البيت</h3><ul>${gr.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>راقبيه كويس، ولو ظهرت أي علامة خطر أو ما اتحسن خلال يومين أو تلاتة، اعرضيه على الطبيب.</p>${go.map(k=>`<button class="btn" type="button" data-go="${k}">احسبي جرعة ${k==='sim'?'نقط المغص':'الخافض'}</button>`).join('')}</div>`}
+ if((r.length||inf)&&y.length)h+=`<p class="hint">كمان لاحظنا: ${y.map(i=>i[2]).join('، ')}.</p>`;
+ $('tri').innerHTML=h;
+}
+
+let S={med:'para',f:{},log:[],fired:[],sx:{},kids:[{id:'k1'}],cur:'k1',kf:{k1:{}},w:{},periods:[],ct:[],kick:null,ws:{},gs:{}};
+const save=()=>{if(S.log.length>600)S.log=S.log.slice(-600);const p=pers();if(p!==lastStr){lastStr=p;S.at=Date.now();push()}try{localStorage.setItem('dose-calc-v1',JSON.stringify(S))}catch(e){}};
+const FIELDS=['kidName','ageY','ageM','wt','temp','form','abxMl','abxEvery','abxDays','abxName','nebEvery','nebName','ibuDeh','ibuPox','ibuAst'];
+
+function readF(){FIELDS.forEach(i=>{const e=$(i);if(e)S.f[i]=e.type==='checkbox'?e.checked:e.value});S.f.fev=$('fevNo').checked?'no':'yes'}
+function writeF(){FIELDS.forEach(i=>{const e=$(i);if(!e)return;if(e.type==='checkbox')e.checked=!!S.f[i];else if(S.f[i]!=null)e.value=S.f[i];else if(e.tagName!=='SELECT')e.value=''});(S.f.fev==='no'?$('fevNo'):$('fevYes')).checked=true}
+
+function tiles(){$('tiles').innerHTML=Object.entries(M).map(([k,m])=>`<button type="button" class="tile" data-k="${k}" aria-pressed="${S.med===k}">${ic[m.ic]}<span><b>${m.n}</b><small>${m.s}</small></span></button>`).join('')}
+
+function formBox(){
+ const m=M[S.med];let h='';
+ if(m.f)h=`<div style="margin-top:16px"><label for="form">التركيز المكتوب على العلبة</label><select class="in" id="form">${m.f.map(o=>`<option value="${o.id}">${o.l}</option>`).join('')}</select><p class="hint">التركيز مكتوب على العلبة بالملغ لكل مل. اتأكدي إنه نفس اللي اخترتيه.</p></div>`;
+ if(m.st)h=`<div style="margin-top:16px"><label for="form">تركيز التحميلة اللي عندك</label><select class="in" id="form"><option value="">— اختاري —</option>${m.st.map(s=>`<option value="${s}">${s} ملغ</option>`).join('')}</select><p class="hint">ما تقطعي التحميلة إلا لو قال ليك الصيدلي.</p></div>`;
+ if(S.med==='ibu')h+=`<div style="margin-top:12px"><p style="font-weight:700;margin:0">هل عند الطفل أي من دي؟</p>
+  <label class="chk"><input type="checkbox" id="ibuDeh"> استفراغ أو إسهال أو ما بيشرب كويس (جفاف)</label>
+  <label class="chk"><input type="checkbox" id="ibuPox"> جديري مائي (عنقز)</label>
+  <label class="chk"><input type="checkbox" id="ibuAst"> ربو بيتعب مع المسكنات</label></div>`;
+ if(S.med==='abx')h=`<div class="al b" style="margin-top:16px"><b>المضاد الحيوي بيتوصف حسب الالتهاب ووزن الطفل.</b> ما بنحسبه هنا. أدخلي الجرعة المكتوبة في الوصفة أو على ملصق الصيدلية، والحاسبة بتنظم المواعيد.</div>
+  <div class="grid"><div><label for="abxName">اسم الدواء</label><input class="in" id="abxName" placeholder="مثلاً أوجمنتين"></div>
+  <div><label for="abxMl">الجرعة حسب الوصفة (مل)</label><input class="in" id="abxMl" type="number" inputmode="decimal" step="0.1" min="0"></div>
+  <div><label for="abxEvery">كل كم ساعة</label><select class="in" id="abxEvery"><option value="8">كل 8 ساعات (3 مرات)</option><option value="12">كل 12 ساعة (مرتين)</option><option value="6">كل 6 ساعات (4 مرات)</option><option value="24">مرة في اليوم</option></select></div>
+  <div><label for="abxDays">لمدة كم يوم</label><input class="in" id="abxDays" type="number" inputmode="numeric" min="1" max="30" placeholder="مثلاً 7"></div></div>`;
+ if(S.med==='neb')h=`<div class="al b" style="margin-top:16px"><b>دواء الجلسة وكميته بيحددهم الطبيب</b> (مثل فنتولين أو بلميكورت أو محلول ملحي). أدخلي المواعيد حسب الوصفة.</div>
+  <div class="grid"><div><label for="nebName">دواء الجلسة</label><input class="in" id="nebName" placeholder="مثلاً فنتولين"></div>
+  <div><label for="nebEvery">كل كم ساعة</label><select class="in" id="nebEvery"><option value="6">كل 6 ساعات</option><option value="4">كل 4 ساعات</option><option value="8">كل 8 ساعات</option><option value="12">كل 12 ساعة</option></select></div></div>`;
+ $('formBox').innerHTML=h;
+ $('feverBox').style.display=(m.k==='prn')?'':'none';
+ writeF();
+}
+
+const ageM=()=>(+S.f.ageY||0)*12+(+S.f.ageM||0);
+const hasAge=()=>S.f.ageY!==''&&S.f.ageY!=null||S.f.ageM!==''&&S.f.ageM!=null;
+const W=()=>parseFloat(S.f.wt);
+const T=()=>{const t=parseFloat(S.f.temp);return isNaN(t)?null:t};
+
+function grp(g,kid=S.cur){return S.log.filter(e=>e.g===g&&e.kid===kid).sort((a,b)=>a.t-b.t)}
+function nextOf(g,now=Date.now(),kid=S.cur){
+ const L=grp(g,kid);if(!L.length)return null;const last=L[L.length-1];
+ const med=M[last.k];
+ if(g==='para'||g==='ibu'){const m=g==='para'?M.para:M.ibu;
+  const d24=L.filter(e=>e.t>now-24*H);let earliest=last.t+m.minH*H;let full=false;
+  if(d24.length>=m.max24){full=true;earliest=Math.max(earliest,d24[d24.length-m.max24].t+24*H)}
+  return {g,last,earliest,rec:Math.max(earliest,last.t+m.recH*H),n24:d24.length,max24:m.max24,full,prn:true}}
+ if(g==='sim'){const d24=L.filter(e=>e.t>now-24*H);return {g,last,earliest:d24.length>=12?d24[d24.length-12].t+24*H:now,n24:d24.length,max24:12,feed:true}}
+ const ev=+(last.every||8);return {g,last,earliest:last.t+ev*H,rec:last.t+ev*H,rx:true,ev,start:L[0].t,days:+last.days||0,n:L.length}
+}
+
+function al(c,t,b){return `<div class="al ${c}"><b>${t}</b>${b||''}</div>`}
+
+function compute(){
+ const m=M[S.med],w=W(),a=ageM(),t=T(),fev=S.f.fev;let big='',A='';S._dose=null;
+ if(m.k==='rx'){$('big').innerHTML=rxBig();$('alerts').innerHTML=rxInfo();return}
+ // fever alerts
+ if(m.k==='prn'){
+  if(hasAge()&&a<3&&(fev==='yes'&&(t==null||t>=38)))A+=al('r','طفل تحت 3 شهور مع حمى = طوارئ الآن','لو حرارته 38 أو أكتر، امشي الطوارئ فوراً. ما تديه خافض قبل الطبيب.');
+  if(t!=null&&t>=40)A+=al('r','حرارة 40 أو أكتر','اتصلي بالطبيب أو امشي الطوارئ الآن. ابدئي الكمادات الفاترة في الطريق (الإرشادات تحت).');
+  else if(t!=null&&t>=39&&hasAge()&&a<12)A+=al('y','حرارة عالية لرضيع','الرضيع تحت سنة وحرارته 39 أو أكتر لازم يكلّموا عليه الطبيب اليوم.');
+  if(t!=null&&t<35)A+=al('r','حرارة منخفضة جداً','حرارة أقل من 35 علامة خطر، خصوصاً للرضع. امشي الطوارئ ودفّي الطفل.');
+  if(t!=null&&t>=37.5&&t<38&&fev==='yes')A+=al('b','الحرارة دي لسه ما وصلت حمى','الحمى تبدأ من 38. الخافض بيتعطى لو الطفل متضايق، مش عشان الرقم بس.');
+ }
+ if(!w||w<2){$('big').innerHTML='<p style="font-size:20px">أدخلي وزن الطفل عشان نحسب الجرعة.</p>';$('alerts').innerHTML=A+(m.k==='rx'?rxInfo():'');return}
+ if(w>80){$('big').innerHTML='<p>الوزن ده كبير. اتأكدي إنه بالكيلو.</p>';$('alerts').innerHTML=A;return}
+ if(m.k==='prn'){
+  if(!hasAge()){big='<p style="font-size:20px">أدخلي عمر الطفل كمان.</p>'}
+  else if(a<m.minAge){
+   big=S.med==='ibu'?`<h3>الإيبوبروفين ما مناسب لعمره</h3><p>ما بيتعطى تحت 6 شهور إلا بإرشاد الطبيب. استعملي باراسيتامول بدلاً منه${a<3?' بعد ما يشوفه الطبيب':''}.</p>`
+    :`<h3>تحت 3 شهور: الطبيب أولاً</h3><p>ما تديه خافض حرارة إلا بكلام الطبيب. لو جرعة بعد التطعيم في عمر شهرين، اتبعي كلام الطبيب أو الممرضة.</p>`;
+  } else if(S.med==='ibu'&&(S.f.ibuDeh||S.f.ibuPox)){
+   big=`<h3>ما تدي إيبوبروفين الآن</h3><p>${S.f.ibuDeh?'مع الجفاف أو الاستفراغ أو الإسهال ممكن يضر الكلى. ':''}${S.f.ibuPox?'مع الجديري المائي ممكن يسبب التهابات جلدية خطيرة. ':''}استعملي باراسيتامول بدلاً منه، واستشيري الطبيب.</p>`;
+  } else {
+   const target=Math.min(w*m.mgkg,m.max1);let doseTxt,mg;
+   if(m.st){const s=+S.f.form;const ok=m.st.filter(x=>x<=target&&x>=w*10);const rec=ok.length?ok[ok.length-1]:(m.st.filter(x=>x<=target).pop()||null);
+    if(!s){big=`<p>الجرعة المناسبة لوزنه تقريباً <b>${Math.round(target)} ملغ</b>.</p><h3>${rec?`التحميلة المناسبة: ${rec} ملغ`:'ما في تحميلة مناسبة لوزنه في القائمة'}</h3><p>اختاري تركيز التحميلة اللي عندك.</p>`}
+    else if(s>target){big=`<h3>التحميلة دي أكبر من جرعته</h3><p>${s} ملغ أكتر من الحد لوزنه (${Math.round(target)} ملغ). ما تستعمليها.${rec?` المناسب ليه ${rec} ملغ.`:''}</p>`;}
+    else{doseTxt=`تحميلة واحدة ${s} ملغ`;mg=s;
+     big=`<p>الجرعة</p><div class="ml">1 <small>تحميلة ${s} ملغ</small></div>${s<w*10?'<p>التحميلة دي أقل من الجرعة المثالية لوزنه، وممكن تكون أضعف تأثيراً. اسألي الصيدلي عن تركيز أنسب.</p>':''}`}
+   } else {
+    const f=m.f.find(o=>o.id===S.f.form)||m.f[0];const ml=Math.floor(target/f.c*10)/10;mg=Math.round(ml*f.c);doseTxt=`${ml} مل (${mg} ملغ)`;
+    big=`<p>الجرعة</p><div class="ml">${ml} <small>مل</small></div><p>يعني ${mg} ملغ. اسحبيها بالسرنجة اللي جاية مع نفس العلبة.</p>`}
+   if(doseTxt){S._dose=doseTxt;S._mg=mg;
+    big+=`<ul><li>كل ${m.recH} ساعات عند الحاجة${m.minH<m.recH?`، وأقل فترة ${m.minH} ساعات`:''}.</li><li>حد أقصى ${m.max24} جرعات في 24 ساعة.</li><li>${w>=40?'لا تتعدي جرعة الكبار.':'الجرعة محسوبة بالوزن.'}</li></ul>`}
+   else S._dose=null;
+  }
+  const nx=nextOf(m.g);
+  if(fev==='no'&&hasAge()&&a>=m.minAge)A=al('g','الحمى نزلت؟ ما في داعي لجرعة هسي','الخافض بيتعطى عند الحاجة بس. لو الحرارة رجعت، ارجعي هنا وشوفي موعد الجرعة المسموح.')+A;
+  if(nx){const now=Date.now();
+   if(nx.full&&nx.earliest>now)A+=al('r',`وصل للحد الأقصى: ${nx.n24} جرعات في 24 ساعة`,`ما تدي ${GN[m.g]} قبل ${fDT(nx.earliest)}. استعملي الكمادات، ولو الحمى ما نزلت كلّمي الطبيب.`);
+   else if(nx.earliest>now)A+=al('y',`الجرعة الجاية مسموحة الساعة ${fT(nx.earliest)}`,`آخر جرعة ${GN[m.g]} كانت ${fT(nx.last.t)}. ما تديه قبل الموعد. لو لسه في حمى، استعملي الكمادات الفاترة لحدي الموعد.`);
+   else A+=al('g','مسموح يدّي جرعة الآن لو لسه في حمى',`آخر جرعة كانت ${fDT(nx.last.t)}. في آخر 24 ساعة اتعطت ${nx.n24} من ${nx.max24}.`);
+  }
+  const other=m.g==='para'?nextOf('ibu'):nextOf('para');
+  if(other&&Date.now()-other.last.t<8*H)A+=al('b','الطفل أخد خافض تاني قريب',`آخر جرعة ${GN[other.g]} كانت ${fT(other.last.t)}. التبادل بين الخافضين يكون بإرشاد الطبيب، وما تديهم في نفس الوقت.`);
+  if(S.med==='ibu'&&S.f.ibuAst)A+=al('y','ربو','لو المسكنات قبل كده زادت عليه الكحة أو ضيق النفس، ما تدي إيبوبروفين.');
+  if(S.med==='ibu')A+=al('b','أديه بعد الأكل أو الرضاعة','وخلّيه يشرب سوائل كفاية.');
+ }
+ if(m.k==='feed'){
+  if(!hasAge())big='<p style="font-size:20px">أدخلي عمر الطفل كمان.</p>';
+  else{const mgd=a<24?20:40;const f=m.f.find(o=>o.id===S.f.form)||m.f[0];const ml=r1(mgd/f.c);S._dose=`${ml} مل (${mgd} ملغ)`;
+   big=`<p>الجرعة</p><div class="ml">${ml} <small>مل</small></div><p>يعني ${mgd} ملغ. ${a<24?'تحت سنتين: 20 ملغ.':'فوق سنتين: 40 ملغ.'}</p><ul><li>مع الرضعة أو بعد الأكل وقبل النوم.</li><li>حد أقصى 12 جرعة في اليوم.</li><li>لو نشرة علبتك مختلفة، اتبعي النشرة.</li></ul>`;
+   const nx=nextOf('sim');if(nx)A+=nx.n24>=12?al('r','وصل 12 جرعة في 24 ساعة',`ما تدي أكتر قبل ${fDT(nx.earliest)}.`):al('g',`اتعطت ${nx.n24} من 12 في آخر 24 ساعة`,'');}
+  A+=al('y','متى يكون المغص طوارئ؟','بكاء ما بيهدى أبداً، أو استفراغ أخضر، أو دم في البراز، أو بطن منفوخ وقاسي، أو حمى مع المغص: امشي الطبيب فوراً.');
+ }
+ if(m.k==='rx'){big=rxBig();A+=rxInfo()}
+ $('big').innerHTML=big;$('alerts').innerHTML=A;
+}
+function rxBig(){
+ if(S.med==='abx'){const ml=parseFloat(S.f.abxMl),ev=+S.f.abxEvery||8;
+  if(!ml){S._dose=null;return '<p style="font-size:20px">أدخلي الجرعة المكتوبة في الوصفة.</p>'}
+  S._dose=`${ml} مل`;const nx=nextOf('abx');
+  let h=`<p>${esc(S.f.abxName||'المضاد الحيوي')}</p><div class="ml">${ml} <small>مل</small></div><p>كل ${ev} ساعة${S.f.abxDays?` لمدة ${+S.f.abxDays} أيام`:''}، حسب الوصفة.</p>`;
+  if(nx){const day=Math.floor((Date.now()-nx.start)/(24*H))+1;h+=`<ul><li>الجرعة الجاية الساعة ${fT(nx.earliest)}.</li>${nx.days?`<li>اليوم ${Math.min(day,nx.days)} من ${nx.days}${day>nx.days?' — الكورس خلص':''}.</li>`:''}</ul>`}
+  else h+=`<p>مواعيد اقتراح من الآن: ${[0,1,2,3].slice(0,Math.round(24/ev)).map(i=>fT(Date.now()+i*ev*H)).join(' · ')}</p>`;
+  return h}
+ const ev=+S.f.nebEvery||6;S._dose='جلسة';const nx=nextOf('neb');
+ return `<p>${esc(S.f.nebName||'جلسة البخار')}</p><div class="ml">كل ${ev} <small>ساعات</small></div><p>${nx?`الجلسة الجاية الساعة ${fT(nx.earliest)}.`:'سجّلي أول جلسة عشان يطلع الموعد الجاي.'}</p>`;
+}
+function rxInfo(){
+ if(S.med==='abx')return al('y','قواعد المضاد الحيوي','كمّلي الكورس كله حتى لو الطفل اتحسن. ما تزيدي الجرعة ولا تديه مضاد حيوي متبقي من قبل أو موصوف لطفل تاني. لو ترجّع خلال نص ساعة من الجرعة، اسألي الصيدلي.')+al('r','وقفي واتصلي بالطبيب لو','طلع طفح أو تورم في الوش أو الشفايف، أو صعوبة تنفس، أو إسهال شديد.');
+ return al('b','طريقة الجلسة','الطفل يكون قاعد أو مسنود. الكمامة مقفولة على الأنف والفم. الجلسة 10 لـ 15 دقيقة لحدي ما يخلص البخار. بعد بخاخ الكورتيزون (مثل بلميكورت)، امسحي وشه وأديه مويه.')+al('r','امشي الطوارئ لو','التنفس لسه صعب بعد الجلسة، أو صدره بيدخل لجوة، أو شفايفه زرقة، أو محتاج جلسة أقرب من كل 4 ساعات.');
+}
+
+function renderNext(){
+ const now=Date.now();const gs=['para','ibu','sim','abx','neb'];let h='';
+ gs.forEach(g=>{const nx=nextOf(g);if(!nx)return;
+  if(nx.prn&&now-nx.last.t>30*H)return;if(nx.feed&&now-nx.last.t>24*H)return;
+  if(nx.rx&&nx.days&&now>nx.start+nx.days*24*H)return;
+  const due=nx.earliest<=now;const left=nx.earliest-now;
+  const cd=due?(nx.prn?'مسموح الآن':nx.feed?'مع الرضعة':'حان الموعد'):`${Math.floor(left/H)}:${String(Math.floor(left%H/6e4)).padStart(2,'0')}:${String(Math.floor(left%6e4/1e3)).padStart(2,'0')}`;
+  h+=`<div class="nxc ${due?'due':''}"><h3>${GN[g]}</h3><div class="cd">${cd}</div><p>آخر مرة: ${fDT(nx.last.t)} — ${esc(nx.last.txt)}</p><p>${nx.feed?`${nx.n24} من 12 في 24 ساعة`:`الجاية: ${fDT(nx.earliest)}`}${nx.prn?` · ${nx.n24}/${nx.max24} في 24 ساعة`:''}</p>${nx.prn?'<p>بتتعطى بس لو لسه في حمى أو ألم.</p>':''}</div>`});
+ $('next').innerHTML=h||'<p class="hint">لسه ما سجّلتي أي جرعة.</p>';
+}
+function renderLog(){
+ const L=S.log.filter(e=>e.kid===S.cur).sort((a,b)=>b.t-a.t);
+ $('logT').innerHTML=L.length?L.map(e=>`<tr><td>${fDT(e.t)}</td><td>${esc(e.name)}</td><td>${esc(e.txt)}</td><td><button class="x" data-del="${e.id}" type="button">حذف</button></td></tr>`).join(''):'<tr><td colspan="4" class="hint">السجل فاضي.</td></tr>';
+}
+function all(){compute();renderNext();renderLog();triage();kidsBar();save()}
+
+function doseT(){const v=$('doseTime').value;const d=new Date();if(!v)return d.getTime();const[h,mi]=v.split(':');d.setHours(+h,+mi,0,0);let t=d.getTime();if(t>Date.now()+5*6e4)t-=24*H;return t}
+function setNow(){const d=new Date();$('doseTime').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+
+let pending=false;
+function logDose(force){
+ const m=M[S.med];if(!S._dose){$('logMsg').innerHTML=al('y','ما في جرعة محسوبة','كمّلي البيانات فوق أولاً.');return}
+ const t=doseT();
+ if(m.k==='prn'&&!force){const nx=nextOf(m.g,t);
+  if(nx&&nx.earliest>t+60e3){pending=true;
+   $('logMsg').innerHTML=al('r',nx.full?'ده بيتعدى الحد الأقصى في اليوم':'لسه ما جا موعد الجرعة',`المسموح بعد ${fDT(nx.earliest)}. ما تديها قبل كده.`)+`<button class="btn warn" type="button" id="forceBtn">أديتها فعلاً، سجّليها</button>`;return}}
+ const e={id:Date.now()+''+Math.random().toString(36).slice(2,6),kid:S.cur,k:S.med,g:m.g,t,txt:S._dose,name:S.med==='abx'?(S.f.abxName||m.n):S.med==='neb'?(S.f.nebName||m.n):m.n};
+ if(S.med==='abx'){e.every=+S.f.abxEvery||8;e.days=+S.f.abxDays||0}
+ if(S.med==='neb'){e.every=+S.f.nebEvery||6}
+ S.log.push(e);
+ let msg=al('g','اتسجّلت ✓',`${esc(e.name)} — ${esc(e.txt)} الساعة ${fT(t)}.`);
+ if(force&&m.k==='prn'){const nx=nextOf(m.g);const lim=m.g==='para'?4:3;const dd=S.log.filter(x=>x.g===m.g&&x.kid===S.cur&&x.t>t-24*H);
+  if(dd.length>lim||dd.some(x=>x!==e&&Math.abs(x.t-t)<(m.minH-1)*H)&&m.g==='para')msg=al('r','احتمال جرعة زائدة','اتصلي بالطوارئ أو مركز السموم الآن حتى لو الطفل كويس. أعراض الزيادة بتتأخر. خدي العلبة معاكي.')+msg}
+ $('logMsg').innerHTML=msg;pending=false;all();
+}
+
+// alarms
+let ac=null;
+function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.22)})}catch(e){}}
+function fire(txt){const el=$('toast');el.textContent=txt+'  (اضغطي للإخفاء)';el.style.display='block';beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+ try{if(window.Notification&&Notification.permission==='granted'){const o={body:txt,icon:'icon-192.png',badge:'icon-192.png',tag:'dose',renotify:true,vibrate:[300,150,300]};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('رفيقتك',o));else new Notification('رفيقتك',o)}}catch(e){}}
+function checkAlarms(){const now=Date.now();S.kids.forEach(k=>['para','ibu','abx','neb'].forEach(g=>{const nx=nextOf(g,now,k.id);if(!nx)return;const at=nx.earliest;if(at>now||now-at>10*6e4)return;const key=k.id+g+at;const who=(S.kf[k.id]||{}).kidName;if(S.fired.includes(key))return;S.fired.push(key);S.fired=S.fired.slice(-40);save();
+ fire((who?who+': ':'')+(nx.prn?`ممكن تدي ${GN[g]} الآن لو لسه في حمى. قيسي الحرارة أولاً.`:`حان موعد ${GN[g]}: ${nx.last.txt}`));renderNext()}))}
+
+function tick(){const d=new Date();$('clk').textContent=fT(d);$('clkd').textContent=fD(d);renderNext();checkAlarms();liveW()}
+
+// events
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;readF();S.med=b.dataset.k;delete S.f.form;tiles();formBox();readF();all()});
+const onIn=e=>{if(!e.target.closest('.card')||e.target.dataset.sx||e.target.dataset.tx)return;readF();readW();all();allW()};
+document.addEventListener('input',onIn);document.addEventListener('change',onIn);
+$('sx').addEventListener('change',e=>{const k=e.target.dataset.sx;if(!k)return;S.sx[k]=e.target.checked;triage();save()});
+$('tri').addEventListener('click',e=>{const k=e.target.dataset.go;if(!k)return;readF();S.med=k;delete S.f.form;tiles();formBox();readF();all();$('tiles').scrollIntoView({behavior:'smooth',block:'center'})});
+$('logBtn').addEventListener('click',()=>logDose(false));
+$('nowBtn').addEventListener('click',setNow);
+$('logMsg').addEventListener('click',e=>{if(e.target.id==='forceBtn')logDose(true)});
+$('logT').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;S.log=S.log.filter(x=>x.id!==id);all()});
+let clr=0;$('clearBtn').addEventListener('click',()=>{if(!clr){clr=1;$('clearBtn').textContent='اضغطي تاني للتأكيد';setTimeout(()=>{clr=0;$('clearBtn').textContent='امسحي السجل كله'},4000);return}S.log=[];S.fired=[];clr=0;$('clearBtn').textContent='امسحي السجل كله';all()});
+$('toast').addEventListener('click',()=>$('toast').style.display='none');
+$('notifBtn').addEventListener('click',async()=>{beep();let ok=false;try{if(window.Notification){const p=await Notification.requestPermission();ok=p==='granted'}}catch(e){}
+ $('notifMsg').textContent=ok?'التنبيه شغّال ✓ خلي التطبيق مفتوح أو في الخلفية عشان يرن في الموعد.':'الصوت والتنبيه داخل الصفحة شغالين طالما الصفحة مفتوحة. إشعارات الجوال ما متاحة هنا، فاضبطي منبّه على الوقت الظاهر.'});
+$('copyBtn').addEventListener('click',async()=>{const lines=['para','ibu','abx','neb'].map(nextOf).filter(Boolean).map(nx=>`${GN[nx.g]}: الجاية ${fDT(nx.earliest)}`);const txt=lines.join('\n')||'لا توجد جرعات مسجلة';try{await navigator.clipboard.writeText(txt);$('notifMsg').textContent='اتنسخت المواعيد ✓'}catch(e){$('notifMsg').textContent=txt}});
+
+// ===== kids =====
+function kidsBar(){$('kids').innerHTML=S.kids.map((k,i)=>`<button type="button" class="kid" data-kid="${k.id}" aria-pressed="${k.id===S.cur}">${esc((S.kf[k.id]||{}).kidName||('طفل '+(i+1)))}</button>`).join('')+`<button type="button" class="kid" data-kid="+">+ طفل جديد</button>${S.kids.length>1?`<button type="button" class="kid" data-kid="-" style="color:var(--red)">${S._delk?'اضغطي تاني للحذف':'حذف الطفل ده'}</button>`:''}`}
+function setKid(id){readF();S.cur=id;S.kf[id]=S.kf[id]||{};S.f=S.kf[id];kidsBar();formBox();writeF();readF();all()}
+$('kids').addEventListener('click',e=>{const id=e.target.dataset.kid;if(!id)return;
+ if(id==='+'){const n='k'+Date.now();S.kids.push({id:n});setKid(n);$('kidName').focus();return}
+ if(id==='-'){if(!S._delk){S._delk=1;kidsBar();setTimeout(()=>{S._delk=0;kidsBar()},4000);return}S._delk=0;const c=S.cur;S.kids=S.kids.filter(k=>k.id!==c);delete S.kf[c];S.log=S.log.filter(x=>x.kid!==c);setKid(S.kids[0].id);return}
+ setKid(id)});
+
+// ===== routing =====
+function route(){let h=decodeURIComponent(location.hash.slice(1))||'home';let tab=$('tab-'+h),tgt=null;
+ if(!tab){tgt=$(h);tab=tgt&&tgt.closest('.tab')}if(!tab){tab=$('tab-home')}
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===tab));
+ const name=tab.id.slice(4);
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ try{document.querySelector('.tabs a[aria-current]').scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
+if(h==='share')report();
+ if(tgt)setTimeout(()=>tgt.scrollIntoView({behavior:'smooth'}),30);else{const n=document.querySelector('.tabs');if(scrollY>n.offsetTop)scrollTo({top:n.offsetTop})}}
+
+// ===== dates =====
+const D0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);if(!a||!b||!c)return null;return new Date(a,b-1,c)};
+const ad=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const df=(a,b)=>Math.round((a-b)/864e5);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fDa=d=>new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+const fDs=d=>new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn',{day:'numeric',month:'long'}).format(d);
+
+const WF=['pLmp','pCyc','pEdd','pUsDate','pUsW','pUsDy','pH','pW0','pWn','cLast','cLen','cDur'];
+function readW(){WF.forEach(i=>S.w[i]=$(i).value);S.w.pm=$('pmU').checked?'U':$('pmE').checked?'E':'L'}
+function writeW(){WF.forEach(i=>{if(S.w[i]!=null)$(i).value=S.w[i]});$('pm'+(S.w.pm||'L')).checked=true}
+
+// ===== pregnancy =====
+const FR=[[4,'بذرة سمسم'],[6,'حبة عدس'],[7,'حبة توت'],[8,'حبة فراولة صغيرة'],[10,'حبة فراولة'],[11,'حبة تين'],[12,'ليمونة صغيرة'],[14,'ليمونة'],[15,'تفاحة'],[16,'أفوكادو'],[17,'رمانة'],[18,'بطاطا حلوة'],[19,'مانجا'],[20,'موزة'],[21,'جزرة كبيرة'],[23,'جريب فروت'],[24,'كوز ذرة'],[25,'قرنبيط'],[26,'خسة'],[27,'ملفوف'],[28,'باذنجانة'],[30,'خيارة كبيرة'],[31,'جوزة هند'],[33,'أناناسة'],[34,'شمامة'],[36,'بابايا'],[38,'قرعة صغيرة'],[39,'بطيخة صغيرة']];
+const MS=[[6,8,'أول زيارة: تأكيد نبض الجنين بالسونار، وتحاليل الدم والبول'],[11,14,'سونار الأسبوع 12 وفحص الكروموسومات حسب المتابعة'],[18,22,'السونار التفصيلي لأعضاء الجنين'],[24,28,'فحص سكر الحمل'],[27,36,'لقاح السعال الديكي (Tdap) لحماية المولود'],[28,28,'فحص الأنيميا، وإبرة Anti-D لو فصيلتك سالبة'],[28,40,'مراقبة حركة الجنين كل يوم'],[36,37,'مسحة البكتيريا العقدية (GBS) ووضعية الجنين'],[37,37,'الحمل مكتمل. جهزي شنطة المستشفى'],[40,40,'الموعد المتوقع للولادة'],[41,42,'لو ما ولدتي، الطبيبة بتناقش معاك التحريض']];
+function preg(){
+ const w=S.w;let L=null;
+ if(w.pm==='L'&&pd(w.pLmp))L=ad(pd(w.pLmp),(+w.pCyc||28)-28);
+ if(w.pm==='E'&&pd(w.pEdd))L=ad(pd(w.pEdd),-280);
+ if(w.pm==='U'&&pd(w.pUsDate)&&w.pUsW!=='')L=ad(pd(w.pUsDate),-((+w.pUsW)*7+(+w.pUsDy||0)));
+ $('pmLbox').style.display=w.pm==='L'?'':'none';$('pmUbox').style.display=w.pm==='U'?'':'none';$('pmEbox').style.display=w.pm==='E'?'':'none';
+ S._ga=null;
+ if(!L){$('pRes').innerHTML='<p style="font-size:20px">أدخلي التاريخ وتطلع ليك أسبوع الحمل وموعد الولادة.</p>';$('pTl').innerHTML=MS.map(m=>`<li><b>أسبوع ${m[0]}${m[1]!==m[0]?'–'+m[1]:''}</b><div>${m[2]}</div></li>`).join('');weight();return}
+ const g=df(D0(),L),edd=ad(L,280);
+ if(g<0||g>310){$('pRes').innerHTML='<p style="font-size:20px">راجعي التاريخ، النتيجة ما منطقية.</p>';return}
+ S._ga=g;const wk=Math.floor(g/7),dy=g%7,tri=g<98?'الأول':g<196?'التاني':'التالت',mo=Math.min(9,Math.floor(g/30.44)+1);
+ const fr=[...FR].reverse().find(f=>wk>=f[0]);
+ let h=`<p>عمر الحمل</p><div class="n">${wk} <small>أسبوع</small> ${dy?`و${dy} <small>${dy>2?'أيام':'يوم'}</small>`:''}</div>
+ <div class="bar"><i style="width:${Math.min(100,g/280*100)}%"></i></div><p>${Math.round(Math.min(100,g/280*100))}% من الحمل${fr?` · حجم الجنين تقريباً زي ${fr[1]}`:''}</p>
+ <div class="kv"><div><span>موعد الولادة المتوقع</span><b>${fDs(edd)}</b></div><div><span>الثلث</span><b>${tri}</b></div><div><span>الشهر</span><b>${mo}</b></div><div><span>${g<=280?'باقي':'تجاوزتِ الموعد بـ'}</span><b>${Math.abs(280-g)} يوم</b></div><div><span>الحمل المكتمل من</span><b>${fDs(ad(L,259))}</b></div><div><span>الإخصاب تقريباً</span><b>${fDs(ad(L,14))}</b></div></div>`;
+ if(g>=294)h+=`<div class="al r" style="margin-top:12px"><b>تجاوزتِ 42 أسبوع</b>لازم تراجعي الطبيبة اليوم.</div>`;
+ else if(g>=287)h+=`<div class="al y" style="margin-top:12px"><b>تجاوزتِ 41 أسبوع</b>تابعي مع طبيبتك عشان تقرروا الخطوة الجاية.</div>`;
+ $('pRes').innerHTML=h;
+ $('pTl').innerHTML=MS.map(m=>{const st=wk>m[1]?'past':wk>=m[0]?'now':'';return `<li class="${st}"><b>أسبوع ${m[0]}${m[1]!==m[0]?'–'+m[1]:''}<small>${fDs(ad(L,m[0]*7))}</small></b><div>${st==='now'?'<b style="color:var(--rose)">هسي: </b>':''}${m[2]}</div></li>`}).join('');
+ weight();
+}
+function weight(){const h=+S.w.pH,w0=+S.w.pW0,wn=+S.w.pWn;if(!h||!w0){$('pWres').innerHTML='';return}
+ const b=w0/((h/100)**2);const R=b<18.5?['نحافة',12.5,18,.44,.58]:b<25?['وزن طبيعي',11.5,16,.35,.5]:b<30?['زيادة وزن',7,11.5,.23,.33]:['سمنة',5,9,.17,.27];
+ let o=`<div class="al b"><b>مؤشر كتلة الجسم قبل الحمل: ${r1(b)} (${R[0]})</b>الزيادة المناسبة في كل الحمل: من ${R[1]} لـ ${R[2]} كجم.</div>`;
+ if(wn&&S._ga!=null){const wk=S._ga/7,lo=wk<=13?0:.5+(wk-13)*R[3],hi=wk<=13?2:2+(wk-13)*R[4],gn=r1(wn-w0);
+  o+=`<div class="al ${gn<lo-.5||gn>hi+.5?'y':'g'}"><b>زدتي حتى الآن ${gn} كجم</b>المتوقع في الأسبوع ${Math.floor(wk)} تقريباً من ${r1(lo)} لـ ${r1(hi)} كجم.${gn<lo-.5||gn>hi+.5?' ناقشي ده مع طبيبتك في الزيارة الجاية.':''}</div>`}
+ $('pWres').innerHTML=o}
+
+// kicks
+$('kickBtn').addEventListener('click',()=>{if(!S.kick||S.kick.done)S.kick={s:Date.now(),n:0};S.kick.n++;if(S.kick.n>=10){S.kick.done=Date.now()}save();liveW()});
+$('kickReset').addEventListener('click',()=>{S.kick=null;save();liveW()});
+// contractions
+$('ctBtn').addEventListener('click',()=>{const l=S.ct[S.ct.length-1];if(l&&!l.e)l.e=Date.now();else S.ct.push({s:Date.now()});S.ct=S.ct.slice(-40);save();ctRender();liveW()});
+let ctc=0;$('ctReset').addEventListener('click',()=>{if(!ctc){ctc=1;$('ctReset').textContent='اضغطي تاني للتأكيد';setTimeout(()=>{ctc=0;$('ctReset').textContent='امسحي الطلقات'},4000);return}ctc=0;$('ctReset').textContent='امسحي الطلقات';S.ct=[];save();ctRender();liveW()});
+const mmss=ms=>{const s=Math.round(ms/1e3);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function ctRender(){const C=S.ct;
+ $('ctT').innerHTML=C.length?[...C].reverse().map((c,i,a)=>{const prev=a[i+1];return `<tr><td>${fT(c.s)}</td><td>${c.e?mmss(c.e-c.s):'جارية…'}</td><td>${prev?mmss(c.s-prev.s):'—'}</td></tr>`}).join(''):'<tr><td colspan="3" class="hint">لسه ما سجّلتي طلقات.</td></tr>';
+ const now=Date.now(),done=C.filter(c=>c.e&&c.s>now-60*6e4);let o='';
+ if(done.length>=3){const iv=[];for(let i=1;i<done.length;i++)iv.push(done[i].s-done[i-1].s);const ai=iv.reduce((a,b)=>a+b,0)/iv.length,du=done.reduce((a,c)=>a+(c.e-c.s),0)/done.length,span=done[done.length-1].e-done[0].s;
+  o=`<div class="kv" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="card" style="padding:8px"><span class="hint">المسافة بينها</span><b>${mmss(ai)}</b></div><div class="card" style="padding:8px"><span class="hint">مدة الطلقة</span><b>${mmss(du)}</b></div><div class="card" style="padding:8px"><span class="hint">في آخر ساعة</span><b>${done.length}</b></div></div>`;
+  if(ai<=5.5*6e4&&du>=50e3&&span>=50*6e4)o+=al('r','وقت المستشفى','الطلق كل 5 دقايق أو أقل، وكل طلقة حوالي دقيقة، ومستمر ساعة. امشي المستشفى الآن.');
+  else if(ai<=5.5*6e4&&du>=45e3)o+=al('y','الطلق بقى قريب','لو دي ولادتك التانية أو أكتر، أو المستشفى بعيد، امشي هسي. وإلا كمّلي العد لحدي ما يستمر كده ساعة.')}
+ o+=al('b','قاعدة 5-1-1 للولادة الأولى','طلقة كل 5 دقايق، مدتها دقيقة، ومستمرة ساعة كاملة. اتبعي تعليمات طبيبتك لو قالت غير كده.')+al('r','امشي فوراً بغض النظر عن العد لو','نزلت مويه أو دم، أو قلّت حركة الجنين، أو الطلق منتظم وإنتِ أقل من 37 أسبوع.');
+ $('ctSum').innerHTML=o}
+function liveW(){const k=S.kick;$('kickN').textContent=k?k.n:0;const el=k?((k.done||Date.now())-k.s):0;$('kickT').textContent=k?mmss(el):'0:00';
+ let m='';if(k&&k.done)m=al('g',`10 حركات خلال ${Math.max(1,Math.round(el/6e4))} دقيقة`,'ده كويس. الأهم إنك تعرفي النمط العادي لجنينك، وأي تغيير فيه يستاهل اتصال.');else if(k&&el>2*H)m=al('r','أقل من 10 حركات في ساعتين','اتصلي بالمستشفى أو امشي الطوارئ الآن.');
+ if($('kickMsg').innerHTML!==m)$('kickMsg').innerHTML=m;
+ const l=S.ct[S.ct.length-1],on=l&&!l.e;$('ctBtn').textContent=on?`انتهت الطلقة (${mmss(Date.now()-l.s)})`:'بدأت الطلقة';$('ctBtn').classList.toggle('warn',!!on)}
+
+// ===== cycle =====
+let calOff=0;
+function cyc(){const L=pd(S.w.cLast),len=Math.min(45,Math.max(20,+S.w.cLen||28)),dur=Math.min(10,Math.max(2,+S.w.cDur||5));
+ const P=[...new Set(S.periods)].sort();let hh='';
+ if(P.length){const gaps=[];for(let i=1;i<P.length;i++){const g=df(pd(P[i]),pd(P[i-1]));if(g>=15&&g<=60)gaps.push(g)}const g6=gaps.slice(-6);
+  hh=`<p class="hint">آخر بدايات مسجلة: ${P.slice(-4).map(x=>fDs(pd(x))).join(' · ')}</p>`;
+  if(g6.length){const av=Math.round(g6.reduce((a,b)=>a+b,0)/g6.length);hh+=`<div class="al b"><b>متوسط دورتك ${av} يوم</b>من آخر ${g6.length} ${g6.length>2?'دورات':'دورة'}. ${Math.max(...g6)-Math.min(...g6)>9?'الفرق بين دوراتك كبير، والتوقعات أقل دقة.':''} <button class="btn ghost" type="button" id="useAv" data-av="${av}" style="min-height:40px;padding:4px 12px">استعملي المتوسط</button></div>`}}
+ $('cHist').innerHTML=hh;
+ if(!L){$('cRes').innerHTML='<p style="font-size:20px">أدخلي تاريخ أول يوم في آخر دورة.</p>';cal(null,len,dur);return}
+ const t=D0(),ds=df(t,L);if(ds<0){$('cRes').innerHTML='<p>التاريخ ده في المستقبل.</p>';cal(L,len,dur);return}
+ let o;
+ if(ds<len){const day=ds+1,nx=ad(L,len),ov=ad(L,len-14),f1=ad(ov,-5);const dOv=df(ov,t);
+  const ph=day<=dur?'أيام الدورة':dOv===0?'يوم التبويض المتوقع':(dOv>0&&dOv<=5)?'أيام الخصوبة':'';
+  o=`<p>اليوم في دورتك</p><div class="n">${day} <small>من ${len}</small></div>${ph?`<p style="font-size:20px;font-weight:700">${ph}</p>`:''}
+  <div class="bar"><i style="width:${day/len*100}%"></i></div>
+  <div class="kv"><div><span>الدورة الجاية</span><b>${fDs(nx)}</b></div><div><span>باقي</span><b>${df(nx,t)} يوم</b></div><div><span>التبويض المتوقع</span><b>${fDs(ov)}</b></div><div><span>أيام الخصوبة</span><b>${fDs(f1)} – ${fDs(ov)}</b></div><div><span>الدورة التالتة</span><b>${fDs(ad(L,len*2))}</b></div><div><span>بعدها</span><b>${fDs(ad(L,len*3))}</b></div></div>`}
+ else{const late=ds-len;o=`<p>الدورة المتوقعة كانت ${fDs(ad(L,len))}</p><div class="n">${late?late:'اليوم'} <small>${late?'يوم تأخير':''}</small></div>
+  <p>${late>=7?'التأخير أكتر من أسبوع: اعملي اختبار حمل. لو سالب والدورة ما جات، راجعي الطبيبة.':late>0?'تأخير بسيط ممكن يحصل من التوتر أو المرض أو السفر. لو الدورة بدأت، اضغطي "الدورة بدأت اليوم".':'متوقع تنزل اليوم.'}</p>`}
+ $('cRes').innerHTML=o;cal(L,len,dur)}
+function cal(L,len,dur){const b=new Date();b.setDate(1);b.setHours(0,0,0,0);b.setMonth(b.getMonth()+calOff);
+ $('calM').textContent=new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn',{month:'long',year:'numeric'}).format(b);
+ const days=new Date(b.getFullYear(),b.getMonth()+1,0).getDate(),lead=(b.getDay()+1)%7,t=D0().getTime();
+ const hd=['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'];
+ let h=hd.map(x=>`<div class="h">${x}</div>`).join('')+'<div class="d x"></div>'.repeat(lead);
+ for(let i=1;i<=days;i++){const d=new Date(b.getFullYear(),b.getMonth(),i);let c='';
+  if(L){const k=df(d,L),cd=((k%len)+len)%len;if(cd<dur&&k>=-len*3)c='p';else if(cd===len-14)c='o';else if(cd>=len-19&&cd<len-14)c='f'}
+  if(d.getTime()===t)c+=' t';h+=`<div class="d ${c}">${i}</div>`}
+ $('cal').innerHTML=h}
+$('calP').addEventListener('click',()=>{calOff--;cyc()});$('calN').addEventListener('click',()=>{calOff++;cyc()});
+$('cStart').addEventListener('click',()=>{const t=ymd(D0());if(!S.periods.includes(t))S.periods.push(t);if(S.w.cLast&&!S.periods.includes(S.w.cLast)&&df(D0(),pd(S.w.cLast))>14)S.periods.push(S.w.cLast);$('cLast').value=t;readW();calOff=0;allW();save()});
+$('cHist').addEventListener('click',e=>{if(e.target.id==='useAv'){$('cLen').value=e.target.dataset.av;readW();allW();save()}});
+
+function allW(){preg();ctRender();cyc();liveW();save()}
+
+// ===== women & girls triage =====
+const WSX=[
+ {h:'علامات خطر',c:'var(--red)',it:[['w1','نزيف غزير مع دوخة أو إغماء','النزيف الغزير مع الدوخة'],['w2','ألم مفاجئ وشديد في أسفل البطن، خصوصاً مع تأخير الدورة','الألم المفاجئ: ممكن يكون حمل خارج الرحم أو التواء مبيض'],['w3','حامل مع نزيف، أو نزول مويه، أو صداع شديد، أو زغللة','علامة خطر في الحمل'],['w4','ضيق نفس أو ألم في الصدر','ضيق النفس أو ألم الصدر'],['w5','رجل وارمة ومحمرّة وبتوجع','تورم الرجل: ممكن تجلط'],['w6','أفكار بإيذاء نفسي','الأفكار دي محتاجة مساعدة الآن، وإنتِ ما براك']]},
+ {h:'محتاجة طبيبة',c:'var(--amb)',it:[['a1','حرقان أو تكرار في البول','حرقان البول: غالباً التهاب، ومحتاج تحليل وعلاج. أكتري المويه'],['a2','إفرازات بلون أو ريحة غريبة، أو حكة شديدة','الإفرازات: محتاجة فحص لتحديد السبب والعلاج'],['a3','كتلة أو تغيير في الثدي','كتلة الثدي: أغلبها حميدة، لكن لازم فحص'],['a4','نزيف بين الدورتين أو بعد العلاقة','النزيف غير المنتظم'],['a5','الدورة اتأخرت أكتر من أسبوع','تأخير الدورة: اعملي اختبار حمل أولاً'],['a6','تعب ودوخة وتساقط شعر مستمر','التعب المستمر: اطلبي تحليل لفقر الدم وفيتامين د والغدة'],['a7','مرضعة وعندك مكان أحمر بيوجع في الثدي مع حرارة','التهاب الثدي: استمري في الرضاعة'],['a8','حامل واستفراغ شديد وما قادرة تشربي','الاستفراغ الشديد: خطر جفاف']]},
+ {h:'نصايح في البيت',c:'var(--grn)',it:[['g1','آلام دورة عادية','آلام الدورة: قربة دافية ومسكّن. الإيبوبروفين بعد الأكل لو ما حامل، أو الباراسيتامول'],['g2','تقلب مزاج أو انتفاخ قبل الدورة','قبل الدورة: قللي الملح والكافيين، واتحركي، ونامي كويس'],['g3','غثيان خفيف في بداية الحمل','غثيان الحمل: وجبات صغيرة متكررة، وبسكويت ناشف الصبح، وسوائل بالتدريج'],['g4','إمساك أو حموضة في الحمل','الإمساك والحموضة: ألياف ومويه وحركة، ووجبات صغيرة، وما تنومي بعد الأكل طوالي'],['g5','صداع خفيف','الصداع: راحة وسوائل وباراسيتامول. لو حامل والصداع شديد، ده علامة خطر']]}];
+const GSX=[
+ {h:'علامات خطر',c:'var(--red)',it:[['r1','ألم مفاجئ وشديد في البطن','الألم المفاجئ: ممكن زايدة أو التواء مبيض'],['r2','نزيف غزير مع دوخة أو إغماء','النزيف مع الدوخة'],['r3','حرارة عالية وطفح واستفراغ مع استعمال تامبون','ممكن متلازمة الصدمة التسممية: شيلي التامبون فوراً'],['r4','أفكار بإيذاء نفسها','الأفكار دي محتاجة مساعدة الآن']]},
+ {h:'محتاجة طبيبة',c:'var(--amb)',it:[['b1','ما جات الدورة لحدي عمر 15','تأخير البلوغ'],['b2','النزول أكتر من 7 أيام، أو فوطة كل ساعة','النزيف الغزير: ممكن مشكلة تخثر أو فقر دم'],['b3','ألم بيمنعها من المدرسة رغم المسكّن','الألم الشديد'],['b4','الدورة كانت منتظمة ووقفت 3 شهور','انقطاع الدورة'],['b5','رفض للأكل، أو قلق شديد من الوزن','العلاقة مع الأكل: محتاجة دعم مختص بلطف'],['b6','حرقان في البول','حرقان البول'],['b7','شعر كتير في الوش والجسم مع حبوب ودورة غير منتظمة','ممكن تكيّس مبايض، ومحتاج تقييم']]},
+ {h:'نصايح في البيت',c:'var(--grn)',it:[['c1','دورة غير منتظمة في أول سنتين','طبيعي غالباً. سجّلي التواريخ في حاسبة الدورة'],['c2','ألم دورة خفيف','ألم الدورة: قربة دافية وحركة ومسكّن عند الحاجة'],['c3','حبوب في الوش','الحبوب: غسول لطيف مرتين في اليوم، وما تعصريها'],['c4','إفرازات بيضاء بدون ريحة أو حكة','الإفرازات دي طبيعية']]}];
+function tri(box,out,data,key){
+ $(box).innerHTML=data.map(g=>`<div class="card" style="border-top:6px solid ${g.c}"><h3>${g.h}</h3>${g.it.map(i=>`<label class="chk"><input type="checkbox" data-tx="${i[0]}" ${S[key][i[0]]?'checked':''}> ${i[1]}</label>`).join('')}</div>`).join('');
+ const run=()=>{const on=data.map(g=>g.it.filter(i=>S[key][i[0]]));const[r,y,g]=on;let h='';
+  if(r.length)h=`<div class="tri" style="background:var(--red)"><h3>امشي الطوارئ الآن</h3><ul>${r.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>اتصلي على ${EN()} لو ما قادرة تتحركي، وخلي حد يكون معاك.</p></div>`;
+  else if(y.length)h=`<div class="tri" style="background:#b7791f"><h3>راجعي الطبيبة قريب</h3><ul>${y.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>الطبيبة بتحدد التشخيص والعلاج. ما تاخدي مضاد حيوي أو هرمونات من غير وصفة.</p></div>`;
+  else if(g.length)h=`<div class="tri" style="background:var(--grn)"><h3>تقدري تهتمي بيها في البيت</h3><ul>${g.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>لو ما اتحسنت، أو ظهرت أي علامة من فوق، راجعي الطبيبة.</p></div>`;
+  if(r.length&&y.length)h+=`<p class="hint">كمان: ${y.map(i=>i[2]).join('، ')}.</p>`;$(out).innerHTML=h};
+ TRI[box]=run;if(!$(box).dataset.on){$(box).dataset.on=1;$(box).addEventListener('change',e=>{const k=e.target.dataset.tx;if(!k)return;S[key][k]=e.target.checked;run();save()})}run()}
+const TRI={};function rerunTri(){tri('wsx','wtri',WSX,'ws');tri('gsx','gtri',GSX,'gs');triage()}
+['pmL','pmU','pmE'].forEach(i=>$(i).addEventListener('change',()=>{readW();allW()}));
+
+// ===== country =====
+const CT={sa:[['الإسعاف','997'],['الطوارئ الموحد','911']],ae:[['الإسعاف','998'],['الشرطة','999']],kw:[['الطوارئ','112']],qa:[['الطوارئ','999']],bh:[['الطوارئ','999']],om:[['الطوارئ','9999']],sd:[['الطوارئ','999'],['الإسعاف','333']],eg:[['الإسعاف','123']],jo:[['الطوارئ','911']]};
+const TZC={'Asia/Riyadh':'sa','Asia/Dubai':'ae','Asia/Kuwait':'kw','Asia/Qatar':'qa','Asia/Bahrain':'bh','Asia/Muscat':'om','Africa/Khartoum':'sd','Africa/Cairo':'eg','Asia/Amman':'jo'};
+function EN(){if(S.cty==='xx')return S.ctyNum?esc(S.ctyNum):'رقم الطوارئ في بلدك';return CT[S.cty][0][1]}
+function ctyUI(){if(!S.cty){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}S.cty=TZC[tz]||'sa'}
+ $('cty').value=S.cty;const x=S.cty==='xx';$('ctyNum').style.display=x?'':'none';if(x)$('ctyNum').value=S.ctyNum||'';
+ $('emNums').innerHTML=x?'':CT[S.cty].map(n=>`<a href="tel:${n[1]}">${n[0]} ${n[1]}</a>`).join(' ');
+ document.querySelectorAll('.emn').forEach(e=>e.innerHTML=EN())}
+$('cty').addEventListener('change',()=>{S.cty=$('cty').value;ctyUI();all();allW();rerunTri()});
+$('ctyNum').addEventListener('input',()=>{S.ctyNum=$('ctyNum').value.replace(/[^\d+]/g,'');ctyUI();rerunTri();save()});
+
+// ===== report =====
+function report(){const L=[],now=new Date();L.push('ملخص صحي من صفحة رفيقتك','التاريخ: '+fDa(now)+' '+fT(now),'');
+ if($('shKid').checked){const f=S.f,a=ageM();L.push('— الطفل —','الاسم: '+(f.kidName||'—'),'العمر: '+(hasAge()?(Math.floor(a/12)+' سنة و'+(a%12)+' شهر'):'—'),'الوزن: '+(f.wt?f.wt+' كجم':'—'));
+  if(f.temp)L.push('آخر حرارة مسجلة: '+f.temp+' °م');
+  const days=+$('shDays').value,lg=S.log.filter(e=>e.kid===S.cur&&e.t>Date.now()-days*24*H).sort((a,b)=>a.t-b.t);
+  L.push('الجرعات في آخر '+days+' أيام: '+(lg.length?'':'لا يوجد'));lg.forEach(e=>L.push('  • '+fDT(e.t)+' — '+e.name+' — '+e.txt));
+  if($('shSx').checked){const sx=SX.flatMap(g=>g.it.filter(i=>S.sx[i[0]]).map(i=>i[1]));if(sx.length)L.push('أعراض الطفل: '+sx.join('، '))}L.push('')}
+ if($('shPreg').checked&&S._ga!=null){const g=S._ga;L.push('— الحمل —','عمر الحمل: '+Math.floor(g/7)+' أسبوع و'+(g%7)+' يوم');const t=$('pRes').querySelector('.kv b');if(t)L.push('موعد الولادة المتوقع: '+t.textContent);
+  if(S.w.pW0&&S.w.pWn)L.push('الوزن قبل الحمل: '+S.w.pW0+' كجم، والآن: '+S.w.pWn+' كجم');
+  const ct=S.ct.filter(c=>c.e&&c.s>Date.now()-3*H);if(ct.length)L.push('طلقات آخر 3 ساعات: '+ct.length+' (آخرها '+fT(ct[ct.length-1].s)+')');L.push('')}
+ if($('shCyc').checked&&S.w.cLast){L.push('— الدورة —','أول يوم في آخر دورة: '+fDs(pd(S.w.cLast)),'طول الدورة: '+(S.w.cLen||28)+' يوم، والنزول '+(S.w.cDur||5)+' أيام');const P=[...new Set(S.periods)].sort();if(P.length)L.push('بدايات مسجلة: '+P.slice(-6).map(x=>fDs(pd(x))).join('، '));L.push('')}
+ if($('shSx').checked){const w=WSX.flatMap(g=>g.it.filter(i=>S.ws[i[0]]).map(i=>i[1])),gg=GSX.flatMap(g=>g.it.filter(i=>S.gs[i[0]]).map(i=>i[1]));if(w.length)L.push('أعراض الأم: '+w.join('، '));if(gg.length)L.push('أعراض البنت: '+gg.join('، '));}
+ L.push('','هذا الملخص من إدخال الأم، وليس تقريراً طبياً.');$('shTxt').value=L.join('\n')}
+$('shSel').addEventListener('change',report);
+if(navigator.share){$('shSend').style.display='';$('shSend').addEventListener('click',async()=>{report();try{await navigator.share({title:'ملخص صحي',text:$('shTxt').value})}catch(e){}})}
+function dlFile(name,text,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function bkShow(){$('bkLast').textContent=S.bkAt?fDT(S.bkAt):'ما في'}
+$('bkSave').addEventListener('click',()=>{S.bkAt=Date.now();const d=new Date();try{dlFile('rafiqtik-backup-'+ymd(d)+'.json',JSON.stringify({app:'rafiqtik',v:1,at:Date.now(),s:pers()}),'application/json');$('bkMsg').firstChild.textContent='اتنزّلت ✓ آخر نسخة: ';save();bkShow()}catch(e){$('bkMsg').textContent='ما قدرنا ننزّل النسخة.'}});
+$('bkFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!=='rafiqtik'||!o.s)throw 0;const r=JSON.parse(o.s);if(!Array.isArray(r.log))throw 0;applyRemote({s:o.s,at:Date.now()});S.at=Date.now();lastStr='';save();$('bkMsg').textContent='اترجّعت بياناتك ✓ ('+r.log.length+' جرعة مسجلة)'}catch(err){$('bkMsg').textContent='الملف ده ما نسخة احتياطية من رفيقتك.'}e.target.value=''});$('shDays').addEventListener('change',report);
+$('shCopy').addEventListener('click',async()=>{report();try{await navigator.clipboard.writeText($('shTxt').value);$('shMsg').textContent='اتنسخ ✓ الصقيه في واتساب أو رسالة للطبيب.'}catch(e){$('shTxt').select();$('shMsg').textContent='حددنا الملخص، انسخيه من الجوال.'}});
+let DL=null;$('shDl').style.display='';$('shDl').addEventListener('click',async()=>{report();if(!DL){try{const u=URL.createObjectURL(new Blob(['\ufeff'+$('shTxt').value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='ملخص-صحي.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('shMsg').textContent='اتنزّل الملف ✓'}catch(e){$('shMsg').textContent='ما اتنزّل الملف. استعملي النسخ.'}return}try{await DL.save({filename:'ملخص-صحي.txt',data:new Blob(['\ufeff'+$('shTxt').value],{type:'text/plain;charset=utf-8'})});$('shMsg').textContent='اتنزّل الملف ✓'}catch(e){$('shMsg').textContent='ما اتنزّل الملف. استعملي النسخ.'}});
+
+// ===== account sync =====
+let DOC=null,ready=false,pushT=null,lastStr='';
+const pers=()=>JSON.stringify(S,(k,v)=>(k[0]==='_'||k==='at'||k==='f')?undefined:v);
+function syncMsg(t,d){$('syncT').textContent=t;if(d)$('syncD').textContent=d}
+function push(){if(!DOC||!ready)return;clearTimeout(pushT);pushT=setTimeout(async()=>{try{await DOC.set({s:pers(),at:S.at||Date.now()});syncMsg('✓ محفوظ في حسابك','بياناتك بتظهر في أي جهاز تفتحي منه الصفحة وإنتِ مسجلة دخول. ما بيشوفها غيرك.')}catch(e){syncMsg('ما قدرنا نحفظ في الحساب هسي','البيانات محفوظة في الجهاز ده، وبنحاول تاني مع أي تعديل.')}},1500)}
+function applyRemote(o){try{const r=JSON.parse(o.s);Object.assign(S,r);S.at=o.at;S.kids=S.kids||[{id:'k1'}];S.kf=S.kf||{};if(!S.kids.some(k=>k.id===S.cur))S.cur=S.kids[0].id;S.kf[S.cur]=S.kf[S.cur]||{};S.f=S.kf[S.cur];
+ lastStr=pers();try{localStorage.setItem('dose-calc-v1',JSON.stringify(S))}catch(e){}
+ ctyUI();kidsBar();tiles();formBox();writeF();renderSx();writeW();all();allW();rerunTri()}catch(e){}}
+async function initSync(){try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),u=await claude.use('user');const dl=await claude.use('downloads');if(dl){DL=dl;$('shDl').style.display=''}
+ if(!db||!u)return;const id=await u.id();if(!id)return;DOC=db.doc('data/users/'+id+'/state');
+ const tm=setTimeout(()=>{if(!ready)syncMsg('البيانات محفوظة في الجهاز ده','ما قدرنا نوصل لحسابك هسي، وبنحاول تاني.')},10000);
+ DOC.onSnapshot(snap=>{const fc=snap.metadata&&snap.metadata.fromCache;const d=snap.exists?snap.data():null;
+  if(d&&(d.at||0)>(S.at||0)){applyRemote(d)}
+  if(fc)return;clearTimeout(tm);if(!ready){ready=true;if(!d||(S.at||0)>(d.at||0))push();else syncMsg('✓ محفوظ في حسابك','بياناتك بتظهر في أي جهاز تفتحي منه الصفحة وإنتِ مسجلة دخول. ما بيشوفها غيرك.')}},
+  ()=>{clearTimeout(tm);syncMsg('البيانات محفوظة في الجهاز ده','الحفظ في الحساب ما متاح هسي.')})}catch(e){}}
+
+
+// ===== install hint =====
+{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/i.test(ua);
+ const st=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone}catch(e){return false}})();
+ const steps=ios?['افتحي الرابط في <b>Safari</b>.','اضغطي زر <b>المشاركة</b> (المربع اللي فيه سهم لفوق) تحت الشاشة.','انزلي واختاري <b>"إضافة إلى الشاشة الرئيسية"</b>، وبعدها <b>"إضافة"</b>.']
+  :and?['افتحي الرابط في <b>Chrome</b>.','اضغطي <b>النقاط التلاتة ⋮</b> فوق على اليمين.','اختاري <b>"إضافة إلى الشاشة الرئيسية"</b> أو <b>"تثبيت التطبيق"</b>.']
+  :['<b>آيفون:</b> في Safari، زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".','<b>أندرويد:</b> في Chrome، النقاط التلاتة ⋮، ثم "إضافة إلى الشاشة الرئيسية".','بعدها بتلقيها أيقونة في جوالك، وبتفتح زي التطبيق.'];
+ $('instB').innerHTML='<ol>'+steps.map(x=>`<li>${x}</li>`).join('')+'</ol><p class="hint" style="margin:6px 0 0">بعدها بيشتغل حتى من غير إنترنت.</p>';
+ let tm=null;const box=$('inst');
+ const hide=()=>{box.classList.remove('on');clearTimeout(tm)};
+ const show=(auto)=>{box.classList.remove('on');void box.offsetWidth;box.classList.add('on');clearTimeout(tm);if(auto)tm=setTimeout(hide,15000);else box.classList.add('hold')};
+ $('instX').addEventListener('click',hide);
+ $('instNo').addEventListener('click',()=>{try{localStorage.setItem('rafiq-inst','no')}catch(e){}hide()});
+ box.addEventListener('pointerenter',()=>clearTimeout(tm));
+ $('instLink').addEventListener('click',e=>{e.preventDefault();show(false)});
+ let off=false;try{off=localStorage.getItem('rafiq-inst')==='no'}catch(e){}
+ if(!st&&!off)setTimeout(()=>show(true),2500);}
+function start(d){
+ try{const s=JSON.parse(localStorage.getItem('dose-calc-v1')||'null');if(s&&s.log)S=Object.assign(S,s)}catch(e){}
+ if(d&&d.S)S=Object.assign(S,d.S);
+ S.sx=S.sx||{};S.kids=S.kids||[{id:'k1'}];S.kf=S.kf||{};if(!S.cur||!S.kids.some(k=>k.id===S.cur))S.cur=S.kids[0].id;
+ if(!S.kf[S.cur])S.kf[S.cur]=S.f||{};S.log.forEach(e=>{if(!e.kid)e.kid=S.kids[0].id});S.f=S.kf[S.cur];
+ S.w=S.w||{};S.periods=S.periods||[];S.ct=S.ct||[];S.ws=S.ws||{};S.gs=S.gs||{};
+ kidsBar();tiles();formBox();renderSx();setNow();writeW();all();allW();
+ tri('wsx','wtri',WSX,'ws');tri('gsx','gtri',GSX,'gs');ctyUI();report();bkShow();lastStr=pers();route();addEventListener('hashchange',route);initSync();tick();setInterval(tick,1000);
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
