@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafiqtik</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#df4f78">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rafiqtik">
+<meta name="description" content="Rafiqtik: children’s medicine doses, pregnancy and period calculators, and symptom checks for mothers and girls. Prepared and developed by Dr. Elham Abdelmoez.">
+<meta name="x-search" content="Health guide for mothers, women and girls: weight-based children’s dose calculator with schedules and alerts, symptom triage, pregnancy and due-date calculator with contraction timer and kick counter, and a period and ovulation calendar. Pink and sky-blue design with mother-and-baby illustrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Nunito:wght@400;600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4ee,#1c1427);--ink:light-dark(#2b1a2e,#f7ecf3);--mute:light-dark(#7a6170,#bfaabb);--rose:light-dark(#df4f78,#ff7ea2);--rose2:light-dark(#ffe3ec,#3a2540);--sky:light-dark(#4aa8d8,#7cc8f0);--sky2:light-dark(#e2f3fc,#1f3346);--sun:#ffc94a;--card:light-dark(#fff,#281e35);--line:light-dark(#f2d5df,#3f3050);--red:light-dark(#c3242f,#ff7a7a);--redbg:light-dark(#fdecec,#3b1d25);--grn:light-dark(#23795a,#72d6a8);--grnbg:light-dark(#e6f6ee,#1b3329);--amb:light-dark(#8a5a00,#ffd27a);--ambbg:light-dark(#fff4d6,#3a3020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,Tajawal,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.15;margin:0 0 .4em}
+h2{font-size:clamp(26px,5vw,36px);color:var(--rose)}h3{font-size:21px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+section{padding:34px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--rose);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:16px;padding-block:26px 30px}
+.hero h1{font-size:clamp(34px,7vw,52px);color:#fff}
+.hero p{margin:0 0 14px;font-size:18px;opacity:.95}
+.lang{position:absolute;top:12px;inset-inline-end:16px;z-index:2;background:rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;gap:6px;border:2px solid rgba(255,255,255,.5)}.lang::before{content:"🌐"}
+.clock{display:inline-flex;flex-direction:column;background:rgba(255,255,255,.18);border-radius:18px;padding:10px 18px}
+.clock b{font-family:"Baloo Bhaijaan 2";font-size:40px;line-height:1.1}
+.clock small{font-size:15px;opacity:.9}
+.hero svg{width:100%;height:auto;max-height:330px}
+.sos{background:var(--red);color:#fff}
+.sos .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:10px;font-weight:700}
+.sos a{white-space:nowrap;color:#fff;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:99px;text-decoration:none}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes tw{50%{opacity:.25;transform:scale(.6)}}
+@keyframes drift{50%{transform:translateX(16px)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:0}20%{opacity:1}100%{transform:translateY(-110px) scale(1.1);opacity:0}}
+@keyframes glow{50%{opacity:.5}}
+.heroart{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.heroart .mom{transform-origin:232px 340px;animation:sway 5s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.03)}}
+@keyframes wave{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,-5px)}75%{transform:translate(3px,-3px)}}
+@keyframes zz{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(-26px,-46px);opacity:0}}
+@keyframes shoot{0%,82%{transform:translate(60px,30px);opacity:0}86%{opacity:1}100%{transform:translate(330px,-10px);opacity:0}}
+@keyframes joy{0%{transform:scale(1)}30%{transform:translateY(-14px) scale(1.12) rotate(-6deg)}60%{transform:translateY(0) scale(.96) rotate(4deg)}100%{transform:scale(1)}}
+@keyframes burst{from{transform:translate(0,0) scale(.3);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.1) rotate(var(--r));opacity:0}}
+@keyframes tapp{50%{transform:scale(1.08)}}
+.heroart .hand{transform-box:fill-box;transform-origin:center;animation:wave 2.4s ease-in-out infinite}
+.heroart .zz text{animation:zz 3s ease-out infinite;opacity:0}
+.heroart .shoot{animation:shoot 9s linear infinite}
+.heroart.joy .baby{animation:joy .9s ease}
+.heroart .burst{animation:burst 1.2s ease-out forwards}
+.artw{position:relative;text-align:center}
+.tap{display:inline-block;background:rgba(255,255,255,.22);color:#fff;border-radius:99px;padding:4px 14px;font-size:14px;font-weight:700;animation:tapp 2s ease-in-out infinite;pointer-events:none}
+.heroart .baby{transform-box:fill-box;transform-origin:30% 60%;animation:rock 3.4s ease-in-out infinite}
+.heroart .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+.heroart .st{transform-box:fill-box;transform-origin:center;animation:tw 2.8s ease-in-out infinite}
+.heroart .cl{animation:drift 16s ease-in-out infinite}.heroart .cl2{animation-duration:20s;animation-direction:reverse}
+.heroart .hrt{transform-box:fill-box;transform-origin:center;animation:rise 5s ease-in infinite}
+.heroart .halo{animation:glow 5s ease-in-out infinite}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr;padding-block:14px 18px}.hero svg{max-height:230px}.artw{order:-1}.hero .desc{display:none}.clock{flex-direction:row;align-items:baseline;gap:10px;padding:6px 14px}.clock b{font-size:28px}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Rafiqtik</h1>
+   <p style="font-family:'Baloo Bhaijaan 2';font-size:24px;margin:-4px 0 6px">By your side at every stage: from your baby’s first day, to your daughter’s puberty, to your pregnancy and your health</p>
+   <p style="font-weight:700;margin-top:-6px">Prepared and developed by: Dr. Elham Abdelmoez</p>
+   <p class="desc">Your children’s doses and schedules, pregnancy and due-date calculator, periods and ovulation, and symptom checks. All in one place.</p>
+   <a href="index.html" id="langBtn" class="lang" hreflang="ar" lang="ar">عربي</a>
+   <div class="clock"><small>Time now</small><b id="clk">--:--</b><small id="clkd"></small></div>
+  </div>
+  <div class="artw"><svg viewBox="0 0 420 340" role="img" aria-label="A mother holding her sleeping baby under the moon and stars" class="heroart">
+ <defs>
+  <radialGradient id="gSkin" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#ffe3d0"/><stop offset=".7" stop-color="#f4bf9c"/><stop offset="1" stop-color="#e3a27d"/></radialGradient>
+  <radialGradient id="gBaby" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff0e6"/><stop offset=".75" stop-color="#f9cfb3"/><stop offset="1" stop-color="#eeb393"/></radialGradient>
+  <linearGradient id="gHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3554"/><stop offset=".5" stop-color="#3d1b32"/><stop offset="1" stop-color="#24101e"/></linearGradient>
+  <linearGradient id="gDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6ddf8"/><stop offset="1" stop-color="#3f97c9"/></linearGradient>
+  <linearGradient id="gBlank" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".6" stop-color="#ffd46b"/><stop offset="1" stop-color="#f2ae3a"/></linearGradient>
+  <radialGradient id="gMoon" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#fff4c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gCheek"><stop offset="0" stop-color="#f28b9b" stop-opacity=".75"/><stop offset="1" stop-color="#f28b9b" stop-opacity="0"/></radialGradient>
+  <filter id="fSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5a1830" flood-opacity=".25"/></filter>
+ </defs>
+ <circle class="halo" cx="352" cy="64" r="58" fill="url(#gMoon)"/>
+ <path d="M352 28a36 36 0 1 0 30 56 30 30 0 1 1-30-56z" fill="#fff1b5"/>
+ <g fill="#fff"><path class="st" d="M62 44l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path class="st" style="animation-delay:.8s" d="M276 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="st" style="animation-delay:1.6s" d="M118 112l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/><circle class="st" style="animation-delay:.4s" cx="228" cy="72" r="3"/><circle class="st" style="animation-delay:1.2s" cx="398" cy="150" r="3"/><circle class="st" style="animation-delay:2s" cx="30" cy="160" r="2.5"/></g>
+ <g class="cl" fill="#fff" opacity=".92"><ellipse cx="68" cy="268" rx="62" ry="22"/><ellipse cx="108" cy="252" rx="40" ry="27"/><ellipse cx="44" cy="256" rx="26" ry="18"/></g>
+ <g class="cl cl2" fill="#fff" opacity=".85"><ellipse cx="352" cy="280" rx="70" ry="22"/><ellipse cx="322" cy="262" rx="38" ry="25"/><ellipse cx="380" cy="266" rx="28" ry="18"/></g>
+ <path class="shoot" d="M0 0l70 -2" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+ <g class="zz" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800"><text x="138" y="214" font-size="18">z</text><text x="128" y="200" font-size="14" style="animation-delay:1s">z</text><text x="146" y="190" font-size="11" style="animation-delay:2s">z</text></g>
+ <g class="mom" filter="url(#fSh)">
+  <path d="M170 150c-14 60-8 120-30 160 40 6 70-40 66-110z" fill="url(#gHair)"/>
+  <path d="M146 340c0-78 34-126 86-126s88 48 88 126z" fill="url(#gDress)"/>
+  <path d="M200 232q32 22 64 0" stroke="#2f7fae" stroke-width="3" fill="none" opacity=".5"/>
+  <rect x="219" y="182" width="24" height="30" rx="10" fill="#eab08c"/>
+  <ellipse cx="231" cy="144" rx="42" ry="47" fill="url(#gSkin)"/>
+  <ellipse cx="190" cy="150" rx="7" ry="11" fill="#eeb08e"/>
+  <path d="M186 148c-8-60 34-84 60-80 34 4 56 30 46 82-6-26-24-46-50-50-24 6-46 22-56 48z" fill="url(#gHair)"/>
+  <path d="M236 74c-20 4-34 20-38 40" stroke="#8a4a70" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+  <path d="M206 128q10-6 20 0M238 128q10-6 20 0" stroke="#3d1b32" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <g class="eye"><ellipse cx="216" cy="144" rx="4.5" ry="5.5" fill="#3d1b32"/><circle cx="217.5" cy="142" r="1.5" fill="#fff"/></g>
+  <g class="eye"><ellipse cx="248" cy="144" rx="4.5" ry="5.5" fill="#3d1b32"/><circle cx="249.5" cy="142" r="1.5" fill="#fff"/></g>
+  <path d="M231 150q-3 8 0 11" stroke="#d68f6c" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M220 170q11 9 22 0" stroke="#c4566e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="206" cy="160" rx="11" ry="7" fill="url(#gCheek)"/><ellipse cx="257" cy="160" rx="11" ry="7" fill="url(#gCheek)"/>
+  <g class="baby">
+   <path d="M150 262c18-34 64-50 120-40 40 8 62 34 54 58-8 26-60 40-112 34-44-4-76-24-62-52z" fill="url(#gBlank)"/>
+   <path d="M196 236q30 14 70 4M214 292q36 6 80-10" stroke="#e39a2c" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/>
+   <g fill="#fff" opacity=".7"><circle cx="246" cy="258" r="3"/><circle cx="270" cy="270" r="3"/><circle cx="292" cy="254" r="3"/><circle cx="228" cy="282" r="3"/><circle cx="258" cy="292" r="3"/></g>
+   <circle cx="184" cy="250" r="32" fill="url(#gBaby)"/>
+   <path d="M156 240c4-26 42-34 58-12-14-6-34-8-58 12z" fill="url(#gBlank)"/>
+   <path d="M178 222q6-10 14-4" stroke="#8a5a3c" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <path d="M168 252q5 5 10 0M188 252q5 5 10 0" stroke="#5a3040" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="166" cy="262" rx="7" ry="4.5" fill="url(#gCheek)"/><ellipse cx="202" cy="262" rx="7" ry="4.5" fill="url(#gCheek)"/>
+   <path d="M180 268q4 3 8 0" stroke="#c4566e" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <circle class="hand" cx="208" cy="276" r="7" fill="url(#gBaby)"/>
+  </g>
+  <path d="M150 282c26 38 120 42 160-6" stroke="url(#gSkin)" stroke-width="18" fill="none" stroke-linecap="round"/>
+ </g>
+ <g fill="#fff"><path class="hrt" d="M300 190c-6-10-22-6-18 6 2 6 18 16 18 16s16-10 18-16c4-12-12-16-18-6z"/><path class="hrt" style="animation-delay:2s" d="M322 214c-4-7-14-4-12 4 1 4 12 10 12 10s11-6 12-10c2-8-8-11-12-4z" opacity=".8"/></g>
+</svg><span class="tap">Tap the baby</span></div>
+ </div>
+</header>
+<div class="sos"><div class="wrap"><label for="cty" style="margin:0">Country</label><select id="cty" style="min-height:40px;border-radius:99px;border:0;padding:4px 12px;background:#fff;color:#2b1a2e;font-weight:700">
+<option value="sa">Saudi Arabia</option><option value="ae">UAE</option><option value="kw">Kuwait</option><option value="qa">Qatar</option><option value="bh">Bahrain</option><option value="om">Oman</option><option value="sd">Sudan</option><option value="eg">Egypt</option><option value="jo">Jordan</option><option value="xx">Other country</option></select>
+<span id="emNums"></span><input id="ctyNum" inputmode="tel" placeholder="Type the emergency number" style="display:none;min-height:40px;border-radius:99px;border:0;padding:4px 14px;width:190px;color:#2b1a2e"></div></div>
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tabs a{flex:none;display:flex;align-items:center;gap:6px;min-height:46px;padding:6px 16px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:700;border:2px solid transparent}
+.tabs a[aria-current=page]{background:var(--rose);color:#fff}
+.tabs a svg{width:22px;height:22px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.lst li{transition:background .2s,transform .2s;border-radius:12px}.lst li:hover{background:var(--rose2);transform:translateX(4px)}
+.lst li span{transition:transform .25s}.lst li:hover span{transform:scale(1.15) rotate(-8deg)}
+.tile{transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}.tile:hover{box-shadow:0 8px 20px rgba(0,0,0,.08)}.tile:active{transform:scale(.96)}
+.tile[aria-pressed=true]{animation:pop .35s ease}.tile[aria-pressed=true] svg{animation:bob 2.2s ease-in-out infinite}
+@keyframes pop{50%{transform:scale(1.05)}}
+.btn{transition:transform .12s,filter .2s}.btn:active{transform:scale(.95)}.btn:hover{filter:brightness(1.06)}
+.chk input:checked,.seg input:checked{animation:pop .3s ease}
+.chk{transition:background .2s;border-radius:10px;padding:4px 6px}.chk:has(input:checked){background:var(--rose2)}
+.big.flash{animation:pop .45s ease}
+.card{transition:box-shadow .25s,transform .25s}
+.tabs a{transition:background .25s,color .25s,transform .15s}.tabs a:active{transform:scale(.95)}
+.tab{display:none}.tab.on{display:block;animation:fu .4s ease}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+ <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="var(--sky)"/></svg>Home</a>
+ <a href="#baby" data-t="baby"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="var(--sun)"/><circle cx="10" cy="9" r="1" fill="#3b2236"/><circle cx="14" cy="9" r="1" fill="#3b2236"/><path d="M6 22c0-4 3-6 6-6s6 2 6 6z" fill="var(--sky)"/></svg>My child</a>
+ <a href="#girls" data-t="girls"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" fill="#f9d6bd"/><path d="M6 9c0-6 12-6 12 0l1 6c-2-2-3-6-7-6s-5 4-7 6z" fill="#3b2236"/><path d="M7 23l2-8h6l2 8z" fill="var(--sun)"/></svg>Girls</a>
+ <a href="#pregnancy" data-t="pregnancy"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3.5" fill="#f6c7a7"/><path d="M8 22v-8c0-3 2-5 4-5 3 0 6 3 6 7s-2 4-4 4v2z" fill="var(--rose)"/></svg>Pregnancy</a>
+ <a href="#cycle" data-t="cycle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--rose)" stroke-width="3" stroke-dasharray="10 4"/><circle cx="12" cy="12" r="3" fill="var(--rose)"/></svg>Period</a>
+ <a href="#health" data-t="health"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="var(--rose)"/><path d="M9 12h6M12 9v6" stroke="#fff" stroke-width="2"/></svg>My health</a>
+</div></nav>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.in{width:100%;min-height:48px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 12px}
+.hint{color:var(--mute);font-size:14px;margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{display:flex;gap:10px;align-items:center;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px;min-height:72px;cursor:pointer}
+.tile svg{width:42px;height:42px;flex:none}
+.tile b{display:block;font-size:17px;line-height:1.3}.tile small{color:var(--mute);font-size:14px}
+.tile[aria-pressed=true]{border-color:var(--rose);background:var(--rose2)}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg label{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:99px;padding:8px 16px;min-height:48px;cursor:pointer;margin:0;font-weight:500}
+.seg input{width:20px;height:20px;accent-color:var(--rose)}
+.seg label:has(input:checked){border-color:var(--rose);background:var(--rose2);font-weight:700}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:8px 0}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--rose);margin-top:3px}
+.step{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.step i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.step h3{margin:0}
+@media(max-width:760px){.grid,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}}
+</style>
+<main>
+<div class="tab" id="tab-home">
+<style>
+.homeg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hc{border-radius:26px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:10px}
+.hc svg{width:96px;height:96px;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.hc{transition:transform .25s,box-shadow .25s}.hc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.15)}
+.hc h3{color:#fff;font-size:30px;margin:0}
+.hc p{margin:0;opacity:.95}
+.hc a{display:flex;justify-content:space-between;align-items:center;min-height:48px;background:rgba(255,255,255,.2);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:6px 14px}
+.hc a::after{content:"›";font-size:22px}
+@media(max-width:860px){.homeg{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+ <h2>Choose what you need</h2>
+ <div class="homeg">
+  <div class="hc" style="background:var(--sky)">
+   <svg viewBox="0 0 96 96"><circle cx="48" cy="40" r="26" fill="#f9d6bd"/><path d="M24 34c4-18 44-18 48 0-8-8-40-8-48 0z" fill="#ffc94a"/><circle cx="38" cy="40" r="3.5" fill="#3b2236"/><circle cx="58" cy="40" r="3.5" fill="#3b2236"/><path d="M40 52q8 6 16 0" stroke="#3b2236" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 96c0-18 12-28 28-28s28 10 28 28z" fill="#fff"/></svg>
+   <h3>Children</h3><p>Doses, schedules, alerts, symptom checks and emergencies.</p>
+   <a href="#baby">Dose calculator</a><a href="#baby-sx">Check my child’s symptoms</a><a href="#baby-er">Emergencies and compresses</a>
+  </div>
+  <div class="hc" style="background:var(--rose)">
+   <svg viewBox="0 0 96 96"><circle cx="48" cy="30" r="18" fill="#f6c7a7"/><path d="M28 32c-2-24 40-24 40 0-4-10-12-14-20-14s-16 4-20 14z" fill="#3b2236"/><path d="M22 96c0-30 10-44 26-44 20 0 30 18 26 30-2 8-10 14-10 14z" fill="#7cc8f0"/><circle cx="60" cy="72" r="12" fill="#ffc94a"/></svg>
+   <h3>Women</h3><p>Pregnancy and birth, periods and ovulation, and your health and symptoms.</p>
+   <a href="#pregnancy">Pregnancy and contraction calculator</a><a href="#cycle">Period and ovulation</a><a href="#health">My symptoms and health tips</a><a href="#share">Share your data with the doctor</a><a href="#install" id="instLink">Install it as an app on your phone</a>
+  </div>
+  <div class="hc" style="background:#9b6bd0">
+   <svg viewBox="0 0 96 96"><circle cx="48" cy="34" r="20" fill="#f9d6bd"/><path d="M26 36c0-28 44-28 44 0l6 28c-8-10-12-32-28-32S30 54 20 64z" fill="#3b2236"/><path d="M28 96l8-36h24l8 36z" fill="#ffc94a"/><circle cx="41" cy="36" r="3" fill="#3b2236"/><circle cx="55" cy="36" r="3" fill="#3b2236"/></svg>
+   <h3>Girls</h3><p>Puberty and the first period, period pain, and when to see a doctor.</p>
+   <a href="#girls">Puberty and the first period</a><a href="#girls-sx">Symptoms and checks</a><a href="#cycle">Period calculator</a>
+  </div>
+ </div>
+ <p class="hint" style="margin-top:16px">Every section gives triage, advice and tracking, and none of it replaces seeing a doctor.</p>
+ <div class="al b" id="syncBox" style="margin-top:12px"><b id="syncT">Your data is saved on your phone</b><span id="syncD">It never leaves your phone and nobody else can see it. If you change phones, use "Share your data" to keep a copy.</span></div>
+</div></section>
+<section id="share" style="background:var(--rose2)"><div class="wrap">
+ <h2>Share your data with the doctor</h2>
+ <p>Choose what you want to share and you get a summary sheet. Copy it and send it by WhatsApp or message, or download it as a file.</p>
+ <div class="card">
+  <div class="seg" id="shSel">
+   <label><input type="checkbox" id="shKid" checked> Selected child and doses</label>
+   <label><input type="checkbox" id="shPreg"> Pregnancy</label>
+   <label><input type="checkbox" id="shCyc"> Period</label>
+   <label><input type="checkbox" id="shSx" checked> Ticked symptoms</label>
+  </div>
+  <div style="max-width:220px;margin-top:12px"><label for="shDays">Dose log for the last</label><select class="in" id="shDays"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="30">30 days</option></select></div>
+  <label for="shTxt" style="margin-top:14px">Summary</label>
+  <textarea id="shTxt" class="in" readonly rows="12" style="font:15px/1.6 Tajawal,sans-serif;resize:vertical"></textarea>
+  <div class="logrow"><button class="btn" id="shSend" type="button" style="display:none">Send (WhatsApp and more)</button><button class="btn" id="shCopy" type="button">Copy summary</button><button class="btn alt" id="shDl" type="button" style="display:none">Download as file</button></div>
+  <p class="hint" id="shMsg">The summary only leaves your device when you copy or send it yourself.</p>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Backup and move to a new phone</h3>
+  <p>Your data is saved on this phone only. Download a backup and keep it, or send it to yourself. On the new phone, open the app and restore it.</p>
+  <div class="logrow"><button class="btn alt" id="bkSave" type="button">Download backup</button><label class="btn ghost" for="bkFile" style="display:inline-flex;align-items:center;margin:0">Restore backup</label><input type="file" id="bkFile" accept=".json,application/json" style="display:none"></div>
+  <p class="hint" id="bkMsg">Last backup: <span id="bkLast">None</span></p>
+ </div>
+</div></section>
+</div>
+
+<div class="tab" id="tab-baby">
+<style>
+.kids{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.kid{min-height:44px;border-radius:99px;border:2px solid var(--line);background:var(--bg);padding:4px 16px;font-weight:700;cursor:pointer}
+.kid[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+</style>
+<section style="background:var(--sky2)"><div class="wrap">
+ <h2>Calculate the dose</h2>
+ <div class="card">
+  <div class="kids" id="kids"></div>
+  <div class="step"><i>1</i><h3>Child details</h3></div>
+  <div style="max-width:320px;margin-bottom:12px"><label for="kidName">Child’s name</label><input class="in" id="kidName" placeholder="e.g. Sara"></div>
+  <div class="grid">
+   <div><label for="ageY">Age in years</label><input class="in" id="ageY" type="number" inputmode="numeric" min="0" max="17" placeholder="0"></div>
+   <div><label for="ageM">+ + months</label><input class="in" id="ageM" type="number" inputmode="numeric" min="0" max="11" placeholder="0"></div>
+   <div><label for="wt">Weight (kg)</label><div style="display:flex;gap:6px"><button type="button" class="btn ghost stp" data-d="-0.5" aria-label="Minus half a kilo" style="min-width:48px;padding:0">−</button><input class="in" id="wt" type="number" inputmode="decimal" min="2" max="80" step="0.1" placeholder="10.5" style="text-align:center"><button type="button" class="btn ghost stp" data-d="0.5" aria-label="Plus half a kilo" style="min-width:48px;padding:0">+</button></div><button type="button" id="estW" style="background:none;border:0;color:var(--sky);font-weight:700;min-height:40px;cursor:pointer;padding:0">Don’t know the weight? Estimate it from age</button></div>
+  </div>
+  <p class="hint">The dose is calculated by weight because it is more accurate than age. Use a recent weight.</p>
+
+  <div class="step"><i>2</i><h3>Medicine type</h3></div>
+  <div class="tiles" id="tiles"></div>
+
+  <div id="formBox"></div>
+
+  <div id="feverBox">
+   <div class="step"><i>3</i><h3>Fever status</h3></div>
+   <div class="seg">
+    <label><input type="radio" name="fev" id="fevYes" value="yes" checked> Still has fever</label>
+    <label><input type="radio" name="fev" id="fevNo" value="no"> Fever has gone</label>
+   </div>
+   <div style="max-width:260px;margin-top:12px"><label for="temp">Temperature (optional)</label><input class="in" id="temp" type="number" inputmode="decimal" step="0.1" min="33" max="43" placeholder="e.g. 38.6"></div>
+   <p class="hint">Armpit readings are a little lower than the true temperature.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.big{background:var(--rose);color:#fff;border-radius:22px;padding:22px}
+.big .ml{font-family:"Baloo Bhaijaan 2";font-size:clamp(48px,11vw,72px);line-height:1}
+.big .ml small{font-size:.4em}
+.big p{margin:6px 0 0}
+.big ul{margin:10px 0 0;padding-inline-start:20px}
+.al{border-radius:16px;padding:12px 14px;margin:0 0 10px;border-inline-start:6px solid}
+.al b{display:block}
+.al.r{background:var(--redbg);border-color:var(--red);color:var(--ink)}.al.r b{color:var(--red)}
+.al.y{background:var(--ambbg);border-color:var(--sun)}.al.y b{color:var(--amb)}
+.al.g{background:var(--grnbg);border-color:var(--grn)}.al.g b{color:var(--grn)}
+.al.b{background:var(--sky2);border-color:var(--sky)}
+.btn{min-height:50px;border:0;border-radius:14px;padding:10px 20px;font-weight:700;cursor:pointer;background:var(--rose);color:#fff}
+.btn.alt{background:var(--sky)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.warn{background:var(--red)}
+.syrw{background:rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;margin-top:12px}.syrw p{margin:4px 0 0}
+.syr{width:100%;height:auto;color:#fff}
+.syr .liq{transform-box:fill-box;transform-origin:left;animation:fillx 1.1s cubic-bezier(.3,.7,.3,1) both}
+.syr .plg{animation:plg 1.1s cubic-bezier(.3,.7,.3,1) both}
+@keyframes fillx{from{transform:scaleX(0)}}@keyframes plg{from{transform:translateX(var(--f))}}
+.rxc{background:#fff;color:#2b1a2e;border-radius:16px;padding:12px 14px;margin-top:12px;border-inline-start:6px solid var(--sun)}
+.rxc b{color:#c03862}.rxc p{margin:4px 0}.rxc .rxl{font-size:19px;font-weight:700}
+.logrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
+@media(max-width:760px){.res{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+ <h2>Dose and instructions</h2>
+ <div class="res">
+  <div id="big" class="big"><p>Enter weight and age, then choose the medicine.</p></div>
+  <div>
+   <div id="alerts"></div>
+   <div class="card">
+    <h3>Record that you gave the dose</h3>
+    <div class="logrow">
+     <div><label for="doseTime">Dose time</label><input class="in" id="doseTime" type="time" style="width:160px"></div>
+     <button class="btn" id="logBtn" type="button">Record dose</button>
+     <button class="btn ghost" id="nowBtn" type="button">Time now</button>
+    </div>
+    <div id="logMsg"></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.sx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sx .card h3{font-size:18px}
+.sx .chk{font-size:16px}
+.tri{border-radius:22px;padding:20px;margin-top:16px;color:#fff}
+.tri h3{color:#fff;font-size:26px}
+.tri ul{margin:8px 0 0;padding-inline-start:20px}
+.tri .btn{background:#fff;color:var(--ink);margin:10px 0 0 8px}
+@media(max-width:760px){.sx{grid-template-columns:1fr}}
+</style>
+<section style="background:var(--sky2)" id="baby-sx"><div class="wrap">
+ <h2>Check the symptoms</h2>
+ <p>Tick what your child has, and we tell you whether to go to the emergency room, see a doctor, or care for them at home, and which medicine in the calculator fits. This is triage and does not replace a doctor’s diagnosis.</p>
+ <div class="sx" id="sx"></div>
+ <div id="tri"></div>
+</div></section>
+
+<style>
+.nx{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.nxc{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.nxc .cd{font-family:"Baloo Bhaijaan 2";font-size:34px;line-height:1.1;color:var(--sky)}
+.nxc.due{border-color:var(--grn)}.nxc.due .cd{color:var(--grn)}
+.nxc p{margin:2px 0;color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start}
+th{font-size:14px;color:var(--mute)}
+.x{background:none;border:0;color:var(--red);cursor:pointer;min-height:44px;padding:0 8px;font-weight:700}
+</style>
+<section style="background:var(--rose2)"><div class="wrap">
+ <h2>Upcoming doses</h2>
+ <div class="logrow" style="margin:0 0 16px">
+  <button class="btn alt" id="notifBtn" type="button">Turn on alerts</button>
+  <button class="btn ghost" id="copyBtn" type="button">Copy reminder times</button>
+ </div>
+ <p class="hint" id="notifMsg">The alert rings and shows here while the page is open. For a phone reminder even when the page is closed, set an alarm for the time shown.</p>
+ <div class="nx" id="next"><p class="hint">No doses recorded yet.</p></div>
+ <h3 style="margin-top:26px">Dose log</h3>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Medicine</th><th>Amount</th><th></th></tr></thead><tbody id="logT"></tbody></table></div>
+ <div class="logrow"><button class="btn ghost" id="clearBtn" type="button">Clear the whole log</button></div></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.lst{margin:0;padding:0;list-style:none}
+.lst li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.lst li:last-child{border:0}
+.lst li span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--red)}
+.lst.ok li span{background:var(--sky)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+ <h2>Medicines that must not be combined</h2>
+ <p>The most dangerous mistakes happen when a child gets the same medicine from two different products, or a medicine that does not suit their condition. This can cause liver or kidney failure.</p>
+ <div class="two">
+  <div class="card"><ul class="lst">
+   <li><span>!</span><div><b>Syrup, drops and suppositories are all paracetamol.</b> Panadol, Adol, Fevadol and suppositories are the same medicine. If you gave syrup, do not add a suppository. This calculator counts both together. Overdose causes <b>liver failure</b> and its symptoms can be delayed by a day or more.</div></li>
+   <li><span>!</span><div><b>Combined cough and cold medicines</b> often contain paracetamol. Read the ingredients before giving them with a fever reducer. Do not give them to a child under 6 years without a doctor.</div></li>
+   <li><span>!</span><div><b>Ibuprofen with dehydration is dangerous for the kidneys.</b> If the child is vomiting, has diarrhoea or is not drinking well, do not give Brufen or Nurofen.</div></li>
+   <li><span>!</span><div><b>Do not combine two medicines from the same family:</b> Brufen with Voltaren (diclofenac) suppositories, or any other anti-inflammatory painkiller. This harms the kidneys and stomach.</div></li>
+  </ul></div>
+  <div class="card"><ul class="lst">
+   <li><span>!</span><div><b>Aspirin is not for children.</b> It is linked to Reye syndrome, which causes liver and brain failure.</div></li>
+   <li><span>!</span><div><b>Drops are not the same as syrup.</b> Paracetamol drops are about 4 times stronger than syrup. Use the syringe that comes with the same bottle, never a kitchen spoon.</div></li>
+   <li><span>!</span><div><b>Alternating paracetamol and ibuprofen</b> only on a doctor’s advice. Never give them at the same time. If one dose did not work you may try the other before the next dose, and each keeps its own schedule.</div></li>
+   <li><span>!</span><div><b>Codeine and antispasmodics</b> for infants (such as hyoscine) only with a doctor’s prescription.</div></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section style="background:var(--redbg)" id="baby-er"><div class="wrap">
+ <h2 style="color:var(--red)">Go to the emergency room now if</h2>
+ <div class="two">
+  <div class="card"><ul class="lst">
+   <li><span>1</span><div>The child is <b>under 3 months</b> with a temperature of 38 or more. Do not give a fever reducer before a doctor sees them.</div></li>
+   <li><span>2</span><div><b>Seizure</b> or shaking, or hard to wake, or very floppy and not responding.</div></li>
+   <li><span>3</span><div><b>Difficulty breathing</b>, or the chest pulls in with each breath, or blue lips.</div></li>
+   <li><span>4</span><div><b>A rash that does not fade</b> when you press a glass on it.</div></li>
+   <li><span>5</span><div><b>Stiff neck</b>, or a bulging soft spot, or unusual crying that will not settle.</div></li>
+  </ul></div>
+  <div class="card"><ul class="lst">
+   <li><span>6</span><div><b>Signs of dehydration:</b> no wet nappy for more than 8 hours, dry mouth, crying without tears, or constant vomiting.</div></li>
+   <li><span>7</span><div>Temperature <b>40 or more</b>, or a fever that does not come down with medicine, or a temperature below 35.</div></li>
+   <li><span>8</span><div>Fever lasting <b>more than 3 days</b> (or more than one day for a child under 2). This needs a doctor the same day.</div></li>
+   <li><span>9</span><div><b>Accidental overdose</b>, even if the child looks fine. Take the medicine box with you.</div></li>
+   <li><span>10</span><div>The nebuliser session did not help, or a session is needed <b>more often than every 4 hours</b>.</div></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<style>
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.gcard{border-radius:22px;padding:22px;color:var(--ink)}
+.gcard ol{margin:0;padding-inline-start:22px}.gcard li{margin:8px 0}
+.no{background:var(--card);border-radius:14px;padding:10px 14px;margin-top:12px;font-weight:700;color:var(--red)}
+@media(max-width:760px){.guide{grid-template-columns:1fr}}
+</style>
+<section><div class="wrap">
+ <h2>Compresses and lukewarm bath</h2>
+ <div class="guide">
+  <div class="gcard" style="background:var(--sky2)">
+   <svg viewBox="0 0 200 90" width="100%" style="max-height:110px" aria-hidden="true"><rect x="40" y="40" width="120" height="44" rx="14" fill="var(--sky)"/><path d="M60 40c10-30 70-30 80 0" fill="none" stroke="var(--sky)" stroke-width="6"/><path d="M70 20q5-12 0-20M100 18q5-12 0-20M130 20q5-12 0-20" stroke="var(--mute)" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="62" y="54" width="76" height="16" rx="8" fill="#fff"/></svg>
+   <h3>Compresses to bring the temperature down</h3>
+   <ol>
+    <li>Use <b>lukewarm</b> (slightly warm, like body temperature), not cold water.</li>
+    <li>Wet a small towel, wring it out, and place it on the forehead, under the armpits and on the upper thighs.</li>
+    <li>Change it every few minutes when it gets warm.</li>
+    <li>Dress the child lightly and do not over-cover them. Keep the room at a comfortable temperature.</li>
+    <li>Give more fluids: more breastfeeds for babies, and water or oral rehydration solution for those over 6 months.</li>
+    <li>If the child starts shivering, stop the compresses right away and warm them a little.</li>
+   </ol>
+   <div class="no">Never use: ice, cold water, alcohol or spirits, or vinegar on the skin.</div>
+  </div>
+  <div class="gcard" style="background:var(--rose2)">
+   <svg viewBox="0 0 200 90" width="100%" style="max-height:110px" aria-hidden="true"><path d="M30 44h140v10c0 22-18 34-40 34H70c-22 0-40-12-40-34z" fill="var(--rose)"/><circle cx="100" cy="30" r="14" fill="#f9d6bd"/><circle cx="70" cy="34" r="6" fill="#fff" opacity=".8"/><circle cx="135" cy="30" r="8" fill="#fff" opacity=".8"/><circle cx="150" cy="18" r="5" fill="#fff" opacity=".8"/><rect x="24" y="40" width="152" height="8" rx="4" fill="var(--rose)"/></svg>
+   <h3>Lukewarm bath: a temporary measure until you reach the hospital</h3>
+   <ol>
+    <li>Use it if the temperature is very high and the child is awake and responsive.</li>
+    <li>Test the water with your elbow. It must be lukewarm, close to body temperature, neither hot nor cold.</li>
+    <li>Pour the water over the body with a towel for 10 to 15 minutes. Never leave the child alone in the water, not even for a second.</li>
+    <li>If they shiver or cry hard, take them out at once.</li>
+    <li>Dry them, dress them lightly and give them something to drink.</li>
+    <li>The bath makes the child comfortable but the temperature can come back quickly, so it works best together with a fever reducer. It does not replace a doctor.</li>
+   </ol>
+   <div class="no">If the child is having a seizure, is floppy or is struggling to breathe: no bath. Lay them on their side, put nothing in their mouth, and call emergency services at once.</div>
+  </div>
+ </div>
+</div></section>
+
+</div>
+
+<!-- ============ PREGNANCY ============ -->
+<div class="tab" id="tab-pregnancy">
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.wk{background:var(--rose);color:#fff;border-radius:22px;padding:22px}
+.wk .n{font-family:"Baloo Bhaijaan 2";font-size:clamp(52px,12vw,80px);line-height:1}
+.wk .n small{font-size:.35em}
+.bar{height:16px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.kv div{background:rgba(255,255,255,.16);border-radius:14px;padding:8px 10px}
+.kv b{display:block;font-size:19px}.kv span{font-size:14px;opacity:.9}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl li b{color:var(--rose)}
+.tl li.past{opacity:.5}.tl li.now{background:var(--rose2);border-radius:12px;padding-inline:8px}
+.tl small{color:var(--mute);display:block}
+.cnt{font-family:"Baloo Bhaijaan 2";font-size:56px;line-height:1;color:var(--rose)}
+.huge{width:100%;min-height:110px;border-radius:24px;font-size:24px}
+@media(max-width:760px){.pg{grid-template-columns:1fr}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section style="background:var(--rose2)"><div class="wrap">
+ <h2>Pregnancy calculator</h2>
+ <div class="pg">
+  <div class="card">
+   <h3>Calculate any way you like</h3>
+   <div class="seg" style="margin-bottom:14px">
+    <label><input type="radio" name="pm" id="pmL" value="L" checked> First day of last period</label>
+    <label><input type="radio" name="pm" id="pmU" value="U"> Ultrasound</label>
+    <label><input type="radio" name="pm" id="pmE" value="E"> I know my due date</label>
+   </div>
+   <div id="pmLbox" class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div><label for="pLmp">First day of last period</label><input class="in" id="pLmp" type="date"></div>
+    <div><label for="pCyc">Cycle length (days)</label><input class="in" id="pCyc" type="number" min="20" max="45" value="28"></div>
+   </div>
+   <div id="pmUbox" class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));display:none">
+    <div><label for="pUsDate">Ultrasound date</label><input class="in" id="pUsDate" type="date"></div>
+    <div><label for="pUsW">Age at scan (weeks)</label><input class="in" id="pUsW" type="number" min="4" max="42"></div>
+    <div><label for="pUsDy">+ days</label><input class="in" id="pUsDy" type="number" min="0" max="6" value="0"></div>
+   </div>
+   <div id="pmEbox" style="display:none;max-width:280px"><label for="pEdd">Expected due date</label><input class="in" id="pEdd" type="date"></div>
+   <p class="hint">A first-trimester ultrasound is more accurate than the period date. If your doctor changed the date, use theirs.</p>
+  </div>
+  <div id="pRes" class="wk"><p style="font-size:20px">Enter the date to see your pregnancy week and due date.</p></div>
+ </div>
+
+ <div class="two" style="margin-top:16px">
+  <div class="card"><h3>Check-ups and important tests</h3><ul class="tl" id="pTl"></ul><p class="hint">These are common timings, and your doctor sets your own schedule.</p></div>
+  <div class="card"><h3>Healthy weight gain in pregnancy</h3>
+   <div class="grid">
+    <div><label for="pH">Height (cm)</label><input class="in" id="pH" type="number" inputmode="numeric" min="130" max="200"></div>
+    <div><label for="pW0">Weight before pregnancy</label><input class="in" id="pW0" type="number" inputmode="decimal" step="0.1"></div>
+    <div><label for="pWn">Weight now</label><input class="in" id="pWn" type="number" inputmode="decimal" step="0.1"></div>
+   </div>
+   <div id="pWres" style="margin-top:12px"></div>
+   <p class="hint">These ranges are for a single baby. If you are carrying twins or have diabetes or high blood pressure, follow your doctor.</p>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Late pregnancy tools</h2>
+ <div class="two">
+  <div class="card">
+   <h3>Baby movement tracking</h3>
+   <p>From week 28: choose a time when the baby is usually active and tap with every movement (kick, roll, push).</p>
+   <button class="btn huge" id="kickBtn" type="button">I felt a movement</button>
+   <div style="display:flex;gap:16px;align-items:end;margin-top:12px;flex-wrap:wrap"><div><span class="hint">Movements</span><div class="cnt" id="kickN">0</div></div><div><span class="hint">Since counting started</span><div class="cnt" id="kickT" style="font-size:36px">0:00</div></div><button class="btn ghost" id="kickReset" type="button">New count</button></div>
+   <div id="kickMsg"></div>
+   <div class="al r"><b>Movements reduced, weaker or stopped?</b>Call the hospital or go to the emergency room now, and do not wait until tomorrow. Do not rely on a home heartbeat listening device.</div>
+  </div>
+  <div class="card">
+   <h3>Contraction timer</h3>
+   <p>Tap when a contraction starts, and tap again when it ends.</p>
+   <button class="btn huge alt" id="ctBtn" type="button">Contraction started</button>
+   <div id="ctSum" style="margin-top:12px"></div>
+   <div class="scroll"><table><thead><tr><th>Start</th><th>Length</th><th>Gap from previous</th></tr></thead><tbody id="ctT"></tbody></table></div>
+   <div class="logrow"><button class="btn ghost" id="ctReset" type="button">Clear contractions</button></div>
+  </div>
+ </div>
+</div></section>
+
+<section style="background:var(--redbg)"><div class="wrap">
+ <h2 style="color:var(--red)">Danger signs in pregnancy and after birth</h2>
+ <p>Any of these can be a sign of a serious complication, up to a year after birth. Go to the emergency room now, and tell them you are pregnant or recently gave birth.</p>
+ <div class="two">
+  <div class="card"><ul class="lst">
+   <li><span>1</span><div><b>Bleeding</b> or fluid leaking from the vagina, or bad-smelling discharge after birth.</div></li>
+   <li><span>2</span><div><b>Severe headache</b> that does not go away or gets worse, or blurred or changed vision.</div></li>
+   <li><span>3</span><div><b>Severe swelling</b> of the face or hands.</div></li>
+   <li><span>4</span><div><b>Dizziness or fainting</b>, or a temperature of 38 or more.</div></li>
+   <li><span>5</span><div><b>Severe belly pain</b>, or severe nausea and vomiting that will not stop.</div></li>
+  </ul></div>
+  <div class="card"><ul class="lst">
+   <li><span>6</span><div><b>Shortness of breath</b>, or chest pain, or a fast heartbeat.</div></li>
+   <li><span>7</span><div><b>A swollen, red, painful leg</b>.</div></li>
+   <li><span>8</span><div><b>Baby movements reduced or stopped</b>.</div></li>
+   <li><span>9</span><div><b>Regular contractions before week 37</b>.</div></li>
+   <li><span>10</span><div><b>Thoughts of harming yourself or your baby</b>, or exhaustion so severe you cannot get up. This is a mental health emergency, ask for help right away.</div></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Medicines in pregnancy and breastfeeding</h2>
+ <div class="two">
+  <div class="card"><ul class="lst ok">
+   <li><span>✓</span><div><b>Paracetamol (Panadol, Adol)</b> is the first choice for pain and fever in pregnancy. Take the lowest dose for the shortest time. The maximum is 4 grams a day, that is 8 tablets of 500 mg, every 4 to 6 hours. Fever itself is harmful in pregnancy, so do not ignore it.</div></li>
+   <li><span>✓</span><div><b>Folic acid 400 micrograms daily</b> from before pregnancy until week 12, unless your doctor prescribed a higher dose.</div></li>
+   <li><span>✓</span><div><b>Breastfeeding:</b> Paracetamol and ibuprofen at normal doses are suitable for most breastfeeding mothers.</div></li>
+  </ul></div>
+  <div class="card"><ul class="lst">
+   <li><span>!</span><div><b>Ibuprofen, Voltaren, naproxen and aspirin for pain:</b> avoid them in pregnancy, especially from week 20, unless your doctor advises. Low-dose aspirin prescribed to prevent pre-eclampsia: keep taking it as your doctor said.</div></li>
+   <li><span>!</span><div><b>Strictly forbidden in pregnancy:</b> the acne treatment isotretinoin (Roaccutane). Do not stop or change blood pressure, epilepsy or thyroid medicines on your own, talk to your doctor.</div></li>
+   <li><span>!</span><div><b>Codeine and herbs</b> in pregnancy and breastfeeding: use them only after advice. Tell any doctor or pharmacist that you are pregnant or breastfeeding.</div></li>
+  </ul></div>
+ </div>
+</div></section>
+</div>
+
+<!-- ============ CYCLE ============ -->
+<div class="tab" id="tab-cycle">
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .h{font-size:13px;color:var(--mute);font-weight:700}
+.cal .d{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;font-weight:700;background:var(--bg);font-size:15px}
+.cal .d.p{background:var(--rose);color:#fff}.cal .d.f{background:var(--sky2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sky)}
+.cal .d.o{background:var(--sky);color:#fff}.cal .d.t{outline:3px solid var(--sun);outline-offset:-3px}
+.cal .d.x{opacity:0;pointer-events:none}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin-top:10px}.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:middle;margin-inline-end:4px}
+.calnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calnav button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
+</style>
+<section style="background:var(--rose2)"><div class="wrap">
+ <h2>Period and ovulation calculator</h2>
+ <div class="pg">
+  <div class="card">
+   <div class="grid">
+    <div><label for="cLast">First day of last period</label><input class="in" id="cLast" type="date"></div>
+    <div><label for="cLen">Cycle length (days)</label><input class="in" id="cLen" type="number" min="20" max="45" value="28"></div>
+    <div><label for="cDur">Bleeding days</label><input class="in" id="cDur" type="number" min="2" max="10" value="5"></div>
+   </div>
+   <p class="hint">Cycle length is counted from the first day of bleeding to the first day of the next period.</p>
+   <div class="logrow"><button class="btn" id="cStart" type="button">My period started today</button></div>
+   <div id="cHist" style="margin-top:12px"></div>
+  </div>
+  <div id="cRes" class="wk"><p style="font-size:20px">Enter the date of your last period.</p></div>
+ </div>
+ <div class="two" style="margin-top:16px">
+  <div class="card"><div class="calnav"><button id="calP" type="button" aria-label="Previous month">‹</button><h3 id="calM" style="margin:0"></h3><button id="calN" type="button" aria-label="Next month">›</button></div><div class="cal" id="cal"></div>
+   <div class="lg"><span><i style="background:var(--rose)"></i>Period</span><span><i style="background:var(--sky2);box-shadow:inset 0 0 0 2px var(--sky)"></i>Fertile days</span><span><i style="background:var(--sky)"></i>Ovulation</span><span><i style="outline:3px solid var(--sun);outline-offset:-3px"></i>Today</span></div></div>
+  <div class="card">
+   <div class="al y"><b>Ovulation here is an estimate</b>Ovulation happens roughly 14 days before the next period and varies from month to month. This calculator is not a method of contraception. For safe methods, talk to your doctor.</div>
+   <h3>See a doctor if</h3>
+   <ul class="lst">
+    <li><span>!</span><div>Your cycle is shorter than 21 days or longer than 35, or sometimes very early and sometimes very late.</div></li>
+    <li><span>!</span><div>Bleeding lasts more than 7 days, you change a pad every hour, or there are large clots.</div></li>
+    <li><span>!</span><div>Bleeding between periods, after sex, or after periods have stopped for good.</div></li>
+    <li><span>!</span><div>Severe pain that stops your daily activities.</div></li>
+    <li><span>!</span><div>Period more than a week late: take a pregnancy test.</div></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+</div>
+
+<!-- ============ GIRLS ============ -->
+<div class="tab" id="tab-girls">
+<section style="background:#f1e8fb"><div class="wrap">
+ <h2 style="color:#8a55c4">Puberty and the first period</h2>
+ <p>Information for girls and their mothers, in simple words.</p>
+ <div class="two">
+  <div class="card"><h3>What is normal?</h3><ul class="lst ok">
+   <li><span>1</span><div><b>Puberty</b> usually starts between 8 and 13 years with breast growth, followed by hair growth and a growth spurt.</div></li>
+   <li><span>2</span><div><b>The first period</b> usually comes between 10 and 15 years, about two to three years after breasts start to grow.</div></li>
+   <li><span>3</span><div>In the first year or two <b>periods may be irregular</b>, and that is normal. Bleeding usually lasts 2 to 7 days.</div></li>
+   <li><span>4</span><div>White or clear discharge in the months before the first period is normal.</div></li>
+   <li><span>5</span><div>Mood changes, spots and mild pain before a period are common.</div></li>
+  </ul></div>
+  <div class="card"><h3>Care and hygiene</h3><ul class="lst ok">
+   <li><span>1</span><div>Change your pad every 4 to 6 hours, more often if bleeding is heavy.</div></li>
+   <li><span>2</span><div>If you use tampons, change them every 4 to 8 hours and never sleep with one for more than 8 hours.</div></li>
+   <li><span>3</span><div>Wash with water from front to back, with no scented wash inside.</div></li>
+   <li><span>4</span><div>Keep a pad and spare underwear in your school bag.</div></li>
+   <li><span>5</span><div><b>For mothers:</b> Talk with your daughter early, before her first period, and help her feel it is natural and nothing to be ashamed of.</div></li>
+  </ul></div>
+  <div class="card"><h3>Period pain</h3><ul class="lst ok">
+   <li><span>1</span><div>A warm water bottle or compress on the lower belly or back.</div></li>
+   <li><span>2</span><div>Gentle movement, walking and warm drinks.</div></li>
+   <li><span>3</span><div>A painkiller such as ibuprofen or paracetamol, best taken as the pain starts. You can calculate the dose by weight in <a href="#baby">Dose calculator</a> if she is under 16. Ibuprofen should be taken after food.</div></li>
+   <li><span>4</span><div>Pain that keeps her from school or does not improve with painkillers needs a doctor.</div></li>
+  </ul></div>
+  <div class="card"><h3>Her general health</h3><ul class="lst ok">
+   <li><span>1</span><div><b>Iron:</b> girls who have started periods are prone to anaemia. Eat meat, lentils and leafy greens.</div></li>
+   <li><span>2</span><div><b>The HPV</b> vaccine protects against cervical cancer and is given from age 9 according to your country’s vaccination programme.</div></li>
+   <li><span>3</span><div><b>Body image and eating:</b> watch out if she starts refusing food, vomiting after eating, or worrying a lot about her weight. Talk to a doctor.</div></li>
+   <li><span>4</span><div><b>Mental health:</b> if she is sad or withdrawn for a long time, listen without blame and seek help from a specialist.</div></li>
+  </ul></div>
+ </div>
+</div></section>
+<section id="girls-sx"><div class="wrap">
+ <h2 style="color:#8a55c4">Symptoms and checks for girls</h2>
+ <p>Tick what she has, and the triage appears below.</p>
+ <div class="sx" id="gsx"></div><div id="gtri"></div>
+</div></section>
+</div>
+
+<!-- ============ HEALTH ============ -->
+<div class="tab" id="tab-health">
+<section><div class="wrap">
+ <h2>Check your symptoms</h2>
+ <p>Tick what you have. This is triage and advice, not a final diagnosis.</p>
+ <div class="sx" id="wsx"></div><div id="wtri"></div>
+</div></section>
+<section style="background:var(--sky2)"><div class="wrap">
+ <h2>Your own health</h2>
+ <p>You look after everyone, and these things matter for you.</p>
+ <div class="two">
+  <div class="card"><h3>After birth</h3><ul class="lst ok">
+   <li><span>1</span><div><b>Bleeding after birth</b> eases gradually over weeks. If you soak a large pad every hour, have large clots, a bad smell, or fever: emergency.</div></li>
+   <li><span>2</span><div><b>Mild baby blues</b> (crying and mood swings) are common in the first two weeks. If they last longer or stop you sleeping, eating or caring for the baby, talk to your doctor. It is an illness that can be treated, not a weakness.</div></li>
+   <li><span>3</span><div><b>Postnatal check</b> within 6 weeks: blood pressure, wound, mood, and contraception.</div></li>
+   <li><span>4</span><div><b>Any thoughts of harming yourself or your baby:</b> call emergency services or talk to someone close to you now.</div></li>
+  </ul></div>
+  <div class="card"><h3>Breastfeeding</h3><ul class="lst ok">
+   <li><span>1</span><div>A newborn feeds about 8 to 12 times a day. Feed on demand.</div></li>
+   <li><span>2</span><div>Signs they are getting enough: 6 or more wet nappies a day after the first week, and weight gain.</div></li>
+   <li><span>3</span><div><b>Mastitis:</b> a red, hot, painful area with fever. Keep breastfeeding and see a doctor if it does not improve within a day.</div></li>
+   <li><span>4</span><div>Drink plenty of water and eat well. Most common medicines are fine while breastfeeding, but ask the pharmacist.</div></li>
+  </ul></div>
+  <div class="card"><h3>Regular check-ups</h3><ul class="lst ok">
+   <li><span>1</span><div><b>Breasts:</b> know how your breasts normally look and feel, and see a doctor if there is a lump or a change in the skin or nipple. Mammograms usually start from age 40 depending on your country’s programme.</div></li>
+   <li><span>2</span><div><b>Cervix:</b> A cervical smear or test for HPV starts from about age 25 to 30 and is repeated every 3 to 5 years depending on the test.</div></li>
+   <li><span>3</span><div><b>Blood:</b> anaemia and vitamin D deficiency are common in women, especially after pregnancy and breastfeeding. Ask for a test if you feel tired or dizzy or have hair loss.</div></li>
+   <li><span>4</span><div><b>Blood pressure and sugar:</b> check them at least once a year, and more often if you had diabetes or high blood pressure in pregnancy.</div></li>
+  </ul></div>
+  <div class="card"><h3>Nutrition, iron and menopause</h3><ul class="lst ok">
+   <li><span>1</span><div><b>Iron:</b> in meat, liver, lentils and spinach. Vitamin C (orange, lemon) helps the body absorb it, and tea with meals reduces absorption, so have it an hour after eating.</div></li>
+   <li><span>2</span><div><b>Calcium and vitamin D:</b> dairy and sunshine, especially in pregnancy and breastfeeding.</div></li>
+   <li><span>3</span><div><b>Menopause:</b> hot flushes, poor sleep and mood changes are normal, and there are treatments that help. <b>Any bleeding after periods have stopped for a full year needs a doctor.</b></div></li>
+  </ul></div>
+ </div>
+ <div class="al r" style="margin-top:16px"><b>Emergencies for women at any time</b>Sudden severe pain in the lower belly, especially with a late period (it could be an ectopic pregnancy). Heavy bleeding with dizziness. Shortness of breath or chest pain. Call <b class="emn">997</b>.</div>
+</div></section>
+</div>
+
+<style>
+footer{background:var(--ink);color:var(--bg);padding:26px 0;font-size:15px}
+footer a{color:var(--sun)}
+</style>
+<footer><div class="wrap">
+ <p style="font-size:18px"><b>Prepared and developed by: Dr. Elham Abdelmoez</b></p>
+ <p><b>Important note:</b> This calculator is a helper for mothers and does not replace a doctor or pharmacist. Paracetamol doses follow the weight table of the Saudi Food and Drug Authority calculator: every 4 to 6 hours, maximum 5 doses a day, and not for more than 3 days for babies under 2 or 5 days for older children without advice. Ibuprofen 10 mg per kg, every 6 to 8 hours, maximum 3 doses a day, from 6 months of age. If your leaflet or the doctor’s prescription gives a different dose, follow the leaflet or the doctor. Antibiotics and nebuliser sessions follow the prescription only.</p>
+ <p>References: <a href="https://sfda.gov.sa/ar/calculators/paracetamol-calculator">Paracetamol calculator - Saudi FDA</a> · <a href="https://www.nhs.uk/medicines/paracetamol-for-children/how-and-when-to-give-paracetamol-for-children/">NHS Paracetamol</a> · <a href="https://www.nhs.uk/medicines/ibuprofen-for-children-old/">NHS Ibuprofen</a> · <a href="https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx">AAP</a> · <a href="https://medlineplus.gov/ency/patientinstructions/000319.htm">MedlinePlus Fever</a> · <a href="https://www.rch.org.au/kidsinfo/fact_sheets/fever_in_children/">RCH Melbourne</a></p>
+</div></footer>
+</main>
+
+<style>
+#inst{position:fixed;inset-inline:12px;bottom:12px;z-index:8;max-width:520px;margin-inline:auto;background:var(--card);color:var(--ink);border:2px solid var(--rose);border-radius:22px;padding:16px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .45s ease}
+#inst.on{transform:none}
+#inst h3{color:var(--rose);font-size:20px;margin:0 0 6px;padding-inline-end:40px}
+#inst ol{margin:0;padding-inline-start:20px}#inst li{margin:4px 0}
+#inst .cl{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border:0;border-radius:50%;background:var(--rose2);color:var(--ink);font-size:22px;cursor:pointer}
+#inst .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+#inst .prog{height:4px;border-radius:9px;background:var(--rose2);overflow:hidden;margin-top:10px}#inst .prog i{display:block;height:100%;background:var(--rose);width:100%}
+#inst.on .prog i{transition:width 15s linear;width:0}
+#inst:hover .prog i,#inst.hold .prog i{transition:none;width:100%}
+</style>
+<div id="inst" role="dialog" aria-label="Install Rafiqtik on your phone">
+ <button class="cl" type="button" id="instX" aria-label="Close">×</button>
+ <h3>Install "Rafiqtik" on your phone</h3>
+ <div id="instB"></div>
+ <div class="row"><button class="btn ghost" type="button" id="instNo" style="min-height:44px;padding:6px 14px">Don’t show again</button><span class="hint" style="margin:0">Disappears on its own shortly</span></div>
+ <div class="prog"><i></i></div>
+</div>
+<div id="toast" role="alert" style="position:fixed;inset-inline:12px;bottom:12px;z-index:9;display:none;background:var(--grn);color:#fff;border-radius:18px;padding:16px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.3)"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),H=36e5;
+const fT=t=>new Intl.DateTimeFormat('en-GB',{hour:'numeric',minute:'2-digit'}).format(t);
+const fD=t=>new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'}).format(t);
+const fDT=t=>new Intl.DateTimeFormat('en-GB',{weekday:'short',hour:'numeric',minute:'2-digit'}).format(t);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r1=n=>Math.round(n*10)/10;
+
+const ic={
+ th:'<svg viewBox="0 0 48 48"><rect x="19" y="4" width="10" height="28" rx="5" fill="var(--rose2)" stroke="var(--rose)" stroke-width="3"/><circle cx="24" cy="36" r="8" fill="var(--rose)"/><rect x="22" y="16" width="4" height="18" fill="var(--rose)"/></svg>',
+ bo:'<svg viewBox="0 0 48 48"><rect x="13" y="14" width="22" height="30" rx="6" fill="var(--sky)"/><rect x="17" y="6" width="14" height="9" rx="2" fill="var(--rose)"/><rect x="17" y="24" width="14" height="10" rx="2" fill="#fff"/></svg>',
+ su:'<svg viewBox="0 0 48 48"><path d="M24 4c8 6 10 14 10 22v14H14V26c0-8 2-16 10-22z" fill="var(--sun)" stroke="var(--amb)" stroke-width="2"/></svg>',
+ tu:'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="18" fill="#f9d6bd"/><circle cx="24" cy="26" r="3" fill="var(--rose)"/><path d="M14 18q4-4 8 0M26 32q4 4 8 0" stroke="var(--rose)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+ pi:'<svg viewBox="0 0 48 48"><g transform="rotate(-40 24 24)"><rect x="8" y="16" width="32" height="16" rx="8" fill="var(--sky)"/><path d="M24 16h8a8 8 0 0 1 0 16h-8z" fill="var(--rose)"/></g></svg>',
+ or:'<svg viewBox="0 0 48 48"><path d="M14 14h20l-2 30H16z" fill="var(--sky2)" stroke="var(--sky)" stroke-width="3"/><path d="M16 28h16l-1 14H17z" fill="var(--sky)"/><path d="M24 2c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z" fill="var(--rose)"/></svg>',
+ ma:'<svg viewBox="0 0 48 48"><path d="M10 20q14-10 28 0v8q-14 12-28 0z" fill="var(--sky)"/><path d="M24 34v8h10" stroke="var(--mute)" stroke-width="3" fill="none"/><path d="M16 12q3-4 0-8M24 12q3-4 0-8M32 12q3-4 0-8" stroke="var(--mute)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
+};
+
+const M={
+ para:{n:'Paracetamol syrup or drops',s:'Fever and pain reliever',ic:'th',g:'para',k:'prn',mgLo:10,mgkg:15,max1:1000,minH:4,recH:6,max24:5,minAge:3,sfda:1,
+  f:[{id:'p120',l:'Syrup 120 mg / 5 mL (e.g. Panadol Baby, Adol 120)',c:24},{id:'p125',l:'Syrup 125 mg / 5 mL',c:25},{id:'p160',l:'Syrup 160 mg / 5 mL',c:32},{id:'p250',l:'Syrup 250 mg / 5 mL (e.g. Panadol 6+, Adol 250)',c:50},{id:'p100d',l:'Drops 100 mg / 1 mL for babies under 2 (e.g. Adol drops, Panadol drops)',c:100}]},
+ ibu:{n:'Ibuprofen syrup',s:'Fever reducer and anti-inflammatory (Brufen, Nurofen)',ic:'bo',g:'ibu',k:'prn',mgLo:5,mgkg:10,max1:400,minH:6,recH:8,max24:3,minAge:6,
+  f:[{id:'i100',l:'Syrup 100 mg / 5 mL (e.g. Brufen, Nurofen for children)',c:20},{id:'i200',l:'Syrup 200 mg / 5 mL (double strength)',c:40},{id:'i50d',l:'Drops 50 mg / 1.25 mL',c:40}]},
+ supp:{n:'Paracetamol suppositories',s:'Rectal fever reducer',ic:'su',g:'para',k:'prn',mgkg:15,max1:1000,minH:4,recH:6,max24:5,minAge:3,sfda:1,st:[60,80,100,125,150,200,250,300,500]},
+ sim:{n:'Colic and wind drops',s:'Simethicone (e.g. Mylicon, Infacol)',ic:'tu',g:'sim',k:'feed',max24:12,
+  f:[{id:'s20',l:'20 mg per 0.3 mL (e.g. Mylicon)',c:20/0.3},{id:'s40',l:'40 mg per 1 mL (e.g. Infacol)',c:40}]},
+ ors:{n:'Diarrhoea and dehydration',s:'Oral rehydration solution and zinc',ic:'or',g:'ors',k:'ors'},
+ abx:{n:'Antibiotic',s:'Doctor’s prescription only',ic:'pi',g:'abx',k:'rx'},
+ neb:{n:'Nebuliser session',s:'Doctor’s prescription only',ic:'ma',g:'neb',k:'rx'}
+};
+const LANG=document.documentElement.lang==='en'?'en':'ar',UNITS=[["\u0645\u0644\u063a", "mg"], ["\u0645\u0644", "mL"], ["\u062a\u062d\u0645\u064a\u0644\u0629 \u0648\u0627\u062d\u062f\u0629", "1 suppository"], ["\u0645\u062d\u0644\u0648\u0644 \u062c\u0641\u0627\u0641", "ORS"], ["\u062c\u0644\u0633\u0629", "session"]];
+function tx(t){t=String(t||'');for(const[a,e]of UNITS)t=LANG==='en'?t.split(a).join(e):t.split(e).join(a);return t}
+function nm(e){return (e.k==='abx'||e.k==='neb'||!M[e.k])?e.name:M[e.k].n}
+const GN={para:'Paracetamol (syrup/drops/suppositories)',ibu:'Ibuprofen',sim:'Colic drops',ors:'Rehydration solution',abx:'The antibiotic',neb:'The nebuliser session'};
+
+const SX=[
+ {lv:3,h:'Danger signs',c:'var(--red)',it:[
+  ['br','Difficulty breathing or blue lips','Difficulty breathing or blueness'],
+  ['sz','Seizure or shaking of the body','Seizure: lay them on their side and put nothing in their mouth'],
+  ['le','Very floppy or hard to wake','Severe drowsiness'],
+  ['ra','A rash that does not fade when pressed with a glass','A rash that does not fade on pressure'],
+  ['nk','Stiff neck or bulging soft spot','Stiff neck or bulging soft spot'],
+  ['dh','No wet nappy for 8 hours or more, or a very dry mouth','Severe dehydration'],
+  ['gv','Green vomit, or blood in vomit or stool','Green vomit or blood'],
+  ['po','Swallowed a medicine or substance by mistake, or took an overdose','Accidental swallowing or overdose (take the box with you)']]},
+ {lv:2,h:'Needs a doctor',c:'var(--amb)',it:[
+  ['f3','Fever for more than 3 days','Prolonged fever'],
+  ['ea','Ear pain or discharge from the ear','Ear pain'],
+  ['th','Severe sore throat or difficulty swallowing','Severe sore throat'],
+  ['cw','Cough with fast breathing or wheeze','Cough with fast breathing'],
+  ['dv','A lot of diarrhoea or repeated vomiting','Diarrhoea or repeated vomiting: give rehydration solution in small, frequent amounts'],
+  ['ur','Pain or burning when passing urine','Burning urine'],
+  ['ey','Red eyes with discharge','Red eyes with discharge'],
+  ['ab','Persistent belly pain or pain on one side','Persistent belly pain']]},
+ {lv:1,h:'Home care',c:'var(--grn)',it:[
+  ['fv','Fever but the child is active, playing and drinking','Mild fever: fluids, light clothes, and a fever reducer if they are uncomfortable','para'],
+  ['pn','Mild pain (teething or a small bump)','Mild pain: a painkiller when needed','para'],
+  ['cl','Runny or blocked nose, or a cold','Cold: saline nose drops and a nasal aspirator, and raise the head a little. No combined cold medicines under 6 years'],
+  ['cg','Mild cough without breathing trouble','Mild cough: warm fluids. Honey only if over one year old'],
+  ['gs','Wind or infant colic after feeds','Wind: burp after feeds, massage the belly clockwise, and colic drops','sim']]}
+];
+function renderSx(){$('sx').innerHTML=SX.map(g=>`<div class="card" style="border-top:6px solid ${g.c}"><h3>${g.h}</h3>${g.it.map(i=>`<label class="chk"><input type="checkbox" data-sx="${i[0]}" ${S.sx&&S.sx[i[0]]?'checked':''}> ${i[1]}</label>`).join('')}</div>`).join('')}
+function triage(){
+ S.sx=S.sx||{};const on=SX.map(g=>({...g,it:g.it.filter(i=>S.sx[i[0]])}));
+ const a=ageM(),t=T();const inf=hasAge()&&a<3&&t!=null&&t>=38;
+ const r=on[0].it,y=on[1].it,gr=on[2].it;let h='';
+ if(!r.length&&!y.length&&!gr.length&&!inf){$('tri').innerHTML='';return}
+ if(r.length||inf)h=`<div class="tri" style="background:var(--red)"><h3>Go to the emergency room now</h3><ul>${inf?'<li>Baby under 3 months with a temperature of 38 or more</li>':''}${r.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>Call ${EN()} if you cannot move the child. Do not delay the trip for medicine or a bath.</p></div>`;
+ else if(y.length)h=`<div class="tri" style="background:#b7791f"><h3>See a doctor today</h3><ul>${y.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>They may need an examination and sometimes an antibiotic, and only the doctor decides that. Until you get there you can use a fever reducer for fever or pain.</p><button class="btn" type="button" data-go="para">Calculate the fever reducer dose</button></div>`;
+ else{const go=[...new Set(gr.map(i=>i[3]).filter(Boolean))];h=`<div class="tri" style="background:var(--grn)"><h3>You can care for them at home</h3><ul>${gr.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>Watch them closely, and if any danger sign appears or they do not improve within two or three days, see a doctor.</p>${go.map(k=>`<button class="btn" type="button" data-go="${k}">Calculate dose of ${k==='sim'?'Colic drops':'fever reducer'}</button>`).join('')}</div>`}
+ if((r.length||inf)&&y.length)h+=`<p class="hint">Also noted: ${y.map(i=>i[2]).join(',  ')}.</p>`;
+ $('tri').innerHTML=h;
+}
+
+let S={med:'para',f:{},log:[],fired:[],sx:{},kids:[{id:'k1'}],cur:'k1',kf:{k1:{}},w:{},periods:[],ct:[],kick:null,ws:{},gs:{}};
+const save=()=>{if(S.log.length>600)S.log=S.log.slice(-600);const p=pers();if(p!==lastStr){lastStr=p;S.at=Date.now();push()}try{localStorage.setItem('dose-calc-v1',JSON.stringify(S))}catch(e){}};
+const FIELDS=['kidName','ageY','ageM','wt','temp','form','abxMl','abxEvery','abxDays','abxName','nebEvery','nebName','ibuDeh','ibuPox','ibuAst'];
+
+function readF(){FIELDS.forEach(i=>{const e=$(i);if(e)S.f[i]=e.type==='checkbox'?e.checked:e.value});S.f.fev=$('fevNo').checked?'no':'yes'}
+function writeF(){FIELDS.forEach(i=>{const e=$(i);if(!e)return;if(e.type==='checkbox')e.checked=!!S.f[i];else if(S.f[i]!=null)e.value=S.f[i];else if(e.tagName!=='SELECT')e.value=''});(S.f.fev==='no'?$('fevNo'):$('fevYes')).checked=true}
+
+function tiles(){$('tiles').innerHTML=Object.entries(M).map(([k,m])=>`<button type="button" class="tile" data-k="${k}" aria-pressed="${S.med===k}">${ic[m.ic]}<span><b>${m.n}</b><small>${m.s}</small></span></button>`).join('')}
+
+function formBox(){
+ const m=M[S.med];let h='';
+ if(m.f)h=`<div style="margin-top:16px"><label for="form">Strength written on the bottle</label><select class="in" id="form">${m.f.map(o=>`<option value="${o.id}">${o.l}</option>`).join('')}</select><p class="hint">The strength is written on the bottle in mg per mL. Make sure it matches what you chose.</p></div>`;
+ if(m.st)h=`<div style="margin-top:16px"><label for="form">Strength of your suppository</label><select class="in" id="form"><option value="">— Choose —</option>${m.st.map(s=>`<option value="${s}">${s} mg</option>`).join('')}</select><p class="hint">Do not cut the suppository unless the pharmacist tells you to.</p></div>`;
+ if(S.med==='ibu')h+=`<div style="margin-top:12px"><p style="font-weight:700;margin:0">Does the child have any of these?</p>
+  <label class="chk"><input type="checkbox" id="ibuDeh"> Vomiting, diarrhoea or not drinking well (dehydration)</label>
+  <label class="chk"><input type="checkbox" id="ibuPox"> Chickenpox</label>
+  <label class="chk"><input type="checkbox" id="ibuAst"> Asthma that gets worse with painkillers</label></div>`;
+ if(S.med==='abx')h=`<div class="al b" style="margin-top:16px"><b>Antibiotics are prescribed according to the infection and the child’s weight.</b> We do not calculate it here. Enter the dose written on the prescription or pharmacy label, and the calculator organises the schedule.</div>
+  <div class="grid"><div><label for="abxName">Medicine name</label><input class="in" id="abxName" placeholder="e.g. Augmentin"></div>
+  <div><label for="abxMl">Prescribed dose (mL)</label><input class="in" id="abxMl" type="number" inputmode="decimal" step="0.1" min="0"></div>
+  <div><label for="abxEvery">How often</label><select class="in" id="abxEvery"><option value="8">Every 8 hours (3 times)</option><option value="12">Every 12 hours (twice)</option><option value="6">Every 6 hours (4 times)</option><option value="24">Once a day</option></select></div>
+  <div><label for="abxDays">For how many days</label><input class="in" id="abxDays" type="number" inputmode="numeric" min="1" max="30" placeholder="e.g. 7"></div></div>`;
+ if(S.med==='neb')h=`<div class="al b" style="margin-top:16px"><b>The nebuliser medicine and amount are set by the doctor</b> (such as Ventolin, Pulmicort or saline). Enter the times from the prescription.</div>
+  <div class="grid"><div><label for="nebName">Nebuliser medicine</label><input class="in" id="nebName" placeholder="e.g. Ventolin"></div>
+  <div><label for="nebEvery">How often</label><select class="in" id="nebEvery"><option value="6">Every 6 hours</option><option value="4">Every 4 hours</option><option value="8">Every 8 hours</option><option value="12">Every 12 hours</option></select></div></div>`;
+ $('formBox').innerHTML=h;
+ $('feverBox').style.display=(m.k==='prn')?'':'none';
+ writeF();
+}
+
+const ageM=()=>(+S.f.ageY||0)*12+(+S.f.ageM||0);
+const hasAge=()=>S.f.ageY!==''&&S.f.ageY!=null||S.f.ageM!==''&&S.f.ageM!=null;
+const W=()=>parseFloat(S.f.wt);
+const T=()=>{const t=parseFloat(S.f.temp);return isNaN(t)?null:t};
+
+function grp(g,kid=S.cur){return S.log.filter(e=>e.g===g&&e.kid===kid).sort((a,b)=>a.t-b.t)}
+function nextOf(g,now=Date.now(),kid=S.cur){
+ const L=grp(g,kid);if(!L.length)return null;const last=L[L.length-1];
+ const med=M[last.k];
+ if(g==='para'||g==='ibu'){const m=g==='para'?M.para:M.ibu;
+  const d24=L.filter(e=>e.t>now-24*H);let earliest=last.t+m.minH*H;let full=false;
+  if(d24.length>=m.max24){full=true;earliest=Math.max(earliest,d24[d24.length-m.max24].t+24*H)}
+  return {g,last,earliest,rec:Math.max(earliest,last.t+m.recH*H),n24:d24.length,max24:m.max24,full,prn:true}}
+ if(g==='ors'){const d24=L.filter(e=>e.t>now-24*H);return {g,last,earliest:now,n24:d24.length,ors:true}}
+ if(g==='sim'){const d24=L.filter(e=>e.t>now-24*H);return {g,last,earliest:d24.length>=12?d24[d24.length-12].t+24*H:now,n24:d24.length,max24:12,feed:true}}
+ const ev=+(last.every||8);return {g,last,earliest:last.t+ev*H,rec:last.t+ev*H,rx:true,ev,start:L[0].t,days:+last.days||0,n:L.length}
+}
+
+function al(c,t,b){return `<div class="al ${c}"><b>${t}</b>${b||''}</div>`}
+
+function sfdaMg(w){if(w<3)return 0;if(w<4)return 40;if(w<6)return 60;if(w<8)return 80;if(w<11)return 120;if(w<16)return 160;if(w<21.8)return 240;if(w<27.2)return 320;if(w<32.7)return 400;return 480}
+function prac(lo,hi,c,drops){for(const st of drops?[0.1]:[0.5,0.25,0.1]){const ml=Math.floor(hi/c/st+1e-9)*st;if(ml>0&&ml*c>=lo*0.999)return Math.round(ml*100)/100}return Math.max(0.1,Math.floor(hi/c*10)/10)}
+function syr(ml){const cap=ml<=1?1:ml<=3?3:ml<=5?5:ml<=10?10:20,st=cap<=3?0.1:cap<=5?0.2:cap<=10?0.5:1,mj=cap<=1?0.5:cap<=3?0.5:cap<=10?1:5,x0=46,bw=220,f=Math.min(1,ml/cap)*bw;let t='';
+ for(let v=0;v<=cap+1e-9;v+=st){const x=x0+v/cap*bw,M=Math.abs(v/mj-Math.round(v/mj))<1e-6;t+=`<line x1="${x}" y1="22" x2="${x}" y2="${M?36:30}" stroke="#2b1a2e" stroke-width="${M?1.6:.8}"/>`+(M?`<text x="${x}" y="64" font-size="11" text-anchor="middle" fill="currentColor">${Math.round(v*10)/10}</text>`:'')}
+ return `<div class="syrw"><svg class="syr" viewBox="0 0 330 72" dir="ltr" style="--f:${-f}px"><rect x="18" y="31" width="28" height="8" rx="3" fill="#dfe6ea"/><rect x="${x0}" y="20" width="${bw}" height="30" rx="5" fill="#ffffffe0" stroke="#9fb3bf" stroke-width="2"/><rect class="liq" x="${x0+1}" y="22" width="${f}" height="26" fill="#ff9fb8"/><g class="plg"><rect x="${x0+f}" y="21" width="8" height="28" rx="2" fill="#5a6b75"/><rect x="${x0+f+8}" y="31" width="${bw-f+22}" height="8" fill="#c9d4da"/><rect x="${x0+bw+30}" y="18" width="8" height="34" rx="3" fill="#9fb3bf"/></g>${t}</svg><p>Draw up to the line <b>${ml} mL</b> in a syringe of ${cap} mL</p></div>`}
+function compute(){
+ const m=M[S.med],w=W(),a=ageM(),t=T(),fev=S.f.fev;let big='',A='';S._dose=null;
+ if(m.k==='rx'){$('big').innerHTML=rxBig();$('alerts').innerHTML=rxInfo();return}
+ // fever alerts
+ if(m.k==='prn'){
+  if(hasAge()&&a<3&&(fev==='yes'&&(t==null||t>=38)))A+=al('r','Baby under 3 months with fever = Emergency now','If the temperature is 38 or more, go to the emergency room now. Do not give a fever reducer before the doctor.');
+  if(t!=null&&t>=40)A+=al('r','Temperature 40 or more','Call the doctor or go to the emergency room now. Start lukewarm compresses on the way (guidance below).');
+  else if(t!=null&&t>=39&&hasAge()&&a<12)A+=al('y','High fever in a baby','A baby under one year with a temperature of 39 or more should be discussed with a doctor today.');
+  if(t!=null&&t<35)A+=al('r','Very low temperature','A temperature below 35 is a danger sign, especially for babies. Go to the emergency room and keep the child warm.');
+  if(t!=null&&t>=37.5&&t<38&&fev==='yes')A+=al('b','This is not a fever yet','Fever starts at 38. A fever reducer is given if the child is uncomfortable, not just because of the number.');
+ }
+ if(!w||w<2){$('big').innerHTML='<p style="font-size:20px">Enter the child’s weight to calculate the dose.</p>';$('alerts').innerHTML=A+(m.k==='rx'?rxInfo():'');return}
+ if(w>80){$('big').innerHTML='<p>That weight is large. Check that it is in kilos.</p>';$('alerts').innerHTML=A;return}
+ if(m.k==='prn'){
+  if(!hasAge()){big='<p style="font-size:20px">Enter the child’s age as well.</p>'}
+  else if(a<m.minAge){
+   big=S.med==='ibu'?`<h3>Ibuprofen is not suitable for this age</h3><p>It is not given under 6 months except on a doctor’s advice. Use paracetamol instead${a<3?' after a doctor has seen the child':''}.</p>`
+    :`<h3>Under 3 months: doctor first</h3><p>Do not give a fever reducer except on a doctor’s advice. For a dose after vaccination at two months, follow the doctor or nurse.</p>`;
+  } else if(S.med==='ibu'&&(S.f.ibuDeh||S.f.ibuPox)){
+   big=`<h3>Do not give ibuprofen now</h3><p>${S.f.ibuDeh?'With dehydration, vomiting or diarrhoea it can harm the kidneys. ':''}${S.f.ibuPox?'With chickenpox it can cause serious skin infections. ':''}Use paracetamol instead, and consult the doctor.</p>`;
+  } else {
+   const target=m.sfda?sfdaMg(w):Math.min(w*m.mgkg,m.max1);let doseTxt,mg;
+   if(m.sfda&&!target){big='<h3>Weight under 3 kg</h3><p>We do not calculate a dose for this weight. Consult a doctor.</p>'}else
+   if(m.st){const s=+S.f.form;const ok=m.st.filter(x=>x<=target&&x>=w*10);const rec=ok.length?ok[ok.length-1]:(m.st.filter(x=>x<=target).pop()||null);
+    if(!s){big=`<p>The right dose for this weight is about <b>${Math.round(target)} mg</b>.</p><h3>${rec?`Suitable suppository: ${rec} mg`:'No suppository in the list suits this weight'}</h3><p>Choose the strength of the suppository you have.</p>`}
+    else if(s>target){big=`<h3>This suppository is more than the child’s dose</h3><p>${s} mg is more than the limit for this weight (${Math.round(target)} mg). Do not use it.${rec?` The right one is ${rec} mg.`:''}</p>`;}
+    else{doseTxt=`One suppository ${s} mg`;mg=s;
+     big=`<p>Dose</p><div class="ml">1 <small>suppository ${s} mg</small></div>${s<w*10?'<p>This suppository is below the ideal dose for this weight and may be less effective. Ask the pharmacist for a better strength.</p>':''}`}
+   } else {
+    const f=m.f.find(o=>o.id===S.f.form)||m.f[0],dr=/Drops/.test(f.l);let ml,note;
+    if(m.sfda){const mgT=dr?Math.min(target,120):target;ml=Math.floor(mgT/f.c*10+1e-9)/10;note=`Based on the weight table of the Saudi Food and Drug Authority (SFDA) calculator${dr&&target>120?', and drops are capped at 1.2 mL per dose':''}.`}
+    else{const lo=Math.min(w*m.mgLo,m.max1);ml=prac(lo,target,f.c,dr);note=`The allowed range for this weight is ${Math.ceil(lo/f.c*10)/10} to ${Math.floor(target/f.c*10)/10} mL, and this number is rounded to make it easy to draw up.`}
+    mg=Math.round(ml*f.c);doseTxt=`${ml} mL (${mg} mg)`;const prod=f.l.replace(/\s*\(.*\)/,'');
+    if(m.sfda&&dr&&a>=24)A+=al('y','Drops are for babies under 2 years','For a child aged 2 or older, syrup is more suitable. The drops dose is limited to 1.2 mL.');
+    big=`<p>Dose</p><div class="ml"><span>${ml}</span> <small>mL</small></div><p>That is ${mg} mg. ${note}</p>${syr(ml)}
+    <div class="rxc"><b>℞ As a doctor writes it</b><p>${esc(prod)}</p><p class="rxl">${ml} mL by mouth every ${m.sfda?'4 to 6':m.recH} hours as needed for fever or pain</p><p>Maximum ${m.max24} doses in 24 hours${S.med==='ibu'?', after food':''}</p></div>`}
+   if(doseTxt){S._dose=doseTxt;S._mg=mg;
+    if(fev!=='no'){const sch=[];for(let k=0;k<m.max24&&k*m.recH<24;k++)sch.push(fT(Date.now()+k*m.recH*H));big+=`<p style="margin-top:10px"><b>If the fever continues, today’s times:</b> ${sch.join(' · ')}</p>`}
+    big+=`<ul><li>Every ${m.recH} hours as needed${m.minH<m.recH?`, minimum gap ${m.minH} hours`:''}.</li><li>Maximum ${m.max24} doses in 24 hours.</li><li>${w>=40?'Do not exceed the adult dose.':'The dose is calculated by weight.'}</li></ul>`}
+   else S._dose=null;
+  }
+  const nx=nextOf(m.g);
+  if(fev==='no'&&hasAge()&&a>=m.minAge)A=al('g','Fever gone? No dose needed now','Fever reducers are given only when needed. If the temperature comes back, return here and check when the next dose is allowed.')+A;
+  if(nx){const now=Date.now();
+   if(nx.full&&nx.earliest>now)A+=al('r',`Maximum reached: ${nx.n24} doses in 24 hours`,`Do not give ${GN[m.g]} before ${fDT(nx.earliest)}. Use compresses, and if the fever does not come down, call the doctor.`);
+   else if(nx.earliest>now)A+=al('y',`Next dose allowed at ${fT(nx.earliest)}`,`Last dose of ${GN[m.g]} was at ${fT(nx.last.t)}. Do not give it early. If there is still fever, use lukewarm compresses until then.`);
+   else A+=al('g','A dose can be given now if there is still fever',`The last dose was ${fDT(nx.last.t)}. In the last 24 hours given ${nx.n24} of ${nx.max24}.`);
+  }
+  if(m.g==='para'){const L=grp('para');if(L.length){let st=L[L.length-1].t;for(let i=L.length-2;i>=0;i--){if(L[i+1].t-L[i].t<24*H)st=L[i].t;else break}const dd=(Date.now()-st)/(24*H),lim=a<24?3:5;if(dd>=lim)A=al('r',`Paracetamol has been given for ${Math.floor(dd)} days`,`Do not give for more than ${lim} days ${a<24?'for babies under 2 years':'for children over 2'} without talking to a doctor or pharmacist.`)+A;else if(dd>=lim-1)A+=al('y',`After one more day you need to see a doctor`,`The limit is ${lim} days without advice.`)}}
+  const other=m.g==='para'?nextOf('ibu'):nextOf('para');
+  if(other&&Date.now()-other.last.t<8*H)A+=al('b','The child had another fever reducer recently',`Last dose of ${GN[other.g]} was at ${fT(other.last.t)}. Alternating fever reducers should be on a doctor’s advice, and never at the same time.`);
+  if(S.med==='ibu'&&S.f.ibuAst)A+=al('y','Asthma','If painkillers have made the cough or breathlessness worse before, do not give ibuprofen.');
+  if(S.med==='ibu')A+=al('b','Give it after food or a feed','and make sure they drink enough fluids.');
+ }
+ if(m.k==='ors'){
+  if(!hasAge())big='<p style="font-size:20px">Enter the child’s age.</p>';
+  else{const amt=a<24?[50,100]:a<120?[100,200]:null,zn=a<6?10:20;S._dose=amt?`Rehydration solution ${amt[0]}–${amt[1]} mL`:'Rehydration solution';
+   big=`<p>After each loose stool</p><div class="ml">${amt?`${amt[0]}–${amt[1]}`:'As much as they'} <small>${amt?'mL solution':'will drink'}</small></div>
+   <ul><li>Give it with a spoon or syringe, a small sip every minute or two.</li><li>If they vomit, wait 10 minutes and continue more slowly.</li><li>Keep breastfeeding and normal food. No packaged juice or fizzy drinks.</li></ul>
+   <div class="rxc"><b>℞ Zinc (WHO recommendation)</b><p class="rxl">${zn} mg once a day for 10 to 14 days</p><p>${zn===10?'that is 2.5 mL of 20 mg/5 mL syrup, or half a 20 mg tablet dissolved':'that is 5 mL of 20 mg/5 mL syrup, or one 20 mg tablet dissolved'}, even if the diarrhoea stops.</p></div>`;
+   if(a<6)A+=al('y','Baby under 6 months','Diarrhoea at this age needs a doctor today. Keep breastfeeding and giving solution until seen.');
+   const nx=nextOf('ors');if(nx)A+=al('b',`Rehydration solution given ${nx.n24} times in the last 24 hours`,'Record each time so you know how much diarrhoea there is and can show the doctor.')}
+  A+=al('r','Go to the emergency room if','no wet nappy for 8 hours, sunken eyes, floppy, unable to drink, blood in the stool, constant vomiting, or high fever.');
+  A+=al('g','Prepare the solution correctly','The whole sachet in exactly the amount of water written on it, using clean water. The solution keeps for 24 hours only.');
+ }
+ if(m.k==='feed'){
+  if(!hasAge())big='<p style="font-size:20px">Enter the child’s age as well.</p>';
+  else{const mgd=a<24?20:40;const f=m.f.find(o=>o.id===S.f.form)||m.f[0];const ml=r1(mgd/f.c);S._dose=`${ml} mL (${mgd} mg)`;
+   big=`<p>Dose</p><div class="ml">${ml} <small>mL</small></div><p>That is ${mgd} mg. ${a<24?'Under 2 years: 20 mg.':'Over 2 years: 40 mg.'}</p><ul><li>With feeds or after meals and at bedtime.</li><li>Maximum 12 doses a day.</li><li>If your leaflet is different, follow the leaflet.</li></ul>`;
+   const nx=nextOf('sim');if(nx)A+=nx.n24>=12?al('r','12 doses reached in 24 hours',`Do not give more before ${fDT(nx.earliest)}.`):al('g',`Given ${nx.n24} of 12 in the last 24 hours`,'');}
+  A+=al('y','When is colic an emergency?','Crying that never settles, green vomit, blood in the stool, a swollen hard belly, or fever with the colic: see a doctor at once.');
+ }
+ if(m.k==='rx'){big=rxBig();A+=rxInfo()}
+ $('big').innerHTML=big;$('alerts').innerHTML=A;
+}
+function rxBig(){
+ if(S.med==='abx'){const ml=parseFloat(S.f.abxMl),ev=+S.f.abxEvery||8;
+  if(!ml){S._dose=null;return '<p style="font-size:20px">Enter the dose written on the prescription.</p>'}
+  S._dose=`${ml} mL`;const nx=nextOf('abx');
+  let h=`<p>${esc(S.f.abxName||'The antibiotic')}</p><div class="ml">${ml} <small>mL</small></div><p>Every ${ev} hours${S.f.abxDays?` for ${+S.f.abxDays} days`:''}, as prescribed.</p>`;
+  if(nx){const day=Math.floor((Date.now()-nx.start)/(24*H))+1;h+=`<ul><li>Next dose at ${fT(nx.earliest)}.</li>${nx.days?`<li>Today ${Math.min(day,nx.days)} of ${nx.days}${day>nx.days?' — course finished':''}.</li>`:''}</ul>`}
+  else h+=`<p>Suggested times from now: ${[0,1,2,3].slice(0,Math.round(24/ev)).map(i=>fT(Date.now()+i*ev*H)).join(' · ')}</p>`;
+  return h}
+ const ev=+S.f.nebEvery||6;S._dose='Session';const nx=nextOf('neb');
+ return `<p>${esc(S.f.nebName||'The nebuliser session')}</p><div class="ml">Every ${ev} <small>hours</small></div><p>${nx?`Next session at ${fT(nx.earliest)}.`:'Record the first session to see the next time.'}</p>`;
+}
+function rxInfo(){
+ if(S.med==='abx')return al('y','Antibiotic rules','Finish the whole course even if the child gets better. Do not increase the dose or give leftover antibiotics or ones prescribed for another child. If they vomit within half an hour of the dose, ask the pharmacist.')+al('r','Stop and call the doctor if','a rash or swelling of the face or lips, difficulty breathing, or severe diarrhoea appears.');
+ return al('b','How to do the session','The child sits up or is propped up. The mask fits closely over nose and mouth. The session takes 10 to 15 minutes until the mist is finished. After a steroid nebuliser (such as Pulmicort), wipe the face and give some water.')+al('r','Go to the emergency room if','breathing is still hard after the session, the chest pulls in, the lips turn blue, or a session is needed more often than every 4 hours.');
+}
+
+function renderNext(){
+ const now=Date.now();const gs=['para','ibu','sim','ors','abx','neb'];let h='';
+ gs.forEach(g=>{const nx=nextOf(g);if(!nx)return;
+  if(nx.prn&&now-nx.last.t>30*H)return;if((nx.feed||nx.ors)&&now-nx.last.t>24*H)return;
+  if(nx.rx&&nx.days&&now>nx.start+nx.days*24*H)return;
+  const due=nx.earliest<=now;const left=nx.earliest-now;
+  const cd=due?(nx.prn?'Allowed now':nx.feed?'With feeds':nx.ors?'After each loose stool':'Time now'):`${Math.floor(left/H)}:${String(Math.floor(left%H/6e4)).padStart(2,'0')}:${String(Math.floor(left%6e4/1e3)).padStart(2,'0')}`;
+  h+=`<div class="nxc ${due?'due':''}"><h3>${GN[g]}</h3><div class="cd">${cd}</div><p>Last time: ${fDT(nx.last.t)} — ${esc(tx(nx.last.txt))}</p><p>${nx.ors?`${nx.n24} times in the last 24 hours`:nx.feed?`${nx.n24} of 12 in 24 hours`:`Next: ${fDT(nx.earliest)}`}${nx.prn?` · ${nx.n24}/${nx.max24} in 24 hours`:''}</p>${nx.prn?'<p>Given only if there is still fever or pain.</p>':''}</div>`});
+ $('next').innerHTML=h||'<p class="hint">No doses recorded yet.</p>';
+}
+function renderLog(){
+ const L=S.log.filter(e=>e.kid===S.cur).sort((a,b)=>b.t-a.t);
+ $('logT').innerHTML=L.length?L.map(e=>`<tr><td>${fDT(e.t)}</td><td>${esc(nm(e))}</td><td>${esc(tx(e.txt))}</td><td><button class="x" data-del="${e.id}" type="button">Delete</button></td></tr>`).join(''):'<tr><td colspan="4" class="hint">The log is empty.</td></tr>';
+}
+function all(){compute();renderNext();renderLog();triage();kidsBar();save()}
+
+function doseT(){const v=$('doseTime').value;const d=new Date();if(!v)return d.getTime();const[h,mi]=v.split(':');d.setHours(+h,+mi,0,0);let t=d.getTime();if(t>Date.now()+5*6e4)t-=24*H;return t}
+function setNow(){const d=new Date();$('doseTime').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+
+let pending=false;
+function logDose(force){
+ const m=M[S.med];if(!S._dose){$('logMsg').innerHTML=al('y','No dose calculated','Complete the details above first.');return}
+ const t=doseT();
+ if(m.k==='prn'&&!force){const nx=nextOf(m.g,t);
+  if(nx&&nx.earliest>t+60e3){pending=true;
+   $('logMsg').innerHTML=al('r',nx.full?'This would exceed the daily maximum':'It is not time for the dose yet',`Allowed after ${fDT(nx.earliest)}. Do not give it before then.`)+`<button class="btn warn" type="button" id="forceBtn">I already gave it, record it</button>`;return}}
+ const e={id:Date.now()+''+Math.random().toString(36).slice(2,6),kid:S.cur,k:S.med,g:m.g,t,txt:S._dose,name:S.med==='abx'?(S.f.abxName||m.n):S.med==='neb'?(S.f.nebName||m.n):m.n};
+ if(S.med==='abx'){e.every=+S.f.abxEvery||8;e.days=+S.f.abxDays||0}
+ if(S.med==='neb'){e.every=+S.f.nebEvery||6}
+ S.log.push(e);
+ let msg=al('g','Recorded ✓',`${esc(e.name)} — ${esc(e.txt)} at ${fT(t)}.`);
+ if(force&&m.k==='prn'){const nx=nextOf(m.g);const lim=m.g==='para'?4:3;const dd=S.log.filter(x=>x.g===m.g&&x.kid===S.cur&&x.t>t-24*H);
+  if(dd.length>lim||dd.some(x=>x!==e&&Math.abs(x.t-t)<(m.minH-1)*H)&&m.g==='para')msg=al('r','Possible overdose','Call emergency services or poison control now, even if the child seems fine. Overdose symptoms are delayed. Take the box with you.')+msg}
+ $('logMsg').innerHTML=msg;pending=false;all();
+}
+
+// alarms
+let ac=null;
+function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.22)})}catch(e){}}
+function fire(txt){const el=$('toast');el.textContent=txt+'  (tap to hide)';el.style.display='block';beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+ try{if(window.Notification&&Notification.permission==='granted'){const o={body:txt,icon:'icon-192.png',badge:'icon-192.png',tag:'dose',renotify:true,vibrate:[300,150,300]};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('Rafiqtik',o));else new Notification('Rafiqtik',o)}}catch(e){}}
+function checkAlarms(){const now=Date.now();S.kids.forEach(k=>['para','ibu','abx','neb'].forEach(g=>{const nx=nextOf(g,now,k.id);if(!nx)return;const at=nx.earliest;if(at>now||now-at>10*6e4)return;const key=k.id+g+at;const who=(S.kf[k.id]||{}).kidName;if(S.fired.includes(key))return;S.fired.push(key);S.fired=S.fired.slice(-40);save();
+ fire((who?who+': ':'')+(nx.prn?`You may give ${GN[g]} now if there is still fever. Check the temperature first.`:`Time for ${GN[g]}: ${tx(nx.last.txt)}`));renderNext()}))}
+
+function tick(){const d=new Date();$('clk').textContent=fT(d);$('clkd').textContent=fD(d);renderNext();checkAlarms();liveW()}
+
+// events
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;readF();S.med=b.dataset.k;delete S.f.form;tiles();formBox();readF();all()});
+const onIn=e=>{if(!e.target.closest('.card')||e.target.dataset.sx||e.target.dataset.tx)return;readF();readW();all();allW()};
+document.addEventListener('input',onIn);document.addEventListener('change',onIn);
+$('sx').addEventListener('change',e=>{const k=e.target.dataset.sx;if(!k)return;S.sx[k]=e.target.checked;triage();save()});
+$('tri').addEventListener('click',e=>{const k=e.target.dataset.go;if(!k)return;readF();S.med=k;delete S.f.form;tiles();formBox();readF();all();$('tiles').scrollIntoView({behavior:'smooth',block:'center'})});
+$('logBtn').addEventListener('click',()=>logDose(false));
+document.querySelectorAll('.stp').forEach(b=>b.addEventListener('click',()=>{const v=Math.max(2,r1((parseFloat($('wt').value)||0)+(+b.dataset.d)));$('wt').value=v;readF();all()}));
+$('estW').addEventListener('click',()=>{if(!hasAge()){$('estW').textContent='Enter the age first';return}const a=ageM(),y=a/12;const e=a<12?a/2+4:y<6?2*y+8:Math.min(60,3*y+7);$('wt').value=r1(e);readF();all();$('alerts').insertAdjacentHTML('afterbegin',al('y','This is an estimated weight from age','Calculating with the real weight is more accurate. If you can, weigh the child and correct the number.'))});
+$('nowBtn').addEventListener('click',setNow);
+$('logMsg').addEventListener('click',e=>{if(e.target.id==='forceBtn')logDose(true)});
+$('logT').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;S.log=S.log.filter(x=>x.id!==id);all()});
+let clr=0;$('clearBtn').addEventListener('click',()=>{if(!clr){clr=1;$('clearBtn').textContent='Tap again to confirm';setTimeout(()=>{clr=0;$('clearBtn').textContent='Clear the whole log'},4000);return}S.log=[];S.fired=[];clr=0;$('clearBtn').textContent='Clear the whole log';all()});
+$('toast').addEventListener('click',()=>$('toast').style.display='none');
+$('notifBtn').addEventListener('click',async()=>{beep();let ok=false;try{if(window.Notification){const p=await Notification.requestPermission();ok=p==='granted'}}catch(e){}
+ $('notifMsg').textContent=ok?'Alerts are on ✓ Keep the app open or in the background so it rings on time.':'Sound and on-page alerts work while the page is open. Phone notifications are not available here, so set an alarm for the time shown.'});
+$('copyBtn').addEventListener('click',async()=>{const lines=['para','ibu','abx','neb'].map(nextOf).filter(Boolean).map(nx=>`${GN[nx.g]}: Next ${fDT(nx.earliest)}`);const txt=lines.join('\n')||'No doses recorded';try{await navigator.clipboard.writeText(txt);$('notifMsg').textContent='Times copied ✓'}catch(e){$('notifMsg').textContent=txt}});
+
+// ===== kids =====
+function kidsBar(){$('kids').innerHTML=S.kids.map((k,i)=>`<button type="button" class="kid" data-kid="${k.id}" aria-pressed="${k.id===S.cur}">${esc((S.kf[k.id]||{}).kidName||('Child '+(i+1)))}</button>`).join('')+`<button type="button" class="kid" data-kid="+">+ New child</button>${S.kids.length>1?`<button type="button" class="kid" data-kid="-" style="color:var(--red)">${S._delk?'Tap again to delete':'Delete this child'}</button>`:''}`}
+function setKid(id){readF();S.cur=id;S.kf[id]=S.kf[id]||{};S.f=S.kf[id];kidsBar();formBox();writeF();readF();all()}
+$('kids').addEventListener('click',e=>{const id=e.target.dataset.kid;if(!id)return;
+ if(id==='+'){const n='k'+Date.now();S.kids.push({id:n});setKid(n);$('kidName').focus();return}
+ if(id==='-'){if(!S._delk){S._delk=1;kidsBar();setTimeout(()=>{S._delk=0;kidsBar()},4000);return}S._delk=0;const c=S.cur;S.kids=S.kids.filter(k=>k.id!==c);delete S.kf[c];S.log=S.log.filter(x=>x.kid!==c);setKid(S.kids[0].id);return}
+ setKid(id)});
+
+// ===== routing =====
+function route(){let h=decodeURIComponent(location.hash.slice(1))||'home';let tab=$('tab-'+h),tgt=null;
+ if(!tab){tgt=$(h);tab=tgt&&tgt.closest('.tab')}if(!tab){tab=$('tab-home')}
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===tab));
+ const name=tab.id.slice(4);
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ try{document.querySelector('.tabs a[aria-current]').scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
+if(h==='share')report();
+ if(tgt)setTimeout(()=>tgt.scrollIntoView({behavior:'smooth'}),30);else{const n=document.querySelector('.tabs');if(scrollY>n.offsetTop)scrollTo({top:n.offsetTop})}}
+
+// ===== dates =====
+const D0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const pd=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);if(!a||!b||!c)return null;return new Date(a,b-1,c)};
+const ad=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const df=(a,b)=>Math.round((a-b)/864e5);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fDa=d=>new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+const fDs=d=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long'}).format(d);
+
+const WF=['pLmp','pCyc','pEdd','pUsDate','pUsW','pUsDy','pH','pW0','pWn','cLast','cLen','cDur'];
+function readW(){WF.forEach(i=>S.w[i]=$(i).value);S.w.pm=$('pmU').checked?'U':$('pmE').checked?'E':'L'}
+function writeW(){WF.forEach(i=>{if(S.w[i]!=null)$(i).value=S.w[i]});$('pm'+(S.w.pm||'L')).checked=true}
+
+// ===== pregnancy =====
+const FR=[[4,'a sesame seed'],[6,'a lentil'],[7,'a blueberry'],[8,'a small strawberry'],[10,'a strawberry'],[11,'a fig'],[12,'a small lime'],[14,'a lemon'],[15,'an apple'],[16,'an avocado'],[17,'a pomegranate'],[18,'a sweet potato'],[19,'a mango'],[20,'a banana'],[21,'a large carrot'],[23,'a grapefruit'],[24,'a corn cob'],[25,'a cauliflower'],[26,'a lettuce'],[27,'a cabbage'],[28,'an aubergine'],[30,'a large cucumber'],[31,'a coconut'],[33,'a pineapple'],[34,'a cantaloupe'],[36,'a papaya'],[38,'a small pumpkin'],[39,'a small watermelon']];
+const MS=[[6,8,'First visit: confirm the baby’s heartbeat by ultrasound, and blood and urine tests'],[11,14,'Week 12 scan and chromosome screening as advised'],[18,22,'Detailed anomaly scan of the baby'],[24,28,'Pregnancy diabetes test'],[27,36,'Whooping cough vaccine (Tdap) to protect the newborn'],[28,28,'Anaemia check, and the Anti-D injection if your blood group is negative'],[28,40,'Track baby movements every day'],[36,37,'Group B strep swab (GBS) and baby’s position'],[37,37,'Full term. Pack your hospital bag'],[40,40,'Expected due date'],[41,42,'If you have not given birth, your doctor will discuss induction with you']];
+function preg(){
+ const w=S.w;let L=null;
+ if(w.pm==='L'&&pd(w.pLmp))L=ad(pd(w.pLmp),(+w.pCyc||28)-28);
+ if(w.pm==='E'&&pd(w.pEdd))L=ad(pd(w.pEdd),-280);
+ if(w.pm==='U'&&pd(w.pUsDate)&&w.pUsW!=='')L=ad(pd(w.pUsDate),-((+w.pUsW)*7+(+w.pUsDy||0)));
+ $('pmLbox').style.display=w.pm==='L'?'':'none';$('pmUbox').style.display=w.pm==='U'?'':'none';$('pmEbox').style.display=w.pm==='E'?'':'none';
+ S._ga=null;
+ if(!L){$('pRes').innerHTML='<p style="font-size:20px">Enter the date to see your pregnancy week and due date.</p>';$('pTl').innerHTML=MS.map(m=>`<li><b>weeks ${m[0]}${m[1]!==m[0]?'–'+m[1]:''}</b><div>${m[2]}</div></li>`).join('');weight();return}
+ const g=df(D0(),L),edd=ad(L,280);
+ if(g<0||g>310){$('pRes').innerHTML='<p style="font-size:20px">Check the date, the result does not make sense.</p>';return}
+ S._ga=g;const wk=Math.floor(g/7),dy=g%7,tri=g<98?'First':g<196?'Second':'Third',mo=Math.min(9,Math.floor(g/30.44)+1);
+ const fr=[...FR].reverse().find(f=>wk>=f[0]);
+ let h=`<p>Pregnancy age</p><div class="n">${wk} <small>weeks</small> ${dy?`and ${dy} <small>${dy>2?'days':'days'}</small>`:''}</div>
+ <div class="bar"><i style="width:${Math.min(100,g/280*100)}%"></i></div><p>${Math.round(Math.min(100,g/280*100))}% of the pregnancy${fr?` · baby is about the size of ${fr[1]}`:''}</p>
+ <div class="kv"><div><span>Expected due date</span><b>${fDs(edd)}</b></div><div><span>Trimester</span><b>${tri}</b></div><div><span>Month</span><b>${mo}</b></div><div><span>${g<=280?'Remaining':'Past the due date by'}</span><b>${Math.abs(280-g)} days</b></div><div><span>Full term from</span><b>${fDs(ad(L,259))}</b></div><div><span>Conception about</span><b>${fDs(ad(L,14))}</b></div></div>`;
+ if(g>=294)h+=`<div class="al r" style="margin-top:12px"><b>Past 42 weeks</b>You need to see your doctor today.</div>`;
+ else if(g>=287)h+=`<div class="al y" style="margin-top:12px"><b>Past 41 weeks</b>Follow up with your doctor to decide the next step.</div>`;
+ $('pRes').innerHTML=h;
+ $('pTl').innerHTML=MS.map(m=>{const st=wk>m[1]?'past':wk>=m[0]?'now':'';return `<li class="${st}"><b>weeks ${m[0]}${m[1]!==m[0]?'–'+m[1]:''}<small>${fDs(ad(L,m[0]*7))}</small></b><div>${st==='now'?'<b style="color:var(--rose)">now: </b>':''}${m[2]}</div></li>`}).join('');
+ weight();
+}
+function weight(){const h=+S.w.pH,w0=+S.w.pW0,wn=+S.w.pWn;if(!h||!w0){$('pWres').innerHTML='';return}
+ const b=w0/((h/100)**2);const R=b<18.5?['Underweight',12.5,18,.44,.58]:b<25?['Normal weight',11.5,16,.35,.5]:b<30?['Overweight',7,11.5,.23,.33]:['Obese',5,9,.17,.27];
+ let o=`<div class="al b"><b>Body mass index before pregnancy: ${r1(b)} (${R[0]})</b>Recommended gain for the whole pregnancy: from ${R[1]} to ${R[2]} kg.</div>`;
+ if(wn&&S._ga!=null){const wk=S._ga/7,lo=wk<=13?0:.5+(wk-13)*R[3],hi=wk<=13?2:2+(wk-13)*R[4],gn=r1(wn-w0);
+  o+=`<div class="al ${gn<lo-.5||gn>hi+.5?'y':'g'}"><b>Gained so far ${gn} kg</b>Expected at week ${Math.floor(wk)} about ${r1(lo)} to ${r1(hi)} kg.${gn<lo-.5||gn>hi+.5?' Discuss this with your doctor at your next visit.':''}</div>`}
+ $('pWres').innerHTML=o}
+
+// kicks
+$('kickBtn').addEventListener('click',()=>{if(!S.kick||S.kick.done)S.kick={s:Date.now(),n:0};S.kick.n++;if(S.kick.n>=10){S.kick.done=Date.now()}save();liveW()});
+$('kickReset').addEventListener('click',()=>{S.kick=null;save();liveW()});
+// contractions
+$('ctBtn').addEventListener('click',()=>{const l=S.ct[S.ct.length-1];if(l&&!l.e)l.e=Date.now();else S.ct.push({s:Date.now()});S.ct=S.ct.slice(-40);save();ctRender();liveW()});
+let ctc=0;$('ctReset').addEventListener('click',()=>{if(!ctc){ctc=1;$('ctReset').textContent='Tap again to confirm';setTimeout(()=>{ctc=0;$('ctReset').textContent='Clear contractions'},4000);return}ctc=0;$('ctReset').textContent='Clear contractions';S.ct=[];save();ctRender();liveW()});
+const mmss=ms=>{const s=Math.round(ms/1e3);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function ctRender(){const C=S.ct;
+ $('ctT').innerHTML=C.length?[...C].reverse().map((c,i,a)=>{const prev=a[i+1];return `<tr><td>${fT(c.s)}</td><td>${c.e?mmss(c.e-c.s):'in progress…'}</td><td>${prev?mmss(c.s-prev.s):'—'}</td></tr>`}).join(''):'<tr><td colspan="3" class="hint">No contractions recorded yet.</td></tr>';
+ const now=Date.now(),done=C.filter(c=>c.e&&c.s>now-60*6e4);let o='';
+ if(done.length>=3){const iv=[];for(let i=1;i<done.length;i++)iv.push(done[i].s-done[i-1].s);const ai=iv.reduce((a,b)=>a+b,0)/iv.length,du=done.reduce((a,c)=>a+(c.e-c.s),0)/done.length,span=done[done.length-1].e-done[0].s;
+  o=`<div class="kv" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="card" style="padding:8px"><span class="hint">Gap between</span><b>${mmss(ai)}</b></div><div class="card" style="padding:8px"><span class="hint">Contraction length</span><b>${mmss(du)}</b></div><div class="card" style="padding:8px"><span class="hint">In the last hour</span><b>${done.length}</b></div></div>`;
+  if(ai<=5.5*6e4&&du>=50e3&&span>=50*6e4)o+=al('r','Time for the hospital','Contractions every 5 minutes or less, each lasting about a minute, for an hour. Go to the hospital now.');
+  else if(ai<=5.5*6e4&&du>=45e3)o+=al('y','Contractions are getting close','If this is your second birth or more, or the hospital is far, go now. Otherwise keep timing until it has been like this for an hour.')}
+ o+=al('b','5-1-1 rule for a first birth','A contraction every 5 minutes, lasting a minute, for a full hour. Follow your doctor if they told you otherwise.')+al('r','Go immediately, whatever the timing, if','your waters break or you bleed, baby movements reduce, or contractions are regular before 37 weeks.');
+ $('ctSum').innerHTML=o}
+function liveW(){const k=S.kick;$('kickN').textContent=k?k.n:0;const el=k?((k.done||Date.now())-k.s):0;$('kickT').textContent=k?mmss(el):'0:00';
+ let m='';if(k&&k.done)m=al('g',`10 movements in ${Math.max(1,Math.round(el/6e4))} minutes`,'That is good. The most important thing is to know your baby’s usual pattern, and any change is worth a call.');else if(k&&el>2*H)m=al('r','Fewer than 10 movements in two hours','Call the hospital or go to the emergency room now.');
+ if($('kickMsg').innerHTML!==m)$('kickMsg').innerHTML=m;
+ const l=S.ct[S.ct.length-1],on=l&&!l.e;$('ctBtn').textContent=on?`Contraction ended (${mmss(Date.now()-l.s)})`:'Contraction started';$('ctBtn').classList.toggle('warn',!!on)}
+
+// ===== cycle =====
+let calOff=0;
+function cyc(){const L=pd(S.w.cLast),len=Math.min(45,Math.max(20,+S.w.cLen||28)),dur=Math.min(10,Math.max(2,+S.w.cDur||5));
+ const P=[...new Set(S.periods)].sort();let hh='';
+ if(P.length){const gaps=[];for(let i=1;i<P.length;i++){const g=df(pd(P[i]),pd(P[i-1]));if(g>=15&&g<=60)gaps.push(g)}const g6=gaps.slice(-6);
+  hh=`<p class="hint">Last recorded starts: ${P.slice(-4).map(x=>fDs(pd(x))).join(' · ')}</p>`;
+  if(g6.length){const av=Math.round(g6.reduce((a,b)=>a+b,0)/g6.length);hh+=`<div class="al b"><b>Your average cycle is ${av} days</b>from the last ${g6.length} ${g6.length>2?'cycles':'cycle'}. ${Math.max(...g6)-Math.min(...g6)>9?'Your cycles vary a lot, so predictions are less accurate.':''} <button class="btn ghost" type="button" id="useAv" data-av="${av}" style="min-height:40px;padding:4px 12px">Use the average</button></div>`}}
+ $('cHist').innerHTML=hh;
+ if(!L){$('cRes').innerHTML='<p style="font-size:20px">Enter the first day of your last period.</p>';cal(null,len,dur);return}
+ const t=D0(),ds=df(t,L);if(ds<0){$('cRes').innerHTML='<p>That date is in the future.</p>';cal(L,len,dur);return}
+ let o;
+ if(ds<len){const day=ds+1,nx=ad(L,len),ov=ad(L,len-14),f1=ad(ov,-5);const dOv=df(ov,t);
+  const ph=day<=dur?'Period days':dOv===0?'Expected ovulation day':(dOv>0&&dOv<=5)?'Fertile days':'';
+  o=`<p>Day of your cycle</p><div class="n">${day} <small>of ${len}</small></div>${ph?`<p style="font-size:20px;font-weight:700">${ph}</p>`:''}
+  <div class="bar"><i style="width:${day/len*100}%"></i></div>
+  <div class="kv"><div><span>Next period</span><b>${fDs(nx)}</b></div><div><span>Remaining</span><b>${df(nx,t)} days</b></div><div><span>Expected ovulation</span><b>${fDs(ov)}</b></div><div><span>Fertile days</span><b>${fDs(f1)} – ${fDs(ov)}</b></div><div><span>Third period</span><b>${fDs(ad(L,len*2))}</b></div><div><span>After that</span><b>${fDs(ad(L,len*3))}</b></div></div>`}
+ else{const late=ds-len;o=`<p>Your expected period was ${fDs(ad(L,len))}</p><div class="n">${late?late:'Today'} <small>${late?'days late':''}</small></div>
+  <p>${late>=7?'More than a week late: take a pregnancy test. If it is negative and your period has not come, see a doctor.':late>0?'A small delay can happen with stress, illness or travel. If your period started, tap "My period started today".':'Expected to start today.'}</p>`}
+ $('cRes').innerHTML=o;cal(L,len,dur)}
+function cal(L,len,dur){const b=new Date();b.setDate(1);b.setHours(0,0,0,0);b.setMonth(b.getMonth()+calOff);
+ $('calM').textContent=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'}).format(b);
+ const days=new Date(b.getFullYear(),b.getMonth()+1,0).getDate(),lead=(b.getDay()+1)%7,t=D0().getTime();
+ const hd=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+ let h=hd.map(x=>`<div class="h">${x}</div>`).join('')+'<div class="d x"></div>'.repeat(lead);
+ for(let i=1;i<=days;i++){const d=new Date(b.getFullYear(),b.getMonth(),i);let c='';
+  if(L){const k=df(d,L),cd=((k%len)+len)%len;if(cd<dur&&k>=-len*3)c='p';else if(cd===len-14)c='o';else if(cd>=len-19&&cd<len-14)c='f'}
+  if(d.getTime()===t)c+=' t';h+=`<div class="d ${c}">${i}</div>`}
+ $('cal').innerHTML=h}
+$('calP').addEventListener('click',()=>{calOff--;cyc()});$('calN').addEventListener('click',()=>{calOff++;cyc()});
+$('cStart').addEventListener('click',()=>{const t=ymd(D0());if(!S.periods.includes(t))S.periods.push(t);if(S.w.cLast&&!S.periods.includes(S.w.cLast)&&df(D0(),pd(S.w.cLast))>14)S.periods.push(S.w.cLast);$('cLast').value=t;readW();calOff=0;allW();save()});
+$('cHist').addEventListener('click',e=>{if(e.target.id==='useAv'){$('cLen').value=e.target.dataset.av;readW();allW();save()}});
+
+function allW(){preg();ctRender();cyc();liveW();save()}
+
+// ===== women & girls triage =====
+const WSX=[
+ {h:'Danger signs',c:'var(--red)',it:[['w1','Heavy bleeding with dizziness or fainting','Heavy bleeding with dizziness'],['w2','Sudden severe pain in the lower belly, especially with a late period','Sudden pain: could be an ectopic pregnancy or a twisted ovary'],['w3','Pregnant with bleeding, leaking fluid, severe headache, or blurred vision','A danger sign in pregnancy'],['w4','Shortness of breath or chest pain','Shortness of breath or chest pain'],['w5','A swollen, red, painful leg','Swollen leg: could be a blood clot'],['w6','Thoughts of harming myself','These thoughts need help now, and you are not alone']]},
+ {h:'Needs a doctor',c:'var(--amb)',it:[['a1','Burning or frequent urination','Burning urine: often an infection, needs a test and treatment. Drink more water'],['a2','Discharge with an unusual colour or smell, or severe itching','Discharge: needs an examination to find the cause and treatment'],['a3','A lump or change in the breast','Breast lump: most are benign, but it must be checked'],['a4','Bleeding between periods or after sex','Irregular bleeding'],['a5','Period more than a week late','Late period: take a pregnancy test first'],['a6','Ongoing tiredness, dizziness and hair loss','Ongoing tiredness: ask for tests for anaemia, vitamin D and thyroid'],['a7','Breastfeeding with a red painful area on the breast and fever','Mastitis: keep breastfeeding'],['a8','Pregnant with severe vomiting and unable to drink','Severe vomiting: risk of dehydration']]},
+ {h:'Home tips',c:'var(--grn)',it:[['g1','Normal period pain','Period pain: a warm water bottle and a painkiller. Ibuprofen after food if not pregnant, or paracetamol'],['g2','Mood changes or bloating before the period','Before your period: cut down on salt and caffeine, move, and sleep well'],['g3','Mild nausea in early pregnancy','Pregnancy nausea: small frequent meals, dry crackers in the morning, and sip fluids gradually'],['g4','Constipation or heartburn in pregnancy','Constipation and heartburn: fibre, water and activity, small meals, and do not lie down right after eating'],['g5','Mild headache','Headache: rest, fluids and paracetamol. If pregnant with a severe headache, that is a danger sign']]}];
+const GSX=[
+ {h:'Danger signs',c:'var(--red)',it:[['r1','Sudden severe belly pain','Sudden pain: could be appendicitis or a twisted ovary'],['r2','Heavy bleeding with dizziness or fainting','Bleeding with dizziness'],['r3','High fever, rash and vomiting while using a tampon','Possible toxic shock syndrome: remove the tampon at once'],['r4','Thoughts of harming herself','These thoughts need help now']]},
+ {h:'Needs a doctor',c:'var(--amb)',it:[['b1','No period by age 15','Delayed puberty'],['b2','Bleeding more than 7 days, or a pad every hour','Heavy bleeding: may be a clotting problem or anaemia'],['b3','Pain that keeps her from school despite painkillers','Severe pain'],['b4','Periods were regular and stopped for 3 months','Missed periods'],['b5','Refusing food, or severe worry about weight','Relationship with food: needs gentle specialist support'],['b6','Burning when passing urine','Burning urine'],['b7','A lot of hair on the face and body with spots and irregular periods','Possible polycystic ovaries, needs assessment']]},
+ {h:'Home tips',c:'var(--grn)',it:[['c1','Irregular periods in the first two years','Usually normal. Record the dates in the period calculator'],['c2','Mild period pain','Period pain: warm water bottle, movement and a painkiller when needed'],['c3','Spots on the face','Spots: gentle wash twice a day, and do not squeeze them'],['c4','White discharge without smell or itching','This discharge is normal']]}];
+function tri(box,out,data,key){
+ $(box).innerHTML=data.map(g=>`<div class="card" style="border-top:6px solid ${g.c}"><h3>${g.h}</h3>${g.it.map(i=>`<label class="chk"><input type="checkbox" data-tx="${i[0]}" ${S[key][i[0]]?'checked':''}> ${i[1]}</label>`).join('')}</div>`).join('');
+ const run=()=>{const on=data.map(g=>g.it.filter(i=>S[key][i[0]]));const[r,y,g]=on;let h='';
+  if(r.length)h=`<div class="tri" style="background:var(--red)"><h3>Go to the emergency room now</h3><ul>${r.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>Call ${EN()} if you cannot move, and have someone with you.</p></div>`;
+  else if(y.length)h=`<div class="tri" style="background:#b7791f"><h3>See a doctor soon</h3><ul>${y.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>The doctor decides the diagnosis and treatment. Do not take antibiotics or hormones without a prescription.</p></div>`;
+  else if(g.length)h=`<div class="tri" style="background:var(--grn)"><h3>You can look after this at home</h3><ul>${g.map(i=>`<li>${i[2]}</li>`).join('')}</ul><p>If it does not improve, or any sign above appears, see a doctor.</p></div>`;
+  if(r.length&&y.length)h+=`<p class="hint">Also: ${y.map(i=>i[2]).join(',  ')}.</p>`;$(out).innerHTML=h};
+ TRI[box]=run;if(!$(box).dataset.on){$(box).dataset.on=1;$(box).addEventListener('change',e=>{const k=e.target.dataset.tx;if(!k)return;S[key][k]=e.target.checked;run();save()})}run()}
+const TRI={};function rerunTri(){tri('wsx','wtri',WSX,'ws');tri('gsx','gtri',GSX,'gs');triage()}
+['pmL','pmU','pmE'].forEach(i=>$(i).addEventListener('change',()=>{readW();allW()}));
+
+// ===== country =====
+const CT={sa:[['Ambulance','997'],['Unified emergency','911']],ae:[['Ambulance','998'],['Police','999']],kw:[['Emergency','112']],qa:[['Emergency','999']],bh:[['Emergency','999']],om:[['Emergency','9999']],sd:[['Emergency','999'],['Ambulance','333']],eg:[['Ambulance','123']],jo:[['Emergency','911']]};
+const TZC={'Asia/Riyadh':'sa','Asia/Dubai':'ae','Asia/Kuwait':'kw','Asia/Qatar':'qa','Asia/Bahrain':'bh','Asia/Muscat':'om','Africa/Khartoum':'sd','Africa/Cairo':'eg','Asia/Amman':'jo'};
+function EN(){if(S.cty==='xx')return S.ctyNum?esc(S.ctyNum):'your local emergency number';return CT[S.cty][0][1]}
+function ctyUI(){if(!S.cty){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}S.cty=TZC[tz]||'sa'}
+ $('cty').value=S.cty;const x=S.cty==='xx';$('ctyNum').style.display=x?'':'none';if(x)$('ctyNum').value=S.ctyNum||'';
+ $('emNums').innerHTML=x?'':CT[S.cty].map(n=>`<a href="tel:${n[1]}">${n[0]} ${n[1]}</a>`).join(' ');
+ document.querySelectorAll('.emn').forEach(e=>e.innerHTML=EN())}
+$('cty').addEventListener('change',()=>{S.cty=$('cty').value;ctyUI();all();allW();rerunTri()});
+$('ctyNum').addEventListener('input',()=>{S.ctyNum=$('ctyNum').value.replace(/[^\d+]/g,'');ctyUI();rerunTri();save()});
+
+// ===== report =====
+function report(){const L=[],now=new Date();L.push('Health summary from Rafiqtik','Date: '+fDa(now)+' '+fT(now),'');
+ if($('shKid').checked){const f=S.f,a=ageM();L.push('— The child is —','Name: '+(f.kidName||'—'),'Age: '+(hasAge()?(Math.floor(a/12)+' y '+(a%12)+' m'):'—'),'Weight: '+(f.wt?f.wt+' kg':'—'));
+  if(f.temp)L.push('Last recorded temperature: '+f.temp+' °C');
+  const days=+$('shDays').value,lg=S.log.filter(e=>e.kid===S.cur&&e.t>Date.now()-days*24*H).sort((a,b)=>a.t-b.t);
+  L.push('Doses in the last '+days+' days: '+(lg.length?'':'none'));lg.forEach(e=>L.push('  • '+fDT(e.t)+' — '+nm(e)+' — '+tx(e.txt)));
+  if($('shSx').checked){const sx=SX.flatMap(g=>g.it.filter(i=>S.sx[i[0]]).map(i=>i[1]));if(sx.length)L.push('Child’s symptoms: '+sx.join(',  '))}L.push('')}
+ if($('shPreg').checked&&S._ga!=null){const g=S._ga;L.push('— Pregnancy —','Pregnancy age: '+Math.floor(g/7)+' weeks and'+(g%7)+' days');const t=$('pRes').querySelector('.kv b');if(t)L.push('Expected due date: '+t.textContent);
+  if(S.w.pW0&&S.w.pWn)L.push('Weight before pregnancy: '+S.w.pW0+' kg, now: '+S.w.pWn+' kg');
+  const ct=S.ct.filter(c=>c.e&&c.s>Date.now()-3*H);if(ct.length)L.push('Contractions in the last 3 hours: '+ct.length+' (last at '+fT(ct[ct.length-1].s)+')');L.push('')}
+ if($('shCyc').checked&&S.w.cLast){L.push('— Period —','First day of last period: '+fDs(pd(S.w.cLast)),'Cycle length: '+(S.w.cLen||28)+' days, bleeding '+(S.w.cDur||5)+' days');const P=[...new Set(S.periods)].sort();if(P.length)L.push('Recorded starts: '+P.slice(-6).map(x=>fDs(pd(x))).join(',  '));L.push('')}
+ if($('shSx').checked){const w=WSX.flatMap(g=>g.it.filter(i=>S.ws[i[0]]).map(i=>i[1])),gg=GSX.flatMap(g=>g.it.filter(i=>S.gs[i[0]]).map(i=>i[1]));if(w.length)L.push('Mother’s symptoms: '+w.join(',  '));if(gg.length)L.push('Daughter’s symptoms: '+gg.join(',  '));}
+ L.push('','This summary was entered by the mother and is not a medical report.');$('shTxt').value=L.join('\n')}
+$('shSel').addEventListener('change',report);
+if(navigator.share){$('shSend').style.display='';$('shSend').addEventListener('click',async()=>{report();try{await navigator.share({title:'Health summary',text:$('shTxt').value})}catch(e){}})}
+function dlFile(name,text,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function bkShow(){$('bkLast').textContent=S.bkAt?fDT(S.bkAt):'None'}
+$('bkSave').addEventListener('click',()=>{S.bkAt=Date.now();const d=new Date();try{dlFile('rafiqtik-backup-'+ymd(d)+'.json',JSON.stringify({app:'rafiqtik',v:1,at:Date.now(),s:pers()}),'application/json');$('bkMsg').firstChild.textContent='Downloaded ✓ Last backup: ';save();bkShow()}catch(e){$('bkMsg').textContent='Could not download the backup.'}});
+$('bkFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!=='rafiqtik'||!o.s)throw 0;const r=JSON.parse(o.s);if(!Array.isArray(r.log))throw 0;applyRemote({s:o.s,at:Date.now()});S.at=Date.now();lastStr='';save();$('bkMsg').textContent='Your data was restored ✓ ('+r.log.length+' doses recorded)'}catch(err){$('bkMsg').textContent='This file is not a Rafiqtik backup.'}e.target.value=''});$('shDays').addEventListener('change',report);
+$('shCopy').addEventListener('click',async()=>{report();try{await navigator.clipboard.writeText($('shTxt').value);$('shMsg').textContent='Copied ✓ Paste it in WhatsApp or a message to the doctor.'}catch(e){$('shTxt').select();$('shMsg').textContent='Summary selected, copy it from your phone.'}});
+let DL=null;$('shDl').style.display='';$('shDl').addEventListener('click',async()=>{report();if(!DL){try{const u=URL.createObjectURL(new Blob(['\ufeff'+$('shTxt').value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='health-summary.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('shMsg').textContent='File downloaded ✓'}catch(e){$('shMsg').textContent='File was not downloaded. Use copy instead.'}return}try{await DL.save({filename:'health-summary.txt',data:new Blob(['\ufeff'+$('shTxt').value],{type:'text/plain;charset=utf-8'})});$('shMsg').textContent='File downloaded ✓'}catch(e){$('shMsg').textContent='File was not downloaded. Use copy instead.'}});
+
+// ===== account sync =====
+let DOC=null,ready=false,pushT=null,lastStr='';
+const pers=()=>JSON.stringify(S,(k,v)=>(k[0]==='_'||k==='at'||k==='f')?undefined:v);
+function syncMsg(t,d){$('syncT').textContent=t;if(d)$('syncD').textContent=d}
+function push(){if(!DOC||!ready)return;clearTimeout(pushT);pushT=setTimeout(async()=>{try{await DOC.set({s:pers(),at:S.at||Date.now()});syncMsg('✓ Saved to your account','Your data appears on any device where you open the page while signed in. Only you can see it.')}catch(e){syncMsg('Could not save to the account right now','Data is saved on this device, and we will try again with any change.')}},1500)}
+function applyRemote(o){try{const r=JSON.parse(o.s);Object.assign(S,r);S.at=o.at;S.kids=S.kids||[{id:'k1'}];S.kf=S.kf||{};if(!S.kids.some(k=>k.id===S.cur))S.cur=S.kids[0].id;S.kf[S.cur]=S.kf[S.cur]||{};S.f=S.kf[S.cur];
+ lastStr=pers();try{localStorage.setItem('dose-calc-v1',JSON.stringify(S))}catch(e){}
+ ctyUI();kidsBar();tiles();formBox();writeF();renderSx();writeW();all();allW();rerunTri()}catch(e){}}
+async function initSync(){try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),u=await claude.use('user');const dl=await claude.use('downloads');if(dl){DL=dl;$('shDl').style.display=''}
+ if(!db||!u)return;const id=await u.id();if(!id)return;DOC=db.doc('data/users/'+id+'/state');
+ const tm=setTimeout(()=>{if(!ready)syncMsg('Data is saved on this device','Could not reach your account right now, we will try again.')},10000);
+ DOC.onSnapshot(snap=>{const fc=snap.metadata&&snap.metadata.fromCache;const d=snap.exists?snap.data():null;
+  if(d&&(d.at||0)>(S.at||0)){applyRemote(d)}
+  if(fc)return;clearTimeout(tm);if(!ready){ready=true;if(!d||(S.at||0)>(d.at||0))push();else syncMsg('✓ Saved to your account','Your data appears on any device where you open the page while signed in. Only you can see it.')}},
+  ()=>{clearTimeout(tm);syncMsg('Data is saved on this device','Saving to the account is not available right now.')})}catch(e){}}
+
+
+$('langBtn').addEventListener('click',e=>{e.preventDefault();location.href=$('langBtn').getAttribute('href')+location.hash});
+// ===== interaction & motion =====
+{const art=document.querySelector('.heroart'),NS='http://www.w3.org/2000/svg',C=['#fff','#ffc94a','#ffb3c7','#9be0ff'];
+ art.addEventListener('click',()=>{art.classList.remove('joy');void art.getBoundingClientRect();art.classList.add('joy');setTimeout(()=>art.classList.remove('joy'),950);
+  const g=document.createElementNS(NS,'g');g.setAttribute('transform','translate(184 240)');
+  for(let i=0;i<10;i++){const p=document.createElementNS(NS,'path'),a=Math.PI*2*i/10+Math.random()*.4,d=60+Math.random()*50;
+   p.setAttribute('d','M0 4c-4-7-14-4-12 4 1 4 12 10 12 10s11-6 12-10c2-8-8-11-12-4z');p.setAttribute('fill',C[i%4]);p.setAttribute('class','burst');
+   p.style.setProperty('--x',Math.cos(a)*d+'px');p.style.setProperty('--y',Math.sin(a)*d-30+'px');p.style.setProperty('--r',(Math.random()*60-30)+'deg');p.style.animationDelay=(i*25)+'ms';g.appendChild(p)}
+  art.appendChild(g);setTimeout(()=>g.remove(),1500);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}});
+ const els=document.querySelectorAll('.hc,.card,.gcard,.lst li,.tl,.homeg+p');let n=0;
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -30px 0px'});
+  els.forEach(el=>{if(el.closest('#tri,#gtri,#wtri,#alerts'))return;el.classList.add('rv');el.style.transitionDelay=((n++%5)*70)+'ms';io.observe(el)});
+  document.querySelectorAll('.tabs a').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.tab.on .rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),60)))}
+ let lastD='';setInterval(()=>{if(S._dose&&S._dose!==lastD){lastD=S._dose;const b=$('big');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}},400)}
+// ===== install hint =====
+{const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/i.test(ua);
+ const st=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone}catch(e){return false}})();
+ const steps=ios?['Open the link in <b>Safari</b>.','Tap the <b>Share</b> (button (the square with an up arrow) at the bottom of the screen.','Scroll down and choose <b>"Add to Home Screen"</b>, then <b>"Add"</b>.']
+  :and?['Open the link in <b>Chrome</b>.','Tap the <b>three dots ⋮</b> at the top right.','Choose <b>"Add to Home Screen"</b> or <b>"Install app"</b>.']
+  :['<b>iPhone:</b> in Safari, the Share button, then "Add to Home Screen".','<b>Android:</b> in Chrome, the three dots ⋮, then "Add to Home Screen".','After that you will find an icon on your phone that opens like an app.'];
+ $('instB').innerHTML='<ol>'+steps.map(x=>`<li>${x}</li>`).join('')+'</ol><p class="hint" style="margin:6px 0 0">After that it works even without internet.</p>';
+ let tm=null;const box=$('inst');
+ const hide=()=>{box.classList.remove('on');clearTimeout(tm)};
+ const show=(auto)=>{box.classList.remove('on');void box.offsetWidth;box.classList.add('on');clearTimeout(tm);if(auto)tm=setTimeout(hide,15000);else box.classList.add('hold')};
+ $('instX').addEventListener('click',hide);
+ $('instNo').addEventListener('click',()=>{try{localStorage.setItem('rafiq-inst','no')}catch(e){}hide()});
+ box.addEventListener('pointerenter',()=>clearTimeout(tm));
+ $('instLink').addEventListener('click',e=>{e.preventDefault();show(false)});
+ let off=false;try{off=localStorage.getItem('rafiq-inst')==='no'}catch(e){}
+ if(!st&&!off)setTimeout(()=>show(true),2500);}
+function start(d){
+ try{const s=JSON.parse(localStorage.getItem('dose-calc-v1')||'null');if(s&&s.log)S=Object.assign(S,s)}catch(e){}
+ if(d&&d.S)S=Object.assign(S,d.S);
+ S.sx=S.sx||{};S.kids=S.kids||[{id:'k1'}];S.kf=S.kf||{};if(!S.cur||!S.kids.some(k=>k.id===S.cur))S.cur=S.kids[0].id;
+ if(!S.kf[S.cur])S.kf[S.cur]=S.f||{};S.log.forEach(e=>{if(!e.kid)e.kid=S.kids[0].id});S.f=S.kf[S.cur];
+ S.w=S.w||{};S.periods=S.periods||[];S.ct=S.ct||[];S.ws=S.ws||{};S.gs=S.gs||{};
+ kidsBar();tiles();formBox();renderSx();setNow();writeW();all();allW();
+ tri('wsx','wtri',WSX,'ws');tri('gsx','gtri',GSX,'gs');ctyUI();report();bkShow();lastStr=pers();route();addEventListener('hashchange',route);initSync();tick();setInterval(tick,1000);
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>

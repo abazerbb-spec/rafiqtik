@@ -27,7 +27,7 @@ section{padding:34px 0}
 button,select,input{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -37,14 +37,44 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:16px;padding-block:26px 30px}
 .hero h1{font-size:clamp(34px,7vw,52px);color:#fff}
 .hero p{margin:0 0 14px;font-size:18px;opacity:.95}
+.lang{position:absolute;top:12px;inset-inline-end:16px;z-index:2;background:rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center;gap:6px;border:2px solid rgba(255,255,255,.5)}.lang::before{content:"🌐"}
 .clock{display:inline-flex;flex-direction:column;background:rgba(255,255,255,.18);border-radius:18px;padding:10px 18px}
 .clock b{font-family:"Baloo Bhaijaan 2";font-size:40px;line-height:1.1}
 .clock small{font-size:15px;opacity:.9}
 .hero svg{width:100%;height:auto;max-height:330px}
 .sos{background:var(--red);color:#fff}
 .sos .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:10px;font-weight:700}
-.sos a{color:#fff;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:99px;text-decoration:none}
-@media(max-width:720px){.hero .wrap{grid-template-columns:1fr;padding-block:14px 18px}.hero svg{max-height:160px;order:-1}.hero .desc{display:none}.clock{flex-direction:row;align-items:baseline;gap:10px;padding:6px 14px}.clock b{font-size:28px}}
+.sos a{white-space:nowrap;color:#fff;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:99px;text-decoration:none}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes tw{50%{opacity:.25;transform:scale(.6)}}
+@keyframes drift{50%{transform:translateX(16px)}}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:0}20%{opacity:1}100%{transform:translateY(-110px) scale(1.1);opacity:0}}
+@keyframes glow{50%{opacity:.5}}
+.heroart{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.heroart .mom{transform-origin:232px 340px;animation:sway 5s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.03)}}
+@keyframes wave{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,-5px)}75%{transform:translate(3px,-3px)}}
+@keyframes zz{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(-26px,-46px);opacity:0}}
+@keyframes shoot{0%,82%{transform:translate(60px,30px);opacity:0}86%{opacity:1}100%{transform:translate(330px,-10px);opacity:0}}
+@keyframes joy{0%{transform:scale(1)}30%{transform:translateY(-14px) scale(1.12) rotate(-6deg)}60%{transform:translateY(0) scale(.96) rotate(4deg)}100%{transform:scale(1)}}
+@keyframes burst{from{transform:translate(0,0) scale(.3);opacity:1}to{transform:translate(var(--x),var(--y)) scale(1.1) rotate(var(--r));opacity:0}}
+@keyframes tapp{50%{transform:scale(1.08)}}
+.heroart .hand{transform-box:fill-box;transform-origin:center;animation:wave 2.4s ease-in-out infinite}
+.heroart .zz text{animation:zz 3s ease-out infinite;opacity:0}
+.heroart .shoot{animation:shoot 9s linear infinite}
+.heroart.joy .baby{animation:joy .9s ease}
+.heroart .burst{animation:burst 1.2s ease-out forwards}
+.artw{position:relative;text-align:center}
+.tap{display:inline-block;background:rgba(255,255,255,.22);color:#fff;border-radius:99px;padding:4px 14px;font-size:14px;font-weight:700;animation:tapp 2s ease-in-out infinite;pointer-events:none}
+.heroart .baby{transform-box:fill-box;transform-origin:30% 60%;animation:rock 3.4s ease-in-out infinite}
+.heroart .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+.heroart .st{transform-box:fill-box;transform-origin:center;animation:tw 2.8s ease-in-out infinite}
+.heroart .cl{animation:drift 16s ease-in-out infinite}.heroart .cl2{animation-duration:20s;animation-direction:reverse}
+.heroart .hrt{transform-box:fill-box;transform-origin:center;animation:rise 5s ease-in infinite}
+.heroart .halo{animation:glow 5s ease-in-out infinite}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr;padding-block:14px 18px}.hero svg{max-height:230px}.artw{order:-1}.hero .desc{display:none}.clock{flex-direction:row;align-items:baseline;gap:10px;padding:6px 14px}.clock b{font-size:28px}}
 </style>
 <header class="hero">
  <div class="wrap">
@@ -53,27 +83,58 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
    <p style="font-family:'Baloo Bhaijaan 2';font-size:24px;margin:-4px 0 6px">في كل مرحلة: من أول يوم لطفلك، لبلوغ بنتك، لحملك وصحتك</p>
    <p style="font-weight:700;margin-top:-6px">إعداد وتطوير: د. إلهام عبد المعز</p>
    <p class="desc">جرعات أطفالك ومواعيدها، وحاسبة الحمل والولادة، والدورة والتبويض، وفحص الأعراض. كلها في مكان واحد.</p>
+   <a href="en.html" id="langBtn" class="lang" hreflang="en" lang="en">English</a>
    <div class="clock"><small>الوقت الآن</small><b id="clk">--:--</b><small id="clkd"></small></div>
   </div>
-  <svg viewBox="0 0 420 320" role="img" aria-label="أم تحضن طفلها تحت القمر والنجوم">
-   <circle cx="350" cy="62" r="34" fill="#ffe9a8"/><circle cx="366" cy="52" r="30" fill="var(--rose)"/>
-   <g fill="#fff"><path d="M60 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M280 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M110 110l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/><circle cx="230" cy="70" r="3"/><circle cx="395" cy="140" r="3"/><circle cx="30" cy="150" r="2.5"/></g>
-   <g fill="#fff" opacity=".9"><ellipse cx="70" cy="250" rx="60" ry="22"/><ellipse cx="110" cy="236" rx="40" ry="26"/><ellipse cx="350" cy="262" rx="70" ry="22"/><ellipse cx="320" cy="246" rx="38" ry="24"/></g>
-   <path d="M150 320c0-70 30-118 80-118s80 48 80 118z" fill="#7cc8f0"/>
-   <circle cx="230" cy="138" r="40" fill="#f6c7a7"/>
-   <path d="M188 140c-6-52 30-72 52-70 30 2 52 26 44 70-6-22-20-36-44-40-22 4-44 18-52 40z" fill="#3b2236"/>
-   <path d="M190 130c-2 50 2 86-16 110 30 0 40-30 34-70z" fill="#3b2236"/>
-   <circle cx="216" cy="140" r="4" fill="#3b2236"/><circle cx="244" cy="140" r="4" fill="#3b2236"/>
-   <path d="M220 158q10 8 20 0" stroke="#3b2236" stroke-width="3" fill="none" stroke-linecap="round"/>
-   <ellipse cx="208" cy="154" rx="7" ry="4" fill="#f29aa8"/><ellipse cx="252" cy="154" rx="7" ry="4" fill="#f29aa8"/>
-   <ellipse cx="236" cy="246" rx="70" ry="40" fill="#ffc94a"/>
-   <circle cx="186" cy="232" r="27" fill="#f9d6bd"/>
-   <path d="M162 222c6-20 40-24 48-2" fill="#ffc94a"/>
-   <path d="M176 236q4-4 8 0M190 236q4-4 8 0" stroke="#3b2236" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-   <circle cx="187" cy="246" r="3" fill="#e57b8f"/>
-   <path d="M170 262c30 30 110 30 136-10" stroke="#f6c7a7" stroke-width="16" fill="none" stroke-linecap="round"/>
-   <path d="M300 182c-6-10-22-6-18 6 2 6 18 16 18 16s16-10 18-16c4-12-12-16-18-6z" fill="#fff"/>
-  </svg>
+  <div class="artw"><svg viewBox="0 0 420 340" role="img" aria-label="أم تحضن طفلها النايم تحت القمر والنجوم" class="heroart">
+ <defs>
+  <radialGradient id="gSkin" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#ffe3d0"/><stop offset=".7" stop-color="#f4bf9c"/><stop offset="1" stop-color="#e3a27d"/></radialGradient>
+  <radialGradient id="gBaby" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff0e6"/><stop offset=".75" stop-color="#f9cfb3"/><stop offset="1" stop-color="#eeb393"/></radialGradient>
+  <linearGradient id="gHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b3554"/><stop offset=".5" stop-color="#3d1b32"/><stop offset="1" stop-color="#24101e"/></linearGradient>
+  <linearGradient id="gDress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6ddf8"/><stop offset="1" stop-color="#3f97c9"/></linearGradient>
+  <linearGradient id="gBlank" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".6" stop-color="#ffd46b"/><stop offset="1" stop-color="#f2ae3a"/></linearGradient>
+  <radialGradient id="gMoon" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#fff4c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff4c4" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gCheek"><stop offset="0" stop-color="#f28b9b" stop-opacity=".75"/><stop offset="1" stop-color="#f28b9b" stop-opacity="0"/></radialGradient>
+  <filter id="fSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#5a1830" flood-opacity=".25"/></filter>
+ </defs>
+ <circle class="halo" cx="352" cy="64" r="58" fill="url(#gMoon)"/>
+ <path d="M352 28a36 36 0 1 0 30 56 30 30 0 1 1-30-56z" fill="#fff1b5"/>
+ <g fill="#fff"><path class="st" d="M62 44l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path class="st" style="animation-delay:.8s" d="M276 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="st" style="animation-delay:1.6s" d="M118 112l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/><circle class="st" style="animation-delay:.4s" cx="228" cy="72" r="3"/><circle class="st" style="animation-delay:1.2s" cx="398" cy="150" r="3"/><circle class="st" style="animation-delay:2s" cx="30" cy="160" r="2.5"/></g>
+ <g class="cl" fill="#fff" opacity=".92"><ellipse cx="68" cy="268" rx="62" ry="22"/><ellipse cx="108" cy="252" rx="40" ry="27"/><ellipse cx="44" cy="256" rx="26" ry="18"/></g>
+ <g class="cl cl2" fill="#fff" opacity=".85"><ellipse cx="352" cy="280" rx="70" ry="22"/><ellipse cx="322" cy="262" rx="38" ry="25"/><ellipse cx="380" cy="266" rx="28" ry="18"/></g>
+ <path class="shoot" d="M0 0l70 -2" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+ <g class="zz" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800"><text x="138" y="214" font-size="18">z</text><text x="128" y="200" font-size="14" style="animation-delay:1s">z</text><text x="146" y="190" font-size="11" style="animation-delay:2s">z</text></g>
+ <g class="mom" filter="url(#fSh)">
+  <path d="M170 150c-14 60-8 120-30 160 40 6 70-40 66-110z" fill="url(#gHair)"/>
+  <path d="M146 340c0-78 34-126 86-126s88 48 88 126z" fill="url(#gDress)"/>
+  <path d="M200 232q32 22 64 0" stroke="#2f7fae" stroke-width="3" fill="none" opacity=".5"/>
+  <rect x="219" y="182" width="24" height="30" rx="10" fill="#eab08c"/>
+  <ellipse cx="231" cy="144" rx="42" ry="47" fill="url(#gSkin)"/>
+  <ellipse cx="190" cy="150" rx="7" ry="11" fill="#eeb08e"/>
+  <path d="M186 148c-8-60 34-84 60-80 34 4 56 30 46 82-6-26-24-46-50-50-24 6-46 22-56 48z" fill="url(#gHair)"/>
+  <path d="M236 74c-20 4-34 20-38 40" stroke="#8a4a70" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+  <path d="M206 128q10-6 20 0M238 128q10-6 20 0" stroke="#3d1b32" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <g class="eye"><ellipse cx="216" cy="144" rx="4.5" ry="5.5" fill="#3d1b32"/><circle cx="217.5" cy="142" r="1.5" fill="#fff"/></g>
+  <g class="eye"><ellipse cx="248" cy="144" rx="4.5" ry="5.5" fill="#3d1b32"/><circle cx="249.5" cy="142" r="1.5" fill="#fff"/></g>
+  <path d="M231 150q-3 8 0 11" stroke="#d68f6c" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M220 170q11 9 22 0" stroke="#c4566e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="206" cy="160" rx="11" ry="7" fill="url(#gCheek)"/><ellipse cx="257" cy="160" rx="11" ry="7" fill="url(#gCheek)"/>
+  <g class="baby">
+   <path d="M150 262c18-34 64-50 120-40 40 8 62 34 54 58-8 26-60 40-112 34-44-4-76-24-62-52z" fill="url(#gBlank)"/>
+   <path d="M196 236q30 14 70 4M214 292q36 6 80-10" stroke="#e39a2c" stroke-width="2.5" fill="none" opacity=".6" stroke-linecap="round"/>
+   <g fill="#fff" opacity=".7"><circle cx="246" cy="258" r="3"/><circle cx="270" cy="270" r="3"/><circle cx="292" cy="254" r="3"/><circle cx="228" cy="282" r="3"/><circle cx="258" cy="292" r="3"/></g>
+   <circle cx="184" cy="250" r="32" fill="url(#gBaby)"/>
+   <path d="M156 240c4-26 42-34 58-12-14-6-34-8-58 12z" fill="url(#gBlank)"/>
+   <path d="M178 222q6-10 14-4" stroke="#8a5a3c" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <path d="M168 252q5 5 10 0M188 252q5 5 10 0" stroke="#5a3040" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="166" cy="262" rx="7" ry="4.5" fill="url(#gCheek)"/><ellipse cx="202" cy="262" rx="7" ry="4.5" fill="url(#gCheek)"/>
+   <path d="M180 268q4 3 8 0" stroke="#c4566e" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <circle class="hand" cx="208" cy="276" r="7" fill="url(#gBaby)"/>
+  </g>
+  <path d="M150 282c26 38 120 42 160-6" stroke="url(#gSkin)" stroke-width="18" fill="none" stroke-linecap="round"/>
+ </g>
+ <g fill="#fff"><path class="hrt" d="M300 190c-6-10-22-6-18 6 2 6 18 16 18 16s16-10 18-16c4-12-12-16-18-6z"/><path class="hrt" style="animation-delay:2s" d="M322 214c-4-7-14-4-12 4 1 4 12 10 12 10s11-6 12-10c2-8-8-11-12-4z" opacity=".8"/></g>
+</svg><span class="tap">المسي البيبي</span></div>
  </div>
 </header>
 <div class="sos"><div class="wrap"><label for="cty" style="margin:0">الدولة</label><select id="cty" style="min-height:40px;border-radius:99px;border:0;padding:4px 12px;background:#fff;color:#2b1a2e;font-weight:700">
@@ -85,7 +146,21 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
 .tabs a{flex:none;display:flex;align-items:center;gap:6px;min-height:46px;padding:6px 16px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:700;border:2px solid transparent}
 .tabs a[aria-current=page]{background:var(--rose);color:#fff}
 .tabs a svg{width:22px;height:22px}
-.tab{display:none}.tab.on{display:block}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.lst li{transition:background .2s,transform .2s;border-radius:12px}.lst li:hover{background:var(--rose2);transform:translateX(-4px)}
+.lst li span{transition:transform .25s}.lst li:hover span{transform:scale(1.15) rotate(-8deg)}
+.tile{transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}.tile:hover{box-shadow:0 8px 20px rgba(0,0,0,.08)}.tile:active{transform:scale(.96)}
+.tile[aria-pressed=true]{animation:pop .35s ease}.tile[aria-pressed=true] svg{animation:bob 2.2s ease-in-out infinite}
+@keyframes pop{50%{transform:scale(1.05)}}
+.btn{transition:transform .12s,filter .2s}.btn:active{transform:scale(.95)}.btn:hover{filter:brightness(1.06)}
+.chk input:checked,.seg input:checked{animation:pop .3s ease}
+.chk{transition:background .2s;border-radius:10px;padding:4px 6px}.chk:has(input:checked){background:var(--rose2)}
+.big.flash{animation:pop .45s ease}
+.card{transition:box-shadow .25s,transform .25s}
+.tabs a{transition:background .25s,color .25s,transform .15s}.tabs a:active{transform:scale(.95)}
+.tab{display:none}.tab.on{display:block;animation:fu .4s ease}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
 </style>
 <nav class="tabs" aria-label="الأقسام"><div class="wrap">
  <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="var(--sky)"/></svg>الرئيسية</a>
@@ -123,7 +198,8 @@ label{display:block;font-weight:700;margin-bottom:6px}
 <style>
 .homeg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .hc{border-radius:26px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:10px}
-.hc svg{width:96px;height:96px}
+.hc svg{width:96px;height:96px;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18))}
+.hc{transition:transform .25s,box-shadow .25s}.hc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.15)}
 .hc h3{color:#fff;font-size:30px;margin:0}
 .hc p{margin:0;opacity:.95}
 .hc a{display:flex;justify-content:space-between;align-items:center;min-height:48px;background:rgba(255,255,255,.2);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:6px 14px}
@@ -192,7 +268,7 @@ label{display:block;font-weight:700;margin-bottom:6px}
   <div class="grid">
    <div><label for="ageY">العمر بالسنين</label><input class="in" id="ageY" type="number" inputmode="numeric" min="0" max="17" placeholder="0"></div>
    <div><label for="ageM">+ الشهور</label><input class="in" id="ageM" type="number" inputmode="numeric" min="0" max="11" placeholder="0"></div>
-   <div><label for="wt">الوزن (كجم)</label><input class="in" id="wt" type="number" inputmode="decimal" min="2" max="80" step="0.1" placeholder="مثلاً 10.5"></div>
+   <div><label for="wt">الوزن (كجم)</label><div style="display:flex;gap:6px"><button type="button" class="btn ghost stp" data-d="-0.5" aria-label="أنقص نص كيلو" style="min-width:48px;padding:0">−</button><input class="in" id="wt" type="number" inputmode="decimal" min="2" max="80" step="0.1" placeholder="10.5" style="text-align:center"><button type="button" class="btn ghost stp" data-d="0.5" aria-label="زيد نص كيلو" style="min-width:48px;padding:0">+</button></div><button type="button" id="estW" style="background:none;border:0;color:var(--sky);font-weight:700;min-height:40px;cursor:pointer;padding:0">ما عارفة الوزن؟ احسبيه تقريبي من العمر</button></div>
   </div>
   <p class="hint">الجرعة بتتحسب بالوزن لأنه أدق من العمر. استعملي وزن حديث.</p>
 
@@ -229,6 +305,13 @@ label{display:block;font-weight:700;margin-bottom:6px}
 .btn{min-height:50px;border:0;border-radius:14px;padding:10px 20px;font-weight:700;cursor:pointer;background:var(--rose);color:#fff}
 .btn.alt{background:var(--sky)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .btn.warn{background:var(--red)}
+.syrw{background:rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;margin-top:12px}.syrw p{margin:4px 0 0}
+.syr{width:100%;height:auto;color:#fff}
+.syr .liq{transform-box:fill-box;transform-origin:left;animation:fillx 1.1s cubic-bezier(.3,.7,.3,1) both}
+.syr .plg{animation:plg 1.1s cubic-bezier(.3,.7,.3,1) both}
+@keyframes fillx{from{transform:scaleX(0)}}@keyframes plg{from{transform:translateX(var(--f))}}
+.rxc{background:#fff;color:#2b1a2e;border-radius:16px;padding:12px 14px;margin-top:12px;border-inline-start:6px solid var(--sun)}
+.rxc b{color:#c03862}.rxc p{margin:4px 0}.rxc .rxl{font-size:19px;font-weight:700}
 .logrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:14px}
 @media(max-width:760px){.res{grid-template-columns:1fr}}
 </style>
@@ -633,8 +716,8 @@ footer a{color:var(--sun)}
 </style>
 <footer><div class="wrap">
  <p style="font-size:18px"><b>إعداد وتطوير: د. إلهام عبد المعز</b></p>
- <p><b>تنبيه مهم:</b> الحاسبة دي أداة مساعدة للأم وما بتغني عن الطبيب أو الصيدلي. الجرعات محسوبة بالطريقة المعتمدة: باراسيتامول 15 ملغ لكل كجم، كل 4 لـ 6 ساعات، وحد أقصى 4 جرعات في اليوم. إيبوبروفين 10 ملغ لكل كجم، كل 6 لـ 8 ساعات، وحد أقصى 3 جرعات في اليوم، ومن عمر 6 شهور. لو نشرة علبتك أو وصفة الطبيب فيها جرعة مختلفة، اتبعي النشرة أو الطبيب. المضاد الحيوي وجلسات البخار بتمشي على الوصفة بس.</p>
- <p>المراجع: <a href="https://www.nhs.uk/medicines/paracetamol-for-children/how-and-when-to-give-paracetamol-for-children/">NHS باراسيتامول</a> · <a href="https://www.nhs.uk/medicines/ibuprofen-for-children-old/">NHS إيبوبروفين</a> · <a href="https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx">AAP</a> · <a href="https://medlineplus.gov/ency/patientinstructions/000319.htm">MedlinePlus الحمى</a> · <a href="https://www.rch.org.au/kidsinfo/fact_sheets/fever_in_children/">RCH Melbourne</a></p>
+ <p><b>تنبيه مهم:</b> الحاسبة دي أداة مساعدة للأم وما بتغني عن الطبيب أو الصيدلي. جرعة الباراسيتامول ماشية على جدول الأوزان في حاسبة الهيئة العامة للغذاء والدواء السعودية: كل 4 لـ 6 ساعات، وحد أقصى 5 جرعات في اليوم، وما يتعطى أكتر من 3 أيام للرضع أقل من سنتين أو 5 أيام للأكبر من غير استشارة. إيبوبروفين 10 ملغ لكل كجم، كل 6 لـ 8 ساعات، وحد أقصى 3 جرعات في اليوم، ومن عمر 6 شهور. لو نشرة علبتك أو وصفة الطبيب فيها جرعة مختلفة، اتبعي النشرة أو الطبيب. المضاد الحيوي وجلسات البخار بتمشي على الوصفة بس.</p>
+ <p>المراجع: <a href="https://sfda.gov.sa/ar/calculators/paracetamol-calculator">حاسبة الباراسيتامول - الهيئة العامة للغذاء والدواء</a> · <a href="https://www.nhs.uk/medicines/paracetamol-for-children/how-and-when-to-give-paracetamol-for-children/">NHS باراسيتامول</a> · <a href="https://www.nhs.uk/medicines/ibuprofen-for-children-old/">NHS إيبوبروفين</a> · <a href="https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx">AAP</a> · <a href="https://medlineplus.gov/ency/patientinstructions/000319.htm">MedlinePlus الحمى</a> · <a href="https://www.rch.org.au/kidsinfo/fact_sheets/fever_in_children/">RCH Melbourne</a></p>
 </div></footer>
 </main>
 
@@ -673,21 +756,26 @@ const ic={
  su:'<svg viewBox="0 0 48 48"><path d="M24 4c8 6 10 14 10 22v14H14V26c0-8 2-16 10-22z" fill="var(--sun)" stroke="var(--amb)" stroke-width="2"/></svg>',
  tu:'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="18" fill="#f9d6bd"/><circle cx="24" cy="26" r="3" fill="var(--rose)"/><path d="M14 18q4-4 8 0M26 32q4 4 8 0" stroke="var(--rose)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
  pi:'<svg viewBox="0 0 48 48"><g transform="rotate(-40 24 24)"><rect x="8" y="16" width="32" height="16" rx="8" fill="var(--sky)"/><path d="M24 16h8a8 8 0 0 1 0 16h-8z" fill="var(--rose)"/></g></svg>',
+ or:'<svg viewBox="0 0 48 48"><path d="M14 14h20l-2 30H16z" fill="var(--sky2)" stroke="var(--sky)" stroke-width="3"/><path d="M16 28h16l-1 14H17z" fill="var(--sky)"/><path d="M24 2c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z" fill="var(--rose)"/></svg>',
  ma:'<svg viewBox="0 0 48 48"><path d="M10 20q14-10 28 0v8q-14 12-28 0z" fill="var(--sky)"/><path d="M24 34v8h10" stroke="var(--mute)" stroke-width="3" fill="none"/><path d="M16 12q3-4 0-8M24 12q3-4 0-8M32 12q3-4 0-8" stroke="var(--mute)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
 };
 
 const M={
- para:{n:'باراسيتامول شراب أو نقط',s:'خافض حرارة ومسكّن',ic:'th',g:'para',k:'prn',mgkg:15,max1:1000,minH:4,recH:6,max24:4,minAge:3,
-  f:[{id:'p120',l:'شراب 120 ملغ / 5 مل (مثل بنادول بيبي، أدول 120)',c:24},{id:'p160',l:'شراب 160 ملغ / 5 مل',c:32},{id:'p250',l:'شراب 250 ملغ / 5 مل (مثل بنادول 6+، أدول 250)',c:50},{id:'p100d',l:'نقط 100 ملغ / 1 مل (مثل أدول نقط، بنادول نقط)',c:100}]},
- ibu:{n:'إيبوبروفين شراب',s:'خافض ومضاد التهاب (بروفين، نوروفين)',ic:'bo',g:'ibu',k:'prn',mgkg:10,max1:400,minH:6,recH:8,max24:3,minAge:6,
+ para:{n:'باراسيتامول شراب أو نقط',s:'خافض حرارة ومسكّن',ic:'th',g:'para',k:'prn',mgLo:10,mgkg:15,max1:1000,minH:4,recH:6,max24:5,minAge:3,sfda:1,
+  f:[{id:'p120',l:'شراب 120 ملغ / 5 مل (مثل بنادول بيبي، أدول 120)',c:24},{id:'p125',l:'شراب 125 ملغ / 5 مل',c:25},{id:'p160',l:'شراب 160 ملغ / 5 مل',c:32},{id:'p250',l:'شراب 250 ملغ / 5 مل (مثل بنادول 6+، أدول 250)',c:50},{id:'p100d',l:'نقط 100 ملغ / 1 مل للرضع أقل من سنتين (مثل أدول نقط، بنادول نقط)',c:100}]},
+ ibu:{n:'إيبوبروفين شراب',s:'خافض ومضاد التهاب (بروفين، نوروفين)',ic:'bo',g:'ibu',k:'prn',mgLo:5,mgkg:10,max1:400,minH:6,recH:8,max24:3,minAge:6,
   f:[{id:'i100',l:'شراب 100 ملغ / 5 مل (مثل بروفين، نوروفين للأطفال)',c:20},{id:'i200',l:'شراب 200 ملغ / 5 مل (تركيز مضاعف)',c:40},{id:'i50d',l:'نقط 50 ملغ / 1.25 مل',c:40}]},
- supp:{n:'تحاميل باراسيتامول',s:'خافض حرارة من الشرج',ic:'su',g:'para',k:'prn',mgkg:15,max1:1000,minH:4,recH:6,max24:4,minAge:3,st:[60,80,100,125,150,200,250,300,500]},
+ supp:{n:'تحاميل باراسيتامول',s:'خافض حرارة من الشرج',ic:'su',g:'para',k:'prn',mgkg:15,max1:1000,minH:4,recH:6,max24:5,minAge:3,sfda:1,st:[60,80,100,125,150,200,250,300,500]},
  sim:{n:'نقط المغص والغازات',s:'سيميثيكون (مثل مايليكون، إنفاكول)',ic:'tu',g:'sim',k:'feed',max24:12,
   f:[{id:'s20',l:'20 ملغ في كل 0.3 مل (مثل مايليكون)',c:20/0.3},{id:'s40',l:'40 ملغ في كل 1 مل (مثل إنفاكول)',c:40}]},
+ ors:{n:'إسهال وجفاف',s:'محلول الجفاف والزنك',ic:'or',g:'ors',k:'ors'},
  abx:{n:'مضاد حيوي',s:'حسب وصفة الطبيب فقط',ic:'pi',g:'abx',k:'rx'},
  neb:{n:'جلسة بخار',s:'حسب وصفة الطبيب فقط',ic:'ma',g:'neb',k:'rx'}
 };
-const GN={para:'باراسيتامول (شراب/نقط/تحاميل)',ibu:'إيبوبروفين',sim:'نقط المغص',abx:'المضاد الحيوي',neb:'جلسة البخار'};
+const LANG=document.documentElement.lang==='en'?'en':'ar',UNITS=[["\u0645\u0644\u063a", "mg"], ["\u0645\u0644", "mL"], ["\u062a\u062d\u0645\u064a\u0644\u0629 \u0648\u0627\u062d\u062f\u0629", "1 suppository"], ["\u0645\u062d\u0644\u0648\u0644 \u062c\u0641\u0627\u0641", "ORS"], ["\u062c\u0644\u0633\u0629", "session"]];
+function tx(t){t=String(t||'');for(const[a,e]of UNITS)t=LANG==='en'?t.split(a).join(e):t.split(e).join(a);return t}
+function nm(e){return (e.k==='abx'||e.k==='neb'||!M[e.k])?e.name:M[e.k].n}
+const GN={para:'باراسيتامول (شراب/نقط/تحاميل)',ibu:'إيبوبروفين',sim:'نقط المغص',ors:'محلول الجفاف',abx:'المضاد الحيوي',neb:'جلسة البخار'};
 
 const SX=[
  {lv:3,h:'علامات خطر',c:'var(--red)',it:[
@@ -771,12 +859,18 @@ function nextOf(g,now=Date.now(),kid=S.cur){
   const d24=L.filter(e=>e.t>now-24*H);let earliest=last.t+m.minH*H;let full=false;
   if(d24.length>=m.max24){full=true;earliest=Math.max(earliest,d24[d24.length-m.max24].t+24*H)}
   return {g,last,earliest,rec:Math.max(earliest,last.t+m.recH*H),n24:d24.length,max24:m.max24,full,prn:true}}
+ if(g==='ors'){const d24=L.filter(e=>e.t>now-24*H);return {g,last,earliest:now,n24:d24.length,ors:true}}
  if(g==='sim'){const d24=L.filter(e=>e.t>now-24*H);return {g,last,earliest:d24.length>=12?d24[d24.length-12].t+24*H:now,n24:d24.length,max24:12,feed:true}}
  const ev=+(last.every||8);return {g,last,earliest:last.t+ev*H,rec:last.t+ev*H,rx:true,ev,start:L[0].t,days:+last.days||0,n:L.length}
 }
 
 function al(c,t,b){return `<div class="al ${c}"><b>${t}</b>${b||''}</div>`}
 
+function sfdaMg(w){if(w<3)return 0;if(w<4)return 40;if(w<6)return 60;if(w<8)return 80;if(w<11)return 120;if(w<16)return 160;if(w<21.8)return 240;if(w<27.2)return 320;if(w<32.7)return 400;return 480}
+function prac(lo,hi,c,drops){for(const st of drops?[0.1]:[0.5,0.25,0.1]){const ml=Math.floor(hi/c/st+1e-9)*st;if(ml>0&&ml*c>=lo*0.999)return Math.round(ml*100)/100}return Math.max(0.1,Math.floor(hi/c*10)/10)}
+function syr(ml){const cap=ml<=1?1:ml<=3?3:ml<=5?5:ml<=10?10:20,st=cap<=3?0.1:cap<=5?0.2:cap<=10?0.5:1,mj=cap<=1?0.5:cap<=3?0.5:cap<=10?1:5,x0=46,bw=220,f=Math.min(1,ml/cap)*bw;let t='';
+ for(let v=0;v<=cap+1e-9;v+=st){const x=x0+v/cap*bw,M=Math.abs(v/mj-Math.round(v/mj))<1e-6;t+=`<line x1="${x}" y1="22" x2="${x}" y2="${M?36:30}" stroke="#2b1a2e" stroke-width="${M?1.6:.8}"/>`+(M?`<text x="${x}" y="64" font-size="11" text-anchor="middle" fill="currentColor">${Math.round(v*10)/10}</text>`:'')}
+ return `<div class="syrw"><svg class="syr" viewBox="0 0 330 72" dir="ltr" style="--f:${-f}px"><rect x="18" y="31" width="28" height="8" rx="3" fill="#dfe6ea"/><rect x="${x0}" y="20" width="${bw}" height="30" rx="5" fill="#ffffffe0" stroke="#9fb3bf" stroke-width="2"/><rect class="liq" x="${x0+1}" y="22" width="${f}" height="26" fill="#ff9fb8"/><g class="plg"><rect x="${x0+f}" y="21" width="8" height="28" rx="2" fill="#5a6b75"/><rect x="${x0+f+8}" y="31" width="${bw-f+22}" height="8" fill="#c9d4da"/><rect x="${x0+bw+30}" y="18" width="8" height="34" rx="3" fill="#9fb3bf"/></g>${t}</svg><p>اسحبي لحدي خط <b>${ml} مل</b> في سرنجة ${cap} مل</p></div>`}
 function compute(){
  const m=M[S.med],w=W(),a=ageM(),t=T(),fev=S.f.fev;let big='',A='';S._dose=null;
  if(m.k==='rx'){$('big').innerHTML=rxBig();$('alerts').innerHTML=rxInfo();return}
@@ -798,16 +892,23 @@ function compute(){
   } else if(S.med==='ibu'&&(S.f.ibuDeh||S.f.ibuPox)){
    big=`<h3>ما تدي إيبوبروفين الآن</h3><p>${S.f.ibuDeh?'مع الجفاف أو الاستفراغ أو الإسهال ممكن يضر الكلى. ':''}${S.f.ibuPox?'مع الجديري المائي ممكن يسبب التهابات جلدية خطيرة. ':''}استعملي باراسيتامول بدلاً منه، واستشيري الطبيب.</p>`;
   } else {
-   const target=Math.min(w*m.mgkg,m.max1);let doseTxt,mg;
+   const target=m.sfda?sfdaMg(w):Math.min(w*m.mgkg,m.max1);let doseTxt,mg;
+   if(m.sfda&&!target){big='<h3>وزن أقل من 3 كجم</h3><p>ما بنحسب جرعة لوزن زي ده. استشيري الطبيب.</p>'}else
    if(m.st){const s=+S.f.form;const ok=m.st.filter(x=>x<=target&&x>=w*10);const rec=ok.length?ok[ok.length-1]:(m.st.filter(x=>x<=target).pop()||null);
     if(!s){big=`<p>الجرعة المناسبة لوزنه تقريباً <b>${Math.round(target)} ملغ</b>.</p><h3>${rec?`التحميلة المناسبة: ${rec} ملغ`:'ما في تحميلة مناسبة لوزنه في القائمة'}</h3><p>اختاري تركيز التحميلة اللي عندك.</p>`}
     else if(s>target){big=`<h3>التحميلة دي أكبر من جرعته</h3><p>${s} ملغ أكتر من الحد لوزنه (${Math.round(target)} ملغ). ما تستعمليها.${rec?` المناسب ليه ${rec} ملغ.`:''}</p>`;}
     else{doseTxt=`تحميلة واحدة ${s} ملغ`;mg=s;
      big=`<p>الجرعة</p><div class="ml">1 <small>تحميلة ${s} ملغ</small></div>${s<w*10?'<p>التحميلة دي أقل من الجرعة المثالية لوزنه، وممكن تكون أضعف تأثيراً. اسألي الصيدلي عن تركيز أنسب.</p>':''}`}
    } else {
-    const f=m.f.find(o=>o.id===S.f.form)||m.f[0];const ml=Math.floor(target/f.c*10)/10;mg=Math.round(ml*f.c);doseTxt=`${ml} مل (${mg} ملغ)`;
-    big=`<p>الجرعة</p><div class="ml">${ml} <small>مل</small></div><p>يعني ${mg} ملغ. اسحبيها بالسرنجة اللي جاية مع نفس العلبة.</p>`}
+    const f=m.f.find(o=>o.id===S.f.form)||m.f[0],dr=/نقط/.test(f.l);let ml,note;
+    if(m.sfda){const mgT=dr?Math.min(target,120):target;ml=Math.floor(mgT/f.c*10+1e-9)/10;note=`حسب جدول الأوزان في حاسبة الهيئة العامة للغذاء والدواء السعودية${dr&&target>120?'، والنقط حدها الأقصى 1.2 مل للجرعة':''}.`}
+    else{const lo=Math.min(w*m.mgLo,m.max1);ml=prac(lo,target,f.c,dr);note=`المدى المسموح لوزنه من ${Math.ceil(lo/f.c*10)/10} لـ ${Math.floor(target/f.c*10)/10} مل، والرقم ده مقرّب عشان يسهل سحبه.`}
+    mg=Math.round(ml*f.c);doseTxt=`${ml} مل (${mg} ملغ)`;const prod=f.l.replace(/\s*\(.*\)/,'');
+    if(m.sfda&&dr&&a>=24)A+=al('y','النقط للرضع أقل من سنتين','لطفل عمره سنتين أو أكتر، الأنسب الشراب. والجرعة بالنقط محدودة بـ 1.2 مل.');
+    big=`<p>الجرعة</p><div class="ml"><span>${ml}</span> <small>مل</small></div><p>يعني ${mg} ملغ. ${note}</p>${syr(ml)}
+    <div class="rxc"><b>℞ زي ما بيكتبها الطبيب</b><p>${esc(prod)}</p><p class="rxl">${ml} مل بالفم كل ${m.sfda?'4 لـ 6':m.recH} ساعات عند اللزوم للحرارة أو الألم</p><p>حد أقصى ${m.max24} جرعات في 24 ساعة${S.med==='ibu'?'، وبعد الأكل':''}</p></div>`}
    if(doseTxt){S._dose=doseTxt;S._mg=mg;
+    if(fev!=='no'){const sch=[];for(let k=0;k<m.max24&&k*m.recH<24;k++)sch.push(fT(Date.now()+k*m.recH*H));big+=`<p style="margin-top:10px"><b>لو الحمى استمرت، مواعيدها اليوم:</b> ${sch.join(' · ')}</p>`}
     big+=`<ul><li>كل ${m.recH} ساعات عند الحاجة${m.minH<m.recH?`، وأقل فترة ${m.minH} ساعات`:''}.</li><li>حد أقصى ${m.max24} جرعات في 24 ساعة.</li><li>${w>=40?'لا تتعدي جرعة الكبار.':'الجرعة محسوبة بالوزن.'}</li></ul>`}
    else S._dose=null;
   }
@@ -818,10 +919,22 @@ function compute(){
    else if(nx.earliest>now)A+=al('y',`الجرعة الجاية مسموحة الساعة ${fT(nx.earliest)}`,`آخر جرعة ${GN[m.g]} كانت ${fT(nx.last.t)}. ما تديه قبل الموعد. لو لسه في حمى، استعملي الكمادات الفاترة لحدي الموعد.`);
    else A+=al('g','مسموح يدّي جرعة الآن لو لسه في حمى',`آخر جرعة كانت ${fDT(nx.last.t)}. في آخر 24 ساعة اتعطت ${nx.n24} من ${nx.max24}.`);
   }
+  if(m.g==='para'){const L=grp('para');if(L.length){let st=L[L.length-1].t;for(let i=L.length-2;i>=0;i--){if(L[i+1].t-L[i].t<24*H)st=L[i].t;else break}const dd=(Date.now()-st)/(24*H),lim=a<24?3:5;if(dd>=lim)A=al('r',`الباراسيتامول مستمر من ${Math.floor(dd)} أيام`,`ما يتعطى أكتر من ${lim} أيام ${a<24?'للرضع أقل من سنتين':'للأطفال فوق سنتين'} من غير ما تكلمي الطبيب أو الصيدلي.`)+A;else if(dd>=lim-1)A+=al('y',`بعد يوم لازم تراجعي الطبيب`,`الحد ${lim} أيام بدون استشارة.`)}}
   const other=m.g==='para'?nextOf('ibu'):nextOf('para');
   if(other&&Date.now()-other.last.t<8*H)A+=al('b','الطفل أخد خافض تاني قريب',`آخر جرعة ${GN[other.g]} كانت ${fT(other.last.t)}. التبادل بين الخافضين يكون بإرشاد الطبيب، وما تديهم في نفس الوقت.`);
   if(S.med==='ibu'&&S.f.ibuAst)A+=al('y','ربو','لو المسكنات قبل كده زادت عليه الكحة أو ضيق النفس، ما تدي إيبوبروفين.');
   if(S.med==='ibu')A+=al('b','أديه بعد الأكل أو الرضاعة','وخلّيه يشرب سوائل كفاية.');
+ }
+ if(m.k==='ors'){
+  if(!hasAge())big='<p style="font-size:20px">أدخلي عمر الطفل.</p>';
+  else{const amt=a<24?[50,100]:a<120?[100,200]:null,zn=a<6?10:20;S._dose=amt?`محلول جفاف ${amt[0]}–${amt[1]} مل`:'محلول جفاف';
+   big=`<p>بعد كل مرة إسهال</p><div class="ml">${amt?`${amt[0]}–${amt[1]}`:'قد ما يقدر'} <small>${amt?'مل محلول':'يشرب'}</small></div>
+   <ul><li>أديه بالمعلقة أو السرنجة، رشفة صغيرة كل دقيقة أو دقيقتين.</li><li>لو استفرغ، استني 10 دقايق وكمّلي بشويش أكتر.</li><li>استمري في الرضاعة والأكل العادي. ما تديه عصير معلّب ولا مشروبات غازية.</li></ul>
+   <div class="rxc"><b>℞ الزنك (حسب توصية منظمة الصحة العالمية)</b><p class="rxl">${zn} ملغ مرة في اليوم لمدة 10 لـ 14 يوم</p><p>${zn===10?'يعني 2.5 مل من شراب 20 ملغ/5 مل، أو نص حبة 20 ملغ مذوّبة':'يعني 5 مل من شراب 20 ملغ/5 مل، أو حبة 20 ملغ مذوّبة'}، وحتى لو الإسهال وقف.</p></div>`;
+   if(a<6)A+=al('y','الرضيع تحت 6 شهور','الإسهال عنده محتاج طبيب اليوم، وكمّلي الرضاعة والمحلول لحدي ما يشوفه.');
+   const nx=nextOf('ors');if(nx)A+=al('b',`اتعطى محلول ${nx.n24} مرة في آخر 24 ساعة`,'سجّلي كل مرة عشان تعرفي كمية الإسهال وتورّيها للطبيب.')}
+  A+=al('r','امشي الطوارئ لو','ما بلّ الحفاضة 8 ساعات، أو عيونه غارقة، أو خامل، أو ما قادر يشرب، أو في دم في البراز، أو استفراغ مستمر، أو حمى عالية.');
+  A+=al('g','حضّري المحلول صح','الكيس كامل في كمية المويه المكتوبة عليه بالضبط، بمويه نضيفة. والمحلول بيصلح 24 ساعة بس.');
  }
  if(m.k==='feed'){
   if(!hasAge())big='<p style="font-size:20px">أدخلي عمر الطفل كمان.</p>';
@@ -850,18 +963,18 @@ function rxInfo(){
 }
 
 function renderNext(){
- const now=Date.now();const gs=['para','ibu','sim','abx','neb'];let h='';
+ const now=Date.now();const gs=['para','ibu','sim','ors','abx','neb'];let h='';
  gs.forEach(g=>{const nx=nextOf(g);if(!nx)return;
-  if(nx.prn&&now-nx.last.t>30*H)return;if(nx.feed&&now-nx.last.t>24*H)return;
+  if(nx.prn&&now-nx.last.t>30*H)return;if((nx.feed||nx.ors)&&now-nx.last.t>24*H)return;
   if(nx.rx&&nx.days&&now>nx.start+nx.days*24*H)return;
   const due=nx.earliest<=now;const left=nx.earliest-now;
-  const cd=due?(nx.prn?'مسموح الآن':nx.feed?'مع الرضعة':'حان الموعد'):`${Math.floor(left/H)}:${String(Math.floor(left%H/6e4)).padStart(2,'0')}:${String(Math.floor(left%6e4/1e3)).padStart(2,'0')}`;
-  h+=`<div class="nxc ${due?'due':''}"><h3>${GN[g]}</h3><div class="cd">${cd}</div><p>آخر مرة: ${fDT(nx.last.t)} — ${esc(nx.last.txt)}</p><p>${nx.feed?`${nx.n24} من 12 في 24 ساعة`:`الجاية: ${fDT(nx.earliest)}`}${nx.prn?` · ${nx.n24}/${nx.max24} في 24 ساعة`:''}</p>${nx.prn?'<p>بتتعطى بس لو لسه في حمى أو ألم.</p>':''}</div>`});
+  const cd=due?(nx.prn?'مسموح الآن':nx.feed?'مع الرضعة':nx.ors?'بعد كل إسهال':'حان الموعد'):`${Math.floor(left/H)}:${String(Math.floor(left%H/6e4)).padStart(2,'0')}:${String(Math.floor(left%6e4/1e3)).padStart(2,'0')}`;
+  h+=`<div class="nxc ${due?'due':''}"><h3>${GN[g]}</h3><div class="cd">${cd}</div><p>آخر مرة: ${fDT(nx.last.t)} — ${esc(tx(nx.last.txt))}</p><p>${nx.ors?`${nx.n24} مرة في آخر 24 ساعة`:nx.feed?`${nx.n24} من 12 في 24 ساعة`:`الجاية: ${fDT(nx.earliest)}`}${nx.prn?` · ${nx.n24}/${nx.max24} في 24 ساعة`:''}</p>${nx.prn?'<p>بتتعطى بس لو لسه في حمى أو ألم.</p>':''}</div>`});
  $('next').innerHTML=h||'<p class="hint">لسه ما سجّلتي أي جرعة.</p>';
 }
 function renderLog(){
  const L=S.log.filter(e=>e.kid===S.cur).sort((a,b)=>b.t-a.t);
- $('logT').innerHTML=L.length?L.map(e=>`<tr><td>${fDT(e.t)}</td><td>${esc(e.name)}</td><td>${esc(e.txt)}</td><td><button class="x" data-del="${e.id}" type="button">حذف</button></td></tr>`).join(''):'<tr><td colspan="4" class="hint">السجل فاضي.</td></tr>';
+ $('logT').innerHTML=L.length?L.map(e=>`<tr><td>${fDT(e.t)}</td><td>${esc(nm(e))}</td><td>${esc(tx(e.txt))}</td><td><button class="x" data-del="${e.id}" type="button">حذف</button></td></tr>`).join(''):'<tr><td colspan="4" class="hint">السجل فاضي.</td></tr>';
 }
 function all(){compute();renderNext();renderLog();triage();kidsBar();save()}
 
@@ -891,7 +1004,7 @@ function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)(
 function fire(txt){const el=$('toast');el.textContent=txt+'  (اضغطي للإخفاء)';el.style.display='block';beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
  try{if(window.Notification&&Notification.permission==='granted'){const o={body:txt,icon:'icon-192.png',badge:'icon-192.png',tag:'dose',renotify:true,vibrate:[300,150,300]};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('رفيقتك',o));else new Notification('رفيقتك',o)}}catch(e){}}
 function checkAlarms(){const now=Date.now();S.kids.forEach(k=>['para','ibu','abx','neb'].forEach(g=>{const nx=nextOf(g,now,k.id);if(!nx)return;const at=nx.earliest;if(at>now||now-at>10*6e4)return;const key=k.id+g+at;const who=(S.kf[k.id]||{}).kidName;if(S.fired.includes(key))return;S.fired.push(key);S.fired=S.fired.slice(-40);save();
- fire((who?who+': ':'')+(nx.prn?`ممكن تدي ${GN[g]} الآن لو لسه في حمى. قيسي الحرارة أولاً.`:`حان موعد ${GN[g]}: ${nx.last.txt}`));renderNext()}))}
+ fire((who?who+': ':'')+(nx.prn?`ممكن تدي ${GN[g]} الآن لو لسه في حمى. قيسي الحرارة أولاً.`:`حان موعد ${GN[g]}: ${tx(nx.last.txt)}`));renderNext()}))}
 
 function tick(){const d=new Date();$('clk').textContent=fT(d);$('clkd').textContent=fD(d);renderNext();checkAlarms();liveW()}
 
@@ -902,6 +1015,8 @@ document.addEventListener('input',onIn);document.addEventListener('change',onIn)
 $('sx').addEventListener('change',e=>{const k=e.target.dataset.sx;if(!k)return;S.sx[k]=e.target.checked;triage();save()});
 $('tri').addEventListener('click',e=>{const k=e.target.dataset.go;if(!k)return;readF();S.med=k;delete S.f.form;tiles();formBox();readF();all();$('tiles').scrollIntoView({behavior:'smooth',block:'center'})});
 $('logBtn').addEventListener('click',()=>logDose(false));
+document.querySelectorAll('.stp').forEach(b=>b.addEventListener('click',()=>{const v=Math.max(2,r1((parseFloat($('wt').value)||0)+(+b.dataset.d)));$('wt').value=v;readF();all()}));
+$('estW').addEventListener('click',()=>{if(!hasAge()){$('estW').textContent='أدخلي العمر أول';return}const a=ageM(),y=a/12;const e=a<12?a/2+4:y<6?2*y+8:Math.min(60,3*y+7);$('wt').value=r1(e);readF();all();$('alerts').insertAdjacentHTML('afterbegin',al('y','ده وزن تقريبي من العمر','الحساب بالوزن الحقيقي أدق. لو تقدري، وزّني الطفل وعدّلي الرقم.'))});
 $('nowBtn').addEventListener('click',setNow);
 $('logMsg').addEventListener('click',e=>{if(e.target.id==='forceBtn')logDose(true)});
 $('logT').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;S.log=S.log.filter(x=>x.id!==id);all()});
@@ -1064,7 +1179,7 @@ function report(){const L=[],now=new Date();L.push('ملخص صحي من صفح�
  if($('shKid').checked){const f=S.f,a=ageM();L.push('— الطفل —','الاسم: '+(f.kidName||'—'),'العمر: '+(hasAge()?(Math.floor(a/12)+' سنة و'+(a%12)+' شهر'):'—'),'الوزن: '+(f.wt?f.wt+' كجم':'—'));
   if(f.temp)L.push('آخر حرارة مسجلة: '+f.temp+' °م');
   const days=+$('shDays').value,lg=S.log.filter(e=>e.kid===S.cur&&e.t>Date.now()-days*24*H).sort((a,b)=>a.t-b.t);
-  L.push('الجرعات في آخر '+days+' أيام: '+(lg.length?'':'لا يوجد'));lg.forEach(e=>L.push('  • '+fDT(e.t)+' — '+e.name+' — '+e.txt));
+  L.push('الجرعات في آخر '+days+' أيام: '+(lg.length?'':'لا يوجد'));lg.forEach(e=>L.push('  • '+fDT(e.t)+' — '+nm(e)+' — '+tx(e.txt)));
   if($('shSx').checked){const sx=SX.flatMap(g=>g.it.filter(i=>S.sx[i[0]]).map(i=>i[1]));if(sx.length)L.push('أعراض الطفل: '+sx.join('، '))}L.push('')}
  if($('shPreg').checked&&S._ga!=null){const g=S._ga;L.push('— الحمل —','عمر الحمل: '+Math.floor(g/7)+' أسبوع و'+(g%7)+' يوم');const t=$('pRes').querySelector('.kv b');if(t)L.push('موعد الولادة المتوقع: '+t.textContent);
   if(S.w.pW0&&S.w.pWn)L.push('الوزن قبل الحمل: '+S.w.pW0+' كجم، والآن: '+S.w.pWn+' كجم');
@@ -1098,6 +1213,20 @@ async function initSync(){try{if(!window.claude||!claude.use)return;const db=awa
   ()=>{clearTimeout(tm);syncMsg('البيانات محفوظة في الجهاز ده','الحفظ في الحساب ما متاح هسي.')})}catch(e){}}
 
 
+$('langBtn').addEventListener('click',e=>{e.preventDefault();location.href=$('langBtn').getAttribute('href')+location.hash});
+// ===== interaction & motion =====
+{const art=document.querySelector('.heroart'),NS='http://www.w3.org/2000/svg',C=['#fff','#ffc94a','#ffb3c7','#9be0ff'];
+ art.addEventListener('click',()=>{art.classList.remove('joy');void art.getBoundingClientRect();art.classList.add('joy');setTimeout(()=>art.classList.remove('joy'),950);
+  const g=document.createElementNS(NS,'g');g.setAttribute('transform','translate(184 240)');
+  for(let i=0;i<10;i++){const p=document.createElementNS(NS,'path'),a=Math.PI*2*i/10+Math.random()*.4,d=60+Math.random()*50;
+   p.setAttribute('d','M0 4c-4-7-14-4-12 4 1 4 12 10 12 10s11-6 12-10c2-8-8-11-12-4z');p.setAttribute('fill',C[i%4]);p.setAttribute('class','burst');
+   p.style.setProperty('--x',Math.cos(a)*d+'px');p.style.setProperty('--y',Math.sin(a)*d-30+'px');p.style.setProperty('--r',(Math.random()*60-30)+'deg');p.style.animationDelay=(i*25)+'ms';g.appendChild(p)}
+  art.appendChild(g);setTimeout(()=>g.remove(),1500);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}});
+ const els=document.querySelectorAll('.hc,.card,.gcard,.lst li,.tl,.homeg+p');let n=0;
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -30px 0px'});
+  els.forEach(el=>{if(el.closest('#tri,#gtri,#wtri,#alerts'))return;el.classList.add('rv');el.style.transitionDelay=((n++%5)*70)+'ms';io.observe(el)});
+  document.querySelectorAll('.tabs a').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.tab.on .rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),60)))}
+ let lastD='';setInterval(()=>{if(S._dose&&S._dose!==lastD){lastD=S._dose;const b=$('big');b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}},400)}
 // ===== install hint =====
 {const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/i.test(ua);
  const st=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone}catch(e){return false}})();
