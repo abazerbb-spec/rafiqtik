@@ -571,8 +571,8 @@ th{font-size:14px;color:var(--mute)}
  <h2>الأدوية في الحمل والرضاعة</h2>
  <div class="two">
   <div class="card"><ul class="lst ok">
-   <li><span>✓</span><div><b>الباراسيتامول (بنادول، أدول)</b> هو الخيار الأول للألم والحرارة في الحمل. خديه بأقل جرعة ولأقصر مدة. الحد الأقصى 4 غرام في اليوم، يعني 8 حبات 500 ملغ، وكل 4 لـ 6 ساعات. والحرارة نفسها مضرة في الحمل، فما تهمليها.</div></li>
-   <li><span>✓</span><div><b>حمض الفوليك 400 ميكروغرام يومياً</b> من قبل الحمل لحدي الأسبوع 12، إلا لو الطبيبة وصفت جرعة أعلى.</div></li>
+   <li><span>✓</span><div><b>الباراسيتامول (بنادول، أدول)</b> هو الخيار الأول للألم والحرارة في الحمل. خديه بأقل جرعة ولأقصر مدة، والتزمي بالجرعة المكتوبة في النشرة. والحرارة نفسها مضرة في الحمل، فما تهمليها.</div></li>
+   <li><span>✓</span><div><b>حمض الفوليك</b> من قبل الحمل ولحدي نهاية الشهور التلاتة الأولى، بالجرعة اللي بتحددها الطبيبة.</div></li>
    <li><span>✓</span><div><b>الرضاعة:</b> الباراسيتامول والإيبوبروفين بالجرعات العادية مناسبين لأغلب الأمهات المرضعات.</div></li>
   </ul></div>
   <div class="card"><ul class="lst">
@@ -716,7 +716,7 @@ footer a{color:var(--sun)}
 </style>
 <footer><div class="wrap">
  <p style="font-size:18px"><b>إعداد وتطوير: د. إلهام عبد المعز</b></p>
- <p><b>تنبيه مهم:</b> الحاسبة دي أداة مساعدة للأم وما بتغني عن الطبيب أو الصيدلي. جرعة الباراسيتامول ماشية على جدول الأوزان في حاسبة الهيئة العامة للغذاء والدواء السعودية: كل 4 لـ 6 ساعات، وحد أقصى 5 جرعات في اليوم، وما يتعطى أكتر من 3 أيام للرضع أقل من سنتين أو 5 أيام للأكبر من غير استشارة. إيبوبروفين 10 ملغ لكل كجم، كل 6 لـ 8 ساعات، وحد أقصى 3 جرعات في اليوم، ومن عمر 6 شهور. لو نشرة علبتك أو وصفة الطبيب فيها جرعة مختلفة، اتبعي النشرة أو الطبيب. المضاد الحيوي وجلسات البخار بتمشي على الوصفة بس.</p>
+ <p><b>تنبيه مهم:</b> الحاسبة دي أداة مساعدة للأم وما بتغني عن الطبيب أو الصيدلي. جرعة الباراسيتامول ماشية على جدول الأوزان في حاسبة الهيئة العامة للغذاء والدواء السعودية: كل 4 لـ 6 ساعات، وحد أقصى 5 جرعات في اليوم، وما يتعطى أكتر من 3 أيام للرضع أقل من سنتين أو 5 أيام للأكبر من غير استشارة. باقي الأدوية جرعتها حسب نشرة العبوة المعتمدة أو وصفة الطبيب، لحدي ما تتراجع على المصادر الرسمية. لو نشرة علبتك أو وصفة الطبيب فيها جرعة مختلفة، اتبعي النشرة أو الطبيب. المضاد الحيوي وجلسات البخار بتمشي على الوصفة بس.</p>
  <p>المراجع: <a href="https://sfda.gov.sa/ar/calculators/paracetamol-calculator">حاسبة الباراسيتامول - الهيئة العامة للغذاء والدواء</a> · <a href="https://www.nhs.uk/medicines/paracetamol-for-children/how-and-when-to-give-paracetamol-for-children/">NHS باراسيتامول</a> · <a href="https://www.nhs.uk/medicines/ibuprofen-for-children-old/">NHS إيبوبروفين</a> · <a href="https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx">AAP</a> · <a href="https://medlineplus.gov/ency/patientinstructions/000319.htm">MedlinePlus الحمى</a> · <a href="https://www.rch.org.au/kidsinfo/fact_sheets/fever_in_children/">RCH Melbourne</a></p>
 </div></footer>
 </main>
@@ -763,12 +763,12 @@ const ic={
 const M={
  para:{n:'باراسيتامول شراب أو نقط',s:'خافض حرارة ومسكّن',ic:'th',g:'para',k:'prn',mgLo:10,mgkg:15,max1:1000,minH:4,recH:6,max24:5,minAge:3,sfda:1,
   f:[{id:'p120',l:'شراب 120 ملغ / 5 مل (مثل بنادول بيبي، أدول 120)',c:24},{id:'p125',l:'شراب 125 ملغ / 5 مل',c:25},{id:'p160',l:'شراب 160 ملغ / 5 مل',c:32},{id:'p250',l:'شراب 250 ملغ / 5 مل (مثل بنادول 6+، أدول 250)',c:50},{id:'p100d',l:'نقط 100 ملغ / 1 مل للرضع أقل من سنتين (مثل أدول نقط، بنادول نقط)',c:100}]},
- ibu:{n:'إيبوبروفين شراب',s:'خافض ومضاد التهاب (بروفين، نوروفين)',ic:'bo',g:'ibu',k:'prn',mgLo:5,mgkg:10,max1:400,minH:6,recH:8,max24:3,minAge:6,
+ ibu:{n:'إيبوبروفين شراب',s:'بروفين، نوروفين: الجرعة حسب النشرة',nocalc:1,ic:'bo',g:'ibu',k:'prn',mgLo:5,mgkg:10,max1:400,minH:6,recH:8,max24:3,minAge:6,
   f:[{id:'i100',l:'شراب 100 ملغ / 5 مل (مثل بروفين، نوروفين للأطفال)',c:20},{id:'i200',l:'شراب 200 ملغ / 5 مل (تركيز مضاعف)',c:40},{id:'i50d',l:'نقط 50 ملغ / 1.25 مل',c:40}]},
- supp:{n:'تحاميل باراسيتامول',s:'خافض حرارة من الشرج',ic:'su',g:'para',k:'prn',mgkg:15,max1:1000,minH:4,recH:6,max24:5,minAge:3,sfda:1,st:[60,80,100,125,150,200,250,300,500]},
- sim:{n:'نقط المغص والغازات',s:'سيميثيكون (مثل مايليكون، إنفاكول)',ic:'tu',g:'sim',k:'feed',max24:12,
+ supp:{n:'تحاميل باراسيتامول',s:'الجرعة حسب النشرة',nocalc:1,ic:'su',g:'para',k:'prn',mgkg:15,max1:1000,minH:4,recH:6,max24:5,minAge:3,sfda:1,st:[60,80,100,125,150,200,250,300,500]},
+ sim:{n:'نقط المغص والغازات',s:'سيميثيكون: الجرعة حسب النشرة',nocalc:1,ic:'tu',g:'sim',k:'feed',max24:12,
   f:[{id:'s20',l:'20 ملغ في كل 0.3 مل (مثل مايليكون)',c:20/0.3},{id:'s40',l:'40 ملغ في كل 1 مل (مثل إنفاكول)',c:40}]},
- ors:{n:'إسهال وجفاف',s:'محلول الجفاف والزنك',ic:'or',g:'ors',k:'ors'},
+ ors:{n:'إسهال وجفاف',s:'محلول الجفاف: حسب الكيس أو الطبيب',nocalc:1,ic:'or',g:'ors',k:'ors'},
  abx:{n:'مضاد حيوي',s:'حسب وصفة الطبيب فقط',ic:'pi',g:'abx',k:'rx'},
  neb:{n:'جلسة بخار',s:'حسب وصفة الطبيب فقط',ic:'ma',g:'neb',k:'rx'}
 };
@@ -827,8 +827,8 @@ function tiles(){$('tiles').innerHTML=Object.entries(M).map(([k,m])=>`<button ty
 
 function formBox(){
  const m=M[S.med];let h='';
- if(m.f)h=`<div style="margin-top:16px"><label for="form">التركيز المكتوب على العلبة</label><select class="in" id="form">${m.f.map(o=>`<option value="${o.id}">${o.l}</option>`).join('')}</select><p class="hint">التركيز مكتوب على العلبة بالملغ لكل مل. اتأكدي إنه نفس اللي اخترتيه.</p></div>`;
- if(m.st)h=`<div style="margin-top:16px"><label for="form">تركيز التحميلة اللي عندك</label><select class="in" id="form"><option value="">— اختاري —</option>${m.st.map(s=>`<option value="${s}">${s} ملغ</option>`).join('')}</select><p class="hint">ما تقطعي التحميلة إلا لو قال ليك الصيدلي.</p></div>`;
+ if(m.nocalc){}else if(m.f)h=`<div style="margin-top:16px"><label for="form">التركيز المكتوب على العلبة</label><select class="in" id="form">${m.f.map(o=>`<option value="${o.id}">${o.l}</option>`).join('')}</select><p class="hint">التركيز مكتوب على العلبة بالملغ لكل مل. اتأكدي إنه نفس اللي اخترتيه.</p></div>`;
+ if(m.st&&!m.nocalc)h=`<div style="margin-top:16px"><label for="form">تركيز التحميلة اللي عندك</label><select class="in" id="form"><option value="">— اختاري —</option>${m.st.map(s=>`<option value="${s}">${s} ملغ</option>`).join('')}</select><p class="hint">ما تقطعي التحميلة إلا لو قال ليك الصيدلي.</p></div>`;
  if(S.med==='ibu')h+=`<div style="margin-top:12px"><p style="font-weight:700;margin:0">هل عند الطفل أي من دي؟</p>
   <label class="chk"><input type="checkbox" id="ibuDeh"> استفراغ أو إسهال أو ما بيشرب كويس (جفاف)</label>
   <label class="chk"><input type="checkbox" id="ibuPox"> جديري مائي (عنقز)</label>
@@ -855,7 +855,8 @@ function grp(g,kid=S.cur){return S.log.filter(e=>e.g===g&&e.kid===kid).sort((a,b
 function nextOf(g,now=Date.now(),kid=S.cur){
  const L=grp(g,kid);if(!L.length)return null;const last=L[L.length-1];
  const med=M[last.k];
- if(g==='para'||g==='ibu'){const m=g==='para'?M.para:M.ibu;
+ if(g==='ibu'||g==='sim'||g==='ors'){const d24=L.filter(e=>e.t>now-24*H);return {g,last,earliest:now,n24:d24.length,info:true}}
+ if(g==='para'){const m=M.para;
   const d24=L.filter(e=>e.t>now-24*H);let earliest=last.t+m.minH*H;let full=false;
   if(d24.length>=m.max24){full=true;earliest=Math.max(earliest,d24[d24.length-m.max24].t+24*H)}
   return {g,last,earliest,rec:Math.max(earliest,last.t+m.recH*H),n24:d24.length,max24:m.max24,full,prn:true}}
@@ -882,6 +883,13 @@ function compute(){
   if(t!=null&&t<35)A+=al('r','حرارة منخفضة جداً','حرارة أقل من 35 علامة خطر، خصوصاً للرضع. امشي الطوارئ ودفّي الطفل.');
   if(t!=null&&t>=37.5&&t<38&&fev==='yes')A+=al('b','الحرارة دي لسه ما وصلت حمى','الحمى تبدأ من 38. الخافض بيتعطى لو الطفل متضايق، مش عشان الرقم بس.');
  }
+ if(m.nocalc){S._dose='جرعة حسب النشرة';
+  big=`<h3>${m.n}</h3><p style="font-size:19px;font-weight:700">الجرعة حسب نشرة العبوة المعتمدة أو وصفة الطبيب أو الصيدلي.</p><p>حساب الجرعة لهذا الدواء متوقف مؤقتاً لحدي ما يتراجع على المصادر الرسمية. ما بنكتب رقم ما اتأكدنا منه.</p><ul><li>استعملي أداة القياس اللي جاية مع العبوة، وما تستعملي معلقة الأكل.</li><li>تقدري تسجّلي إنك أديتي الجرعة عشان تعرفي متى أديتيها.</li></ul>`;
+  if(S.med==='ibu'){if(hasAge()&&a<6)A+=al('r','الإيبوبروفين تحت 6 شهور','ما يتعطى إلا بإرشاد الطبيب.');if(S.f.ibuDeh)A+=al('r','ما تدي إيبوبروفين مع الجفاف','مع الاستفراغ أو الإسهال أو قلة الشرب ممكن يضر الكلى. استشيري الطبيب.');if(S.f.ibuPox)A+=al('r','ما تدي إيبوبروفين مع الجديري المائي','استشيري الطبيب.');if(S.f.ibuAst)A+=al('y','ربو','لو المسكنات زادت عليه الكحة أو ضيق النفس قبل كده، ما تديه إيبوبروفين.')}
+  if(S.med==='supp')A+=al('y','التحاميل باراسيتامول','لو أديتيه شراب أو نقط باراسيتامول، ما تدي تحميلة فوقه. الحاسبة بتعدهم مع بعض.');
+  if(m.k==='ors'){if(hasAge()&&a<6)A+=al('y','الرضيع تحت 6 شهور','الإسهال عنده محتاج طبيب اليوم، وكمّلي الرضاعة.');A+=al('r','امشي الطوارئ لو','ما بلّ الحفاضة 8 ساعات، أو عيونه غارقة، أو خامل، أو ما قادر يشرب، أو في دم في البراز، أو استفراغ مستمر، أو حمى عالية.')+al('g','حضّري المحلول صح','حسب التعليمات المكتوبة على الكيس بالضبط، بمويه نضيفة.')}
+  if(m.k==='feed')A+=al('y','متى يكون المغص طوارئ؟','بكاء ما بيهدى أبداً، أو استفراغ أخضر، أو دم في البراز، أو بطن منفوخ وقاسي، أو حمى مع المغص: امشي الطبيب فوراً.');
+  $('big').innerHTML=big;$('alerts').innerHTML=A;return}
  if(!w||w<2){$('big').innerHTML='<p style="font-size:20px">أدخلي وزن الطفل عشان نحسب الجرعة.</p>';$('alerts').innerHTML=A+(m.k==='rx'?rxInfo():'');return}
  if(w>80){$('big').innerHTML='<p>الوزن ده كبير. اتأكدي إنه بالكيلو.</p>';$('alerts').innerHTML=A;return}
  if(m.k==='prn'){
@@ -965,11 +973,11 @@ function rxInfo(){
 function renderNext(){
  const now=Date.now();const gs=['para','ibu','sim','ors','abx','neb'];let h='';
  gs.forEach(g=>{const nx=nextOf(g);if(!nx)return;
-  if(nx.prn&&now-nx.last.t>30*H)return;if((nx.feed||nx.ors)&&now-nx.last.t>24*H)return;
+  if(nx.prn&&now-nx.last.t>30*H)return;if((nx.feed||nx.ors||nx.info)&&now-nx.last.t>24*H)return;
   if(nx.rx&&nx.days&&now>nx.start+nx.days*24*H)return;
   const due=nx.earliest<=now;const left=nx.earliest-now;
-  const cd=due?(nx.prn?'مسموح الآن':nx.feed?'مع الرضعة':nx.ors?'بعد كل إسهال':'حان الموعد'):`${Math.floor(left/H)}:${String(Math.floor(left%H/6e4)).padStart(2,'0')}:${String(Math.floor(left%6e4/1e3)).padStart(2,'0')}`;
-  h+=`<div class="nxc ${due?'due':''}"><h3>${GN[g]}</h3><div class="cd">${cd}</div><p>آخر مرة: ${fDT(nx.last.t)} — ${esc(tx(nx.last.txt))}</p><p>${nx.ors?`${nx.n24} مرة في آخر 24 ساعة`:nx.feed?`${nx.n24} من 12 في 24 ساعة`:`الجاية: ${fDT(nx.earliest)}`}${nx.prn?` · ${nx.n24}/${nx.max24} في 24 ساعة`:''}</p>${nx.prn?'<p>بتتعطى بس لو لسه في حمى أو ألم.</p>':''}</div>`});
+  const cd=due?(nx.prn?'مسموح الآن':nx.info?'حسب النشرة':nx.feed?'مع الرضعة':nx.ors?'بعد كل إسهال':'حان الموعد'):`${Math.floor(left/H)}:${String(Math.floor(left%H/6e4)).padStart(2,'0')}:${String(Math.floor(left%6e4/1e3)).padStart(2,'0')}`;
+  h+=`<div class="nxc ${due?'due':''}"><h3>${GN[g]}</h3><div class="cd">${cd}</div><p>آخر مرة: ${fDT(nx.last.t)} — ${esc(tx(nx.last.txt))}</p><p>${(nx.ors||nx.info)?`${nx.n24} مرة في آخر 24 ساعة`:nx.feed?`${nx.n24} من 12 في 24 ساعة`:`الجاية: ${fDT(nx.earliest)}`}${nx.prn?` · ${nx.n24}/${nx.max24} في 24 ساعة`:''}</p>${nx.prn?'<p>بتتعطى بس لو لسه في حمى أو ألم.</p>':''}</div>`});
  $('next').innerHTML=h||'<p class="hint">لسه ما سجّلتي أي جرعة.</p>';
 }
 function renderLog(){
@@ -993,7 +1001,7 @@ function logDose(force){
  if(S.med==='neb'){e.every=+S.f.nebEvery||6}
  S.log.push(e);
  let msg=al('g','اتسجّلت ✓',`${esc(e.name)} — ${esc(e.txt)} الساعة ${fT(t)}.`);
- if(force&&m.k==='prn'){const nx=nextOf(m.g);const lim=m.g==='para'?4:3;const dd=S.log.filter(x=>x.g===m.g&&x.kid===S.cur&&x.t>t-24*H);
+ if(force&&m.k==='prn'){const nx=nextOf(m.g);const lim=m.g==='para'?5:3;const dd=S.log.filter(x=>x.g===m.g&&x.kid===S.cur&&x.t>t-24*H);
   if(dd.length>lim||dd.some(x=>x!==e&&Math.abs(x.t-t)<(m.minH-1)*H)&&m.g==='para')msg=al('r','احتمال جرعة زائدة','اتصلي بالطوارئ أو مركز السموم الآن حتى لو الطفل كويس. أعراض الزيادة بتتأخر. خدي العلبة معاكي.')+msg}
  $('logMsg').innerHTML=msg;pending=false;all();
 }
@@ -1003,7 +1011,7 @@ let ac=null;
 function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.22)})}catch(e){}}
 function fire(txt){const el=$('toast');el.textContent=txt+'  (اضغطي للإخفاء)';el.style.display='block';beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
  try{if(window.Notification&&Notification.permission==='granted'){const o={body:txt,icon:'icon-192.png',badge:'icon-192.png',tag:'dose',renotify:true,vibrate:[300,150,300]};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('رفيقتك',o));else new Notification('رفيقتك',o)}}catch(e){}}
-function checkAlarms(){const now=Date.now();S.kids.forEach(k=>['para','ibu','abx','neb'].forEach(g=>{const nx=nextOf(g,now,k.id);if(!nx)return;const at=nx.earliest;if(at>now||now-at>10*6e4)return;const key=k.id+g+at;const who=(S.kf[k.id]||{}).kidName;if(S.fired.includes(key))return;S.fired.push(key);S.fired=S.fired.slice(-40);save();
+function checkAlarms(){const now=Date.now();S.kids.forEach(k=>['para','abx','neb'].forEach(g=>{const nx=nextOf(g,now,k.id);if(!nx)return;const at=nx.earliest;if(at>now||now-at>10*6e4)return;const key=k.id+g+at;const who=(S.kf[k.id]||{}).kidName;if(S.fired.includes(key))return;S.fired.push(key);S.fired=S.fired.slice(-40);save();
  fire((who?who+': ':'')+(nx.prn?`ممكن تدي ${GN[g]} الآن لو لسه في حمى. قيسي الحرارة أولاً.`:`حان موعد ${GN[g]}: ${tx(nx.last.txt)}`));renderNext()}))}
 
 function tick(){const d=new Date();$('clk').textContent=fT(d);$('clkd').textContent=fD(d);renderNext();checkAlarms();liveW()}

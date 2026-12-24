@@ -571,8 +571,8 @@ th{font-size:14px;color:var(--mute)}
  <h2>Medicines in pregnancy and breastfeeding</h2>
  <div class="two">
   <div class="card"><ul class="lst ok">
-   <li><span>✓</span><div><b>Paracetamol (Panadol, Adol)</b> is the first choice for pain and fever in pregnancy. Take the lowest dose for the shortest time. The maximum is 4 grams a day, that is 8 tablets of 500 mg, every 4 to 6 hours. Fever itself is harmful in pregnancy, so do not ignore it.</div></li>
-   <li><span>✓</span><div><b>Folic acid 400 micrograms daily</b> from before pregnancy until week 12, unless your doctor prescribed a higher dose.</div></li>
+   <li><span>✓</span><div><b>Paracetamol (Panadol, Adol)</b> is the first choice for pain and fever in pregnancy. Take the lowest dose for the shortest time, and stick to the dose on the leaflet. Fever itself is harmful in pregnancy, so do not ignore it.</div></li>
+   <li><span>✓</span><div><b>Folic acid</b> from before pregnancy until the end of the first trimester, at the dose your doctor sets.</div></li>
    <li><span>✓</span><div><b>Breastfeeding:</b> Paracetamol and ibuprofen at normal doses are suitable for most breastfeeding mothers.</div></li>
   </ul></div>
   <div class="card"><ul class="lst">
@@ -716,7 +716,7 @@ footer a{color:var(--sun)}
 </style>
 <footer><div class="wrap">
  <p style="font-size:18px"><b>Prepared and developed by: Dr. Elham Abdelmoez</b></p>
- <p><b>Important note:</b> This calculator is a helper for mothers and does not replace a doctor or pharmacist. Paracetamol doses follow the weight table of the Saudi Food and Drug Authority calculator: every 4 to 6 hours, maximum 5 doses a day, and not for more than 3 days for babies under 2 or 5 days for older children without advice. Ibuprofen 10 mg per kg, every 6 to 8 hours, maximum 3 doses a day, from 6 months of age. If your leaflet or the doctor’s prescription gives a different dose, follow the leaflet or the doctor. Antibiotics and nebuliser sessions follow the prescription only.</p>
+ <p><b>Important note:</b> This calculator is a helper for mothers and does not replace a doctor or pharmacist. Paracetamol doses follow the weight table of the Saudi Food and Drug Authority calculator: every 4 to 6 hours, maximum 5 doses a day, and not for more than 3 days for babies under 2 or 5 days for older children without advice. Other medicines are dosed by the approved product leaflet or a doctor’s prescription until they are checked against official sources. If your leaflet or doctor gives a different dose, follow the leaflet or the doctor. Antibiotics and nebuliser sessions follow the prescription only.</p>
  <p>References: <a href="https://sfda.gov.sa/ar/calculators/paracetamol-calculator">Paracetamol calculator - Saudi FDA</a> · <a href="https://www.nhs.uk/medicines/paracetamol-for-children/how-and-when-to-give-paracetamol-for-children/">NHS Paracetamol</a> · <a href="https://www.nhs.uk/medicines/ibuprofen-for-children-old/">NHS Ibuprofen</a> · <a href="https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx">AAP</a> · <a href="https://medlineplus.gov/ency/patientinstructions/000319.htm">MedlinePlus Fever</a> · <a href="https://www.rch.org.au/kidsinfo/fact_sheets/fever_in_children/">RCH Melbourne</a></p>
 </div></footer>
 </main>
@@ -763,12 +763,12 @@ const ic={
 const M={
  para:{n:'Paracetamol syrup or drops',s:'Fever and pain reliever',ic:'th',g:'para',k:'prn',mgLo:10,mgkg:15,max1:1000,minH:4,recH:6,max24:5,minAge:3,sfda:1,
   f:[{id:'p120',l:'Syrup 120 mg / 5 mL (e.g. Panadol Baby, Adol 120)',c:24},{id:'p125',l:'Syrup 125 mg / 5 mL',c:25},{id:'p160',l:'Syrup 160 mg / 5 mL',c:32},{id:'p250',l:'Syrup 250 mg / 5 mL (e.g. Panadol 6+, Adol 250)',c:50},{id:'p100d',l:'Drops 100 mg / 1 mL for babies under 2 (e.g. Adol drops, Panadol drops)',c:100}]},
- ibu:{n:'Ibuprofen syrup',s:'Fever reducer and anti-inflammatory (Brufen, Nurofen)',ic:'bo',g:'ibu',k:'prn',mgLo:5,mgkg:10,max1:400,minH:6,recH:8,max24:3,minAge:6,
+ ibu:{n:'Ibuprofen syrup',s:'Brufen, Nurofen: dose as per leaflet',nocalc:1,ic:'bo',g:'ibu',k:'prn',mgLo:5,mgkg:10,max1:400,minH:6,recH:8,max24:3,minAge:6,
   f:[{id:'i100',l:'Syrup 100 mg / 5 mL (e.g. Brufen, Nurofen for children)',c:20},{id:'i200',l:'Syrup 200 mg / 5 mL (double strength)',c:40},{id:'i50d',l:'Drops 50 mg / 1.25 mL',c:40}]},
- supp:{n:'Paracetamol suppositories',s:'Rectal fever reducer',ic:'su',g:'para',k:'prn',mgkg:15,max1:1000,minH:4,recH:6,max24:5,minAge:3,sfda:1,st:[60,80,100,125,150,200,250,300,500]},
- sim:{n:'Colic and wind drops',s:'Simethicone (e.g. Mylicon, Infacol)',ic:'tu',g:'sim',k:'feed',max24:12,
+ supp:{n:'Paracetamol suppositories',s:'Dose as per leaflet',nocalc:1,ic:'su',g:'para',k:'prn',mgkg:15,max1:1000,minH:4,recH:6,max24:5,minAge:3,sfda:1,st:[60,80,100,125,150,200,250,300,500]},
+ sim:{n:'Colic and wind drops',s:'Simethicone: dose as per leaflet',nocalc:1,ic:'tu',g:'sim',k:'feed',max24:12,
   f:[{id:'s20',l:'20 mg per 0.3 mL (e.g. Mylicon)',c:20/0.3},{id:'s40',l:'40 mg per 1 mL (e.g. Infacol)',c:40}]},
- ors:{n:'Diarrhoea and dehydration',s:'Oral rehydration solution and zinc',ic:'or',g:'ors',k:'ors'},
+ ors:{n:'Diarrhoea and dehydration',s:'Rehydration solution: as per sachet or doctor',nocalc:1,ic:'or',g:'ors',k:'ors'},
  abx:{n:'Antibiotic',s:'Doctor’s prescription only',ic:'pi',g:'abx',k:'rx'},
  neb:{n:'Nebuliser session',s:'Doctor’s prescription only',ic:'ma',g:'neb',k:'rx'}
 };
@@ -827,8 +827,8 @@ function tiles(){$('tiles').innerHTML=Object.entries(M).map(([k,m])=>`<button ty
 
 function formBox(){
  const m=M[S.med];let h='';
- if(m.f)h=`<div style="margin-top:16px"><label for="form">Strength written on the bottle</label><select class="in" id="form">${m.f.map(o=>`<option value="${o.id}">${o.l}</option>`).join('')}</select><p class="hint">The strength is written on the bottle in mg per mL. Make sure it matches what you chose.</p></div>`;
- if(m.st)h=`<div style="margin-top:16px"><label for="form">Strength of your suppository</label><select class="in" id="form"><option value="">— Choose —</option>${m.st.map(s=>`<option value="${s}">${s} mg</option>`).join('')}</select><p class="hint">Do not cut the suppository unless the pharmacist tells you to.</p></div>`;
+ if(m.nocalc){}else if(m.f)h=`<div style="margin-top:16px"><label for="form">Strength written on the bottle</label><select class="in" id="form">${m.f.map(o=>`<option value="${o.id}">${o.l}</option>`).join('')}</select><p class="hint">The strength is written on the bottle in mg per mL. Make sure it matches what you chose.</p></div>`;
+ if(m.st&&!m.nocalc)h=`<div style="margin-top:16px"><label for="form">Strength of your suppository</label><select class="in" id="form"><option value="">— Choose —</option>${m.st.map(s=>`<option value="${s}">${s} mg</option>`).join('')}</select><p class="hint">Do not cut the suppository unless the pharmacist tells you to.</p></div>`;
  if(S.med==='ibu')h+=`<div style="margin-top:12px"><p style="font-weight:700;margin:0">Does the child have any of these?</p>
   <label class="chk"><input type="checkbox" id="ibuDeh"> Vomiting, diarrhoea or not drinking well (dehydration)</label>
   <label class="chk"><input type="checkbox" id="ibuPox"> Chickenpox</label>
@@ -855,7 +855,8 @@ function grp(g,kid=S.cur){return S.log.filter(e=>e.g===g&&e.kid===kid).sort((a,b
 function nextOf(g,now=Date.now(),kid=S.cur){
  const L=grp(g,kid);if(!L.length)return null;const last=L[L.length-1];
  const med=M[last.k];
- if(g==='para'||g==='ibu'){const m=g==='para'?M.para:M.ibu;
+ if(g==='ibu'||g==='sim'||g==='ors'){const d24=L.filter(e=>e.t>now-24*H);return {g,last,earliest:now,n24:d24.length,info:true}}
+ if(g==='para'){const m=M.para;
   const d24=L.filter(e=>e.t>now-24*H);let earliest=last.t+m.minH*H;let full=false;
   if(d24.length>=m.max24){full=true;earliest=Math.max(earliest,d24[d24.length-m.max24].t+24*H)}
   return {g,last,earliest,rec:Math.max(earliest,last.t+m.recH*H),n24:d24.length,max24:m.max24,full,prn:true}}
@@ -882,6 +883,13 @@ function compute(){
   if(t!=null&&t<35)A+=al('r','Very low temperature','A temperature below 35 is a danger sign, especially for babies. Go to the emergency room and keep the child warm.');
   if(t!=null&&t>=37.5&&t<38&&fev==='yes')A+=al('b','This is not a fever yet','Fever starts at 38. A fever reducer is given if the child is uncomfortable, not just because of the number.');
  }
+ if(m.nocalc){S._dose='dose as per leaflet';
+  big=`<h3>${m.n}</h3><p style="font-size:19px;font-weight:700">Give the dose on the approved product leaflet or as prescribed by your doctor or pharmacist.</p><p>Dose calculation for this medicine is paused until it is checked against official sources. We do not show a number we have not verified.</p><ul><li>Use the measuring device that comes with the product, never a kitchen spoon.</li><li>You can record the dose so you know when it was given.</li></ul>`;
+  if(S.med==='ibu'){if(hasAge()&&a<6)A+=al('r','Ibuprofen under 6 months','Only on a doctor’s advice.');if(S.f.ibuDeh)A+=al('r','Do not give ibuprofen with dehydration','With vomiting, diarrhoea or poor drinking it can harm the kidneys. Consult the doctor.');if(S.f.ibuPox)A+=al('r','Do not give ibuprofen with chickenpox','Consult the doctor.');if(S.f.ibuAst)A+=al('y','Asthma','If painkillers have made the cough or breathlessness worse before, do not give ibuprofen.')}
+  if(S.med==='supp')A+=al('y','Suppositories are paracetamol','If you gave paracetamol syrup or drops, do not add a suppository. The calculator counts them together.');
+  if(m.k==='ors'){if(hasAge()&&a<6)A+=al('y','Baby under 6 months','Diarrhoea at this age needs a doctor today. Keep breastfeeding.');A+=al('r','Go to the emergency room if','no wet nappy for 8 hours, sunken eyes, floppy, unable to drink, blood in the stool, constant vomiting, or high fever.')+al('g','Prepare the solution correctly','Exactly as written on the sachet, with clean water.')}
+  if(m.k==='feed')A+=al('y','When is colic an emergency?','Crying that never settles, green vomit, blood in the stool, a swollen hard belly, or fever with the colic: see a doctor at once.');
+  $('big').innerHTML=big;$('alerts').innerHTML=A;return}
  if(!w||w<2){$('big').innerHTML='<p style="font-size:20px">Enter the child’s weight to calculate the dose.</p>';$('alerts').innerHTML=A+(m.k==='rx'?rxInfo():'');return}
  if(w>80){$('big').innerHTML='<p>That weight is large. Check that it is in kilos.</p>';$('alerts').innerHTML=A;return}
  if(m.k==='prn'){
@@ -965,11 +973,11 @@ function rxInfo(){
 function renderNext(){
  const now=Date.now();const gs=['para','ibu','sim','ors','abx','neb'];let h='';
  gs.forEach(g=>{const nx=nextOf(g);if(!nx)return;
-  if(nx.prn&&now-nx.last.t>30*H)return;if((nx.feed||nx.ors)&&now-nx.last.t>24*H)return;
+  if(nx.prn&&now-nx.last.t>30*H)return;if((nx.feed||nx.ors||nx.info)&&now-nx.last.t>24*H)return;
   if(nx.rx&&nx.days&&now>nx.start+nx.days*24*H)return;
   const due=nx.earliest<=now;const left=nx.earliest-now;
-  const cd=due?(nx.prn?'Allowed now':nx.feed?'With feeds':nx.ors?'After each loose stool':'Time now'):`${Math.floor(left/H)}:${String(Math.floor(left%H/6e4)).padStart(2,'0')}:${String(Math.floor(left%6e4/1e3)).padStart(2,'0')}`;
-  h+=`<div class="nxc ${due?'due':''}"><h3>${GN[g]}</h3><div class="cd">${cd}</div><p>Last time: ${fDT(nx.last.t)} — ${esc(tx(nx.last.txt))}</p><p>${nx.ors?`${nx.n24} times in the last 24 hours`:nx.feed?`${nx.n24} of 12 in 24 hours`:`Next: ${fDT(nx.earliest)}`}${nx.prn?` · ${nx.n24}/${nx.max24} in 24 hours`:''}</p>${nx.prn?'<p>Given only if there is still fever or pain.</p>':''}</div>`});
+  const cd=due?(nx.prn?'Allowed now':nx.info?'As per leaflet':nx.feed?'With feeds':nx.ors?'After each loose stool':'Time now'):`${Math.floor(left/H)}:${String(Math.floor(left%H/6e4)).padStart(2,'0')}:${String(Math.floor(left%6e4/1e3)).padStart(2,'0')}`;
+  h+=`<div class="nxc ${due?'due':''}"><h3>${GN[g]}</h3><div class="cd">${cd}</div><p>Last time: ${fDT(nx.last.t)} — ${esc(tx(nx.last.txt))}</p><p>${(nx.ors||nx.info)?`${nx.n24} times in the last 24 hours`:nx.feed?`${nx.n24} of 12 in 24 hours`:`Next: ${fDT(nx.earliest)}`}${nx.prn?` · ${nx.n24}/${nx.max24} in 24 hours`:''}</p>${nx.prn?'<p>Given only if there is still fever or pain.</p>':''}</div>`});
  $('next').innerHTML=h||'<p class="hint">No doses recorded yet.</p>';
 }
 function renderLog(){
@@ -993,7 +1001,7 @@ function logDose(force){
  if(S.med==='neb'){e.every=+S.f.nebEvery||6}
  S.log.push(e);
  let msg=al('g','Recorded ✓',`${esc(e.name)} — ${esc(e.txt)} at ${fT(t)}.`);
- if(force&&m.k==='prn'){const nx=nextOf(m.g);const lim=m.g==='para'?4:3;const dd=S.log.filter(x=>x.g===m.g&&x.kid===S.cur&&x.t>t-24*H);
+ if(force&&m.k==='prn'){const nx=nextOf(m.g);const lim=m.g==='para'?5:3;const dd=S.log.filter(x=>x.g===m.g&&x.kid===S.cur&&x.t>t-24*H);
   if(dd.length>lim||dd.some(x=>x!==e&&Math.abs(x.t-t)<(m.minH-1)*H)&&m.g==='para')msg=al('r','Possible overdose','Call emergency services or poison control now, even if the child seems fine. Overdose symptoms are delayed. Take the box with you.')+msg}
  $('logMsg').innerHTML=msg;pending=false;all();
 }
@@ -1003,7 +1011,7 @@ let ac=null;
 function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.22)})}catch(e){}}
 function fire(txt){const el=$('toast');el.textContent=txt+'  (tap to hide)';el.style.display='block';beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
  try{if(window.Notification&&Notification.permission==='granted'){const o={body:txt,icon:'icon-192.png',badge:'icon-192.png',tag:'dose',renotify:true,vibrate:[300,150,300]};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('Rafiqtik',o));else new Notification('Rafiqtik',o)}}catch(e){}}
-function checkAlarms(){const now=Date.now();S.kids.forEach(k=>['para','ibu','abx','neb'].forEach(g=>{const nx=nextOf(g,now,k.id);if(!nx)return;const at=nx.earliest;if(at>now||now-at>10*6e4)return;const key=k.id+g+at;const who=(S.kf[k.id]||{}).kidName;if(S.fired.includes(key))return;S.fired.push(key);S.fired=S.fired.slice(-40);save();
+function checkAlarms(){const now=Date.now();S.kids.forEach(k=>['para','abx','neb'].forEach(g=>{const nx=nextOf(g,now,k.id);if(!nx)return;const at=nx.earliest;if(at>now||now-at>10*6e4)return;const key=k.id+g+at;const who=(S.kf[k.id]||{}).kidName;if(S.fired.includes(key))return;S.fired.push(key);S.fired=S.fired.slice(-40);save();
  fire((who?who+': ':'')+(nx.prn?`You may give ${GN[g]} now if there is still fever. Check the temperature first.`:`Time for ${GN[g]}: ${tx(nx.last.txt)}`));renderNext()}))}
 
 function tick(){const d=new Date();$('clk').textContent=fT(d);$('clkd').textContent=fD(d);renderNext();checkAlarms();liveW()}
